@@ -1,59 +1,85 @@
 # Join
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![SCSS](https://img.shields.io/badge/SCSS-CC6699?style=flat&logo=sass&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat&logo=supabase&logoColor=white)
 
-## Development server
+Join is a Kanban-based task manager built as a group project. Users organize tasks on a shared board, assign them to contacts and keep track of their progress. It is built with Angular and uses Supabase as backend.
 
-To start a local development server, run:
+**Website:** Not available yet
+
+## Planned Features
+
+- **Account** – Sign up with privacy policy consent, log in, guest log in and log out. Protected pages redirect to the login.
+- **Summary** – Task counts per status, the next deadline and a greeting based on the time of day.
+- **Board** – Four columns (To Do, In Progress, Awaiting Feedback, Done) with drag and drop, search and subtask progress.
+- **Tasks** – Create, edit and delete tasks with title, description, due date, priority, category, assigned contacts and subtasks.
+- **Contacts** – Alphabetically grouped contact list with detail view; add, edit and delete contacts, including your own.
+- **Shared Workspace** – All users, including guests, work with the same board, contacts and tasks.
+- **Form Validation** – Custom validation without the HTML5 default validation.
+- **Responsive Design** – Usable from 320 px up to large screens, with vertically arranged board columns on mobile.
+- **Help and Legal Pages** – Help, Legal Notice and Privacy Policy.
+
+## Technologies
+
+- Angular 22
+- TypeScript
+- SCSS
+- Supabase
+- Vitest (unit tests, run with `npm test`)
+
+## Workflow
+
+The team works according to Scrum principles:
+
+- Development is organized in sprints.
+- Tasks are managed on a Trello Kanban board.
+
+## Credits
+
+The design template and individual design elements are free to use and were provided by [Developer Akademie](https://developerakademie.com). Many thanks for providing them.
+
+## Project Status
+
+> **Current Status:** In Development
+
+## Local Development
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) v24.21.0
+- npm (included with Node.js)
+
+### Setup
+
+Clone the repository:
 
 ```bash
-ng serve
+git clone https://github.com/PatrickWagnerDev/Join.git
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install the dependencies and start the development server:
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200` in your browser.
 
-```bash
-ng generate --help
-```
+## About
 
-## Building
+This is an educational group project and is not intended for production use by third parties. External contributions are not accepted.
 
-To build the project run:
+## License
 
-```bash
-ng build
-```
+No license has been assigned to this project.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This project was created for educational and portfolio purposes and is not distributed under an open-source license.
 
-## Running unit tests
+## Authors
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **[Patrick Wagner](https://github.com/PatrickWagnerDev)**
+- **[Stefan Schmotzer](https://github.com/StefanSchmotzer)**
+- **[Naiba Radshabov](https://github.com/naiba19)**
