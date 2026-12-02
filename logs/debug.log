@@ -1,0 +1,8 @@
+2026-12-02 - Add reusable contact validation
+- Added src/app/shared/validators/contact-validators.ts (requiredField, validateName, EMAIL_VALIDATOR, PHONE_VALIDATOR, ERROR_MESSAGES)
+- Added src/app/shared/form-field/ (reusable input with red error message below the field)
+- Phone is required; only digits with optional leading +
+
+2026-12-02 - Add start route
+- app.routes.ts: empty path '' now loads Contact component
+- app.html: removed Angular placeholder, added test text above router-outlet
