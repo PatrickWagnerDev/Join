@@ -6,3 +6,8 @@
 2026-12-02 - Add start route
 - app.routes.ts: empty path '' now loads Contact component
 - app.html: removed Angular placeholder, added test text above router-outlet
+
+2026-12-02 - Stricter email validation
+- contact-validators.ts: EMAIL_PATTERN only allows lowercase letters, digits and . _ % + - (domain ending min. 2 letters)
+- Added validateEmail with own error emailUppercase ('Email must not contain uppercase letters')
+- EMAIL_VALIDATOR now points to validateEmail
