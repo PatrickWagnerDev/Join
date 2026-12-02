@@ -59,6 +59,15 @@ Clone the repository:
 git clone https://github.com/PatrickWagnerDev/Join.git
 ```
 
+Create the Supabase configuration by copying `src/environments/environment.example.ts` to `src/environments/environment.ts` and filling in the project URL and the publishable key. This file is excluded from the repository.
+
+```ts
+export const SUPABASE_CONFIG = {
+  url: 'https://<project-ref>.supabase.co',
+  publishableKey: 'sb_publishable_...'
+};
+```
+
 Install the dependencies and start the development server:
 
 ```bash
@@ -67,6 +76,29 @@ npm start
 ```
 
 Open `http://localhost:4200` in your browser.
+
+## Database
+
+Join uses Supabase (PostgreSQL) as backend.
+
+### Table `contacts`
+
+| Column       | Type          | Description                                      |
+| ------------ | ------------- | ------------------------------------------------ |
+| `id`         | `bigint`      | Primary key, generated automatically             |
+| `name`       | `text`        | First and last name                              |
+| `email`      | `text`        | Email address, unique                            |
+| `phone`      | `text`        | Phone number, digits with optional leading `+`   |
+| `color`      | `text`        | Avatar color as hex value, e.g. `#FF7A00`        |
+| `created_at` | `timestamptz` | Creation date, set automatically                 |
+
+### Access
+
+Row Level Security is enabled. Since Join is a demo project, all users, including guests, share the same data and have full read and write access to all contacts.
+
+### Dummy Data
+
+The database contains 12 dummy contacts. Their email addresses use the reserved domain `join-demo.test` and their phone numbers are intentionally invalid, so no real person can be contacted.
 
 ## About
 
