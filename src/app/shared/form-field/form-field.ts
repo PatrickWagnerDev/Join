@@ -12,6 +12,13 @@ export class FormField {
   fieldControl = input.required<FormControl>();
   placeholderText = input('');
   inputType = input('text');
+  lowerCaseValue = input(false);
+
+  convertToLowerCase(): void {
+    if (!this.lowerCaseValue()) return;
+    const control = this.fieldControl();
+    control.setValue(String(control.value ?? '').toLowerCase());
+  }
 
   hasError(): boolean {
     const control = this.fieldControl();

@@ -8,7 +8,6 @@ export const ERROR_MESSAGES: Record<string, string> = {
   requiredField: 'This field is required',
   nameDigits: 'Name must not contain numbers',
   nameIncomplete: 'Please enter first and last name',
-  emailUppercase: 'Email must not contain uppercase letters',
   invalidEmail: 'Please enter a valid email',
   invalidPhone: 'Only digits, optionally starting with +',
 };
@@ -29,9 +28,8 @@ export function validateName(control: AbstractControl): ValidationErrors | null 
 }
 
 export function validateEmail(control: AbstractControl): ValidationErrors | null {
-  const value = readTrimmed(control);
+  const value = readTrimmed(control).toLowerCase();
   if (!value) return null;
-  if (value !== value.toLowerCase()) return { emailUppercase: true };
   return EMAIL_PATTERN.test(value) ? null : { invalidEmail: true };
 }
 

@@ -16,3 +16,10 @@
 - Merged origin/dev (supabase service, icons, favicon changes) without conflicts
 - index.html: favicon now points to assets/favicon.svg (join-fav.ico was deleted in dev)
 - Created src/environments/environment.ts (gitignored) with Supabase URL and publishable key
+
+2026-12-03 - Email uppercase allowed, converted to lowercase
+- contact-validators.ts: removed emailUppercase error, validateEmail checks lowercased value
+- form-field: new input lowerCaseValue, convertToLowerCase() on blur lowercases the control value
+
+2026-12-03 - Removed environment.example.ts
+- Deleted src/environments/environment.example.ts on user request (environment.ts stays local, gitignored)
