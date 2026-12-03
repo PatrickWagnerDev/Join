@@ -114,3 +114,18 @@
 - logs/debug.log: kept entries of both branches
 - src/styles/_fonts.scss: font urls changed from './assets/...' to '/assets/...' (build could not resolve them)
 - Build ok (budget warning 522 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-03 - Styled add contact overlay (Figma)
+- Figma copy of the Join design used (overlay desktop node 576:4756, mobile node 597:3724)
+- contact-add.html/scss: dark intro panel with logo, title, subtitle, divider; avatar placeholder; form; cancel and create buttons with icons; close button (dark on desktop, white on mobile)
+- Mobile below 64rem: stacked layout, no logo, no cancel button, avatar overlaps the intro panel
+- form-field: new input iconSource (icon inside the field on the right), styles in rem, error message 1rem
+- New icons from Figma in public/assets/icons: contact-person, contact-mail, contact-call, close-dark, close-white, person-large
+- contact.scss: overlay scrolls if the form is taller than the screen
+- Hover only on create button (--color-button-hover), cancel hover still open
+- Build ok (budget warning 527 kB), tests: only known app.spec.ts title test fails
+- Hover from Figma components page (Secondary 70:797, Primary check button 70:812): cancel gets 2px border, text and icon #124658 (new icon clear-x-hover.svg) and shadow; create gets #124658 background and shadow. Close button has no hover variant in Figma
+- Overlay slides in from the right (600ms ease-out) and slides out to the right on cancel, close and after saving; contact-add emits formClosed/contactCreated on animationend (isClosing, startClosing, finishClosing)
+- contact.scss: .add-overlay overflow-x hidden, prevents a horizontal scrollbar during the slide animation (overlay jumped at the end)
+- contact-add.scss: slide duration changed from 600ms to 450ms (user decision, looks smoother)
+- Mobile add button was behind the contact entries: contact-list.scss .add-button z-index 1, contact.scss .add-overlay z-index 2 (overlay stays in front of the button)

@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, OutputEmitterRef, inject, output, signal } from '@angular/core';
 import { TreeValidationResult, form, submit } from '@angular/forms/signals';
 import { ContactData } from '../../models/contact-data';
 import { Contacts } from '../../services/contacts';
@@ -20,15 +20,26 @@ export class ContactAdd {
   readonly contactCreated = output<void>();
   readonly contactModel = signal<ContactFormModel>({ name: '', email: '', phone: '' });
   readonly contactForm = form(this.contactModel, contactSchema);
+  readonly isClosing = signal(false);
+  private pendingOutput: OutputEmitterRef<void> = this.formClosed;
 
   async saveContact(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     const isSaved = await submit(this.contactForm, () => this.createContact());
-    if (isSaved) this.contactCreated.emit();
+    if (isSaved) this.startClosing(this.contactCreated);
   }
 
   closeForm(): void {
-    this.formClosed.emit();
+    this.startClosing(this.formClosed);
+  }
+
+  finishClosing(): void {
+    if (this.isClosing()) this.pendingOutput.emit();
+  }
+
+  private startClosing(closeOutput: OutputEmitterRef<void>): void {
+    this.pendingOutput = closeOutput;
+    this.isClosing.set(true);
   }
 
   private async createContact(): Promise<TreeValidationResult> {
