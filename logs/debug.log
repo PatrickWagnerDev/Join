@@ -114,3 +114,7 @@
 - logs/debug.log: kept entries of both branches
 - src/styles/_fonts.scss: font urls changed from './assets/...' to '/assets/...' (build could not resolve them)
 - Build ok (budget warning 522 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-03 - Merged dev into patrick
+- Fast-forward to origin/dev (PR #8 contact list/detail, PR #7 fonts and scss styles, PR #9 contact add form)
+- tsc ok, tests: only known app.spec.ts title test fails
