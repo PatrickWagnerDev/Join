@@ -1,0 +1,13 @@
+<section class="contact-add">
+  <h2 class="add-title">Add contact</h2>
+  <form class="add-form" novalidate (submit)="saveContact($event)">
+    <app-form-field [fieldTree]="contactForm.name" placeholderText="Name" />
+    <app-form-field [fieldTree]="contactForm.email" placeholderText="Email" inputType="email" [lowerCaseValue]="true" />
+    <app-form-field [fieldTree]="contactForm.phone" placeholderText="Phone" inputType="tel" />
+    <p class="submit-error">{{ contactForm().errors()[0]?.message }}</p>
+    <footer class="form-actions">
+      <button type="button" class="cancel-button" (click)="closeForm()">Cancel</button>
+      <button type="submit" class="create-button" [disabled]="contactForm().submitting()">Create contact</button>
+    </footer>
+  </form>
+</section>
