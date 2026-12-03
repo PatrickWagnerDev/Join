@@ -93,3 +93,80 @@
   color: #000000;
   text-decoration: none;
 }
+
+.back-button {
+  display: none;
+  padding: 0;
+  border: unset;
+  background: none;
+  cursor: pointer;
+  transition: opacity 100ms ease-in-out;
+}
+
+.back-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 64rem) {
+  :host {
+    display: none;
+  }
+
+  :host(.has-selection) {
+    display: block;
+  }
+
+  .contact-detail {
+    padding: 2rem 1rem;
+  }
+
+  .detail-header {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .page-title {
+    font-size: 2.9375rem;
+  }
+
+  .page-subtitle {
+    padding-left: 0;
+    border-left: none;
+    font-size: 1.25rem;
+    line-height: normal;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 5.625rem;
+      height: 3px;
+      margin-top: 0.5rem;
+      background-color: #29abe2;
+    }
+  }
+
+  .back-button {
+    display: flex;
+    position: absolute;
+    top: 0.75rem;
+    right: 0;
+  }
+
+  .card-headline {
+    gap: 1.25rem;
+  }
+
+  .detail-avatar {
+    width: 5rem;
+    height: 5rem;
+    font-size: 1.75rem;
+  }
+
+  .detail-name {
+    font-size: 2.25rem;
+    font-weight: 700;
+  }
+}

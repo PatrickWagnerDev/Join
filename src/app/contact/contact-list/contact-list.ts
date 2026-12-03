@@ -12,6 +12,7 @@ interface ContactGroup {
   selector: 'app-contact-list',
   templateUrl: './contact-list.html',
   styleUrl: './contact-list.scss',
+  host: { '[class.is-detail-open]': 'contactsService.selectedContactId() !== null' },
 })
 export class ContactList {
   protected readonly contactsService = inject(Contacts);

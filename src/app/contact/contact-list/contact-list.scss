@@ -1,3 +1,8 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
 .contact-list {
   box-sizing: border-box;
   width: 100%;
@@ -76,4 +81,19 @@
   font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+@media (max-width: 64rem) {
+  :host {
+    flex: 1;
+    min-width: 0;
+  }
+
+  :host(.is-detail-open) {
+    display: none;
+  }
+
+  .contact-list {
+    max-width: none;
+  }
 }
