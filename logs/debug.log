@@ -11,3 +11,8 @@
 - contact-validators.ts: EMAIL_PATTERN only allows lowercase letters, digits and . _ % + - (domain ending min. 2 letters)
 - Added validateEmail with own error emailUppercase ('Email must not contain uppercase letters')
 - EMAIL_VALIDATOR now points to validateEmail
+
+2026-12-03 - Merged dev into Stefan
+- Merged origin/dev (supabase service, icons, favicon changes) without conflicts
+- index.html: favicon now points to assets/favicon.svg (join-fav.ico was deleted in dev)
+- Created src/environments/environment.ts (gitignored) with Supabase URL and publishable key
