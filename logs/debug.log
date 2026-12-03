@@ -46,3 +46,10 @@
 - Merged own log entries into the shared logs/debug.log
 - README: setup step now describes creating environment.ts directly (environment.example.ts was removed)
 - Committed and pushed "merge own log entries and update readme setup"
+
+2026-12-03 - Contacts service and ContactData interface
+- Added src/app/models/contactData.ts (interface ContactData: id, name, email, phone, color)
+- contacts.ts: allContacts signal, loadContacts, createContact, updateContact, deleteContact, sortByName (errors return false/null, no console output)
+- supabase.ts: switched from @Injectable to @Service() like contacts.ts
+- contacts.ts: converted function comments from JSDoc to TSDoc
+- Committed and pushed "add contacts service and ContactData interface", opened PR to dev
