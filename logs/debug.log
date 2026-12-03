@@ -1,0 +1,59 @@
+2026-12-02 - Logs and Claude setup
+- Added logs/debug.log, ignored logs/ and CLAUDE.md in .gitignore
+- Moved docs/CLAUDE.md to project root
+
+2026-12-02 - Supabase setup
+- Installed @supabase/supabase-js
+- Supabase table contacts (id int8 identity, name, email unique, phone, color hex, created_at), RLS with open policies for anon and authenticated
+- 12 dummy contacts (domain join-demo.test, invalid phone numbers, avatar colors from Figma)
+- Revoked EXECUTE on public.rls_auto_enable() from public, anon, authenticated
+
+2026-12-02 - Environment and docs
+- Added src/environments/environment.ts (gitignored) and environment.example.ts
+- README: Supabase setup step and Database section
+
+2026-12-02 - Supabase service
+- Added src/app/services/supabase.ts (creates the Supabase client once)
+
+2026-12-02 - Add reusable contact validation
+- Added src/app/shared/validators/contact-validators.ts (requiredField, validateName, EMAIL_VALIDATOR, PHONE_VALIDATOR, ERROR_MESSAGES)
+- Added src/app/shared/form-field/ (reusable input with red error message below the field)
+- Phone is required; only digits with optional leading +
+
+2026-12-02 - Add start route
+- app.routes.ts: empty path '' now loads Contact component
+- app.html: removed Angular placeholder, added test text above router-outlet
+
+2026-12-02 - Stricter email validation
+- contact-validators.ts: EMAIL_PATTERN only allows lowercase letters, digits and . _ % + - (domain ending min. 2 letters)
+- Added validateEmail with own error emailUppercase ('Email must not contain uppercase letters')
+- EMAIL_VALIDATOR now points to validateEmail
+
+2026-12-03 - Merged dev into Stefan
+- Merged origin/dev (supabase service, icons, favicon changes) without conflicts
+- index.html: favicon now points to assets/favicon.svg (join-fav.ico was deleted in dev)
+- Created src/environments/environment.ts (gitignored) with Supabase URL and publishable key
+
+2026-12-03 - Email uppercase allowed, converted to lowercase
+- contact-validators.ts: removed emailUppercase error, validateEmail checks lowercased value
+- form-field: new input lowerCaseValue, convertToLowerCase() on blur lowercases the control value
+
+2026-12-03 - Removed environment.example.ts
+- Deleted src/environments/environment.example.ts on user request (environment.ts stays local, gitignored)
+
+2026-12-03 - Merged dev into patrick
+- Fast-forward merge of origin/dev (contact component, contacts service stub, validators, form field)
+- Merged own log entries into the shared logs/debug.log
+- README: setup step now describes creating environment.ts directly (environment.example.ts was removed)
+- Committed and pushed "merge own log entries and update readme setup"
+
+2026-12-03 - Contacts service and ContactData interface
+- Added src/app/models/contactData.ts (interface ContactData: id, name, email, phone, color)
+- contacts.ts: allContacts signal, loadContacts, createContact, updateContact, deleteContact, sortByName (errors return false/null, no console output)
+- supabase.ts: switched from @Injectable to @Service() like contacts.ts
+- contacts.ts: converted function comments from JSDoc to TSDoc
+- Committed and pushed "add contacts service and ContactData interface", opened PR to dev
+
+2026-12-03 - Merged dev into Stefan
+- Merged origin/dev (contacts service, ContactData interface, README setup, supabase.ts @Service)
+- Conflict logs/debug.log: kept shared version from dev, file is tracked again (reverts "stop tracking logs/debug.log")
