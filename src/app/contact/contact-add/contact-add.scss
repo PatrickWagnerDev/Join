@@ -12,11 +12,11 @@
   border-radius: 1.875rem;
   overflow: hidden;
   background-color: var(--color-white);
-  animation: slide-in 600ms ease-out;
+  animation: slide-in 450ms ease-out;
 }
 
 .is-closing {
-  animation: slide-out 600ms ease-out forwards;
+  animation: slide-out 450ms ease-out forwards;
 }
 
 @keyframes slide-in {

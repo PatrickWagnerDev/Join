@@ -127,3 +127,4 @@
 - Hover from Figma components page (Secondary 70:797, Primary check button 70:812): cancel gets 2px border, text and icon #124658 (new icon clear-x-hover.svg) and shadow; create gets #124658 background and shadow. Close button has no hover variant in Figma
 - Overlay slides in from the right (600ms ease-out) and slides out to the right on cancel, close and after saving; contact-add emits formClosed/contactCreated on animationend (isClosing, startClosing, finishClosing)
 - contact.scss: .add-overlay overflow-x hidden, prevents a horizontal scrollbar during the slide animation (overlay jumped at the end)
+- contact-add.scss: slide duration changed from 600ms to 450ms (user decision, looks smoother)
