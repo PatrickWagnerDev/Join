@@ -86,3 +86,6 @@
 - Back arrow (arrow-left-blue.png) clears the selection; mobile sizes for title, avatar and name
 - contact-list: min-width 0 on mobile to prevent horizontal scroll
 - Tested at 400px and 320px: no horizontal scroll
+
+2026-12-03 - Contact list hover
+- contact-list.scss: hover gradient #f9f9f9 to #f0f0f0 (top to bottom, measured in Figma) via ::before with 100ms opacity transition, not on selected entry

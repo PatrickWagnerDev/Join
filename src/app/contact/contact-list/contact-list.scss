@@ -38,7 +38,24 @@
   background-color: #ffffff;
   text-align: left;
   cursor: pointer;
+  position: relative;
+  isolation: isolate;
   transition: background-color 100ms ease-in-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: linear-gradient(to bottom, #f9f9f9, #f0f0f0);
+    opacity: 0;
+    transition: opacity 100ms ease-in-out;
+  }
+
+  &:hover:not(.is-selected)::before {
+    opacity: 1;
+  }
 
   &.is-selected {
     background-color: #2a3647;
