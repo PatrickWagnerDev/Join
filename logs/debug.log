@@ -54,6 +54,42 @@
 - contacts.ts: converted function comments from JSDoc to TSDoc
 - Committed and pushed "add contacts service and ContactData interface", opened PR to dev
 
+2026-12-03 - Naming convention
+- CLAUDE.md: file and folder names in kebab-case (team decision), camelCase for variables and functions
+
+2026-12-03 - Rename ContactData file
+- Renamed src/app/models/contactData.ts to contact-data.ts (kebab-case), updated import in contacts.ts
+
+2026-12-03 - Contact selection in service
+- contacts.ts: selectedContactId signal, selectedContact computed, selectContact()
+
+2026-12-03 - Contact list (E2.1)
+- Added src/app/contact/contact-list/ (ContactList: grouped by first letter, avatar with initials and DB color, selection via Contacts service)
+- contact.ts/contact.html: embedded <app-contact-list />
+- No font-family (comes with global styles), no hover effect yet, min font size 16px
+
+2026-12-03 - UPPER_CASE constants in contacts service
+- contacts.ts: destructured constants renamed to UPPER_CASE (LOADED_CONTACTS, LOAD_ERROR, SAVED_CONTACT, ...)
+- CLAUDE.md: const always UPPER_CASE, class names, min font size 16px, no font-family in components
+
+2026-12-03 - Shared contact initials
+- Added src/app/shared/contact-initials.ts (getContactInitials), ContactList uses it
+- CLAUDE.md: rem instead of px, mobile breakpoint max-width 64rem for now
+- contact-list.scss: sizes converted from px to rem (borders stay px)
+
+2026-12-03 - Contact detail (E2.2) desktop
+- Added src/app/contact/contact-detail/ (ContactDetail: title, avatar, name, email and phone of selected contact)
+- contact.ts/html: embedded <app-contact-detail />; contact.scss: flex layout, background #f6f7f8
+
+2026-12-03 - Contact detail (E2.2) mobile
+- Below 64rem list and detail switch: list hides when a contact is selected, detail hides without selection
+- Back arrow (arrow-left-blue.png) clears the selection; mobile sizes for title, avatar and name
+- contact-list: min-width 0 on mobile to prevent horizontal scroll
+- Tested at 400px and 320px: no horizontal scroll
+
+2026-12-03 - Contact list hover
+- contact-list.scss: hover gradient #f9f9f9 to #f0f0f0 (top to bottom, measured in Figma) via ::before with 100ms opacity transition, not on selected entry
+
 2026-12-03 - Merged dev into Stefan
 - Merged origin/dev (contacts service, ContactData interface, README setup, supabase.ts @Service)
 - Conflict logs/debug.log: kept shared version from dev, file is tracked again (reverts "stop tracking logs/debug.log")
@@ -71,3 +107,10 @@
 2026-12-03 - Removed contact list from contact component
 - Contact list is built by Patrick: removed list markup, readInitials() and list styles
 - loadContacts() in ngOnInit kept for the duplicate email check in contact-add
+
+2026-12-03 - Merged dev into Stefan (contact list, detail, fonts)
+- Conflicts resolved: contact.ts/html/scss combine ContactList, ContactDetail and ContactAdd (overlay, toast), own loadContacts() removed (contact-list loads)
+- contact-list: add button at top with output addClicked, round icon button below 64rem (rem units)
+- logs/debug.log: kept entries of both branches
+- src/styles/_fonts.scss: font urls changed from './assets/...' to '/assets/...' (build could not resolve them)
+- Build ok (budget warning 522 kB > 500 kB), tests: only known app.spec.ts title test fails

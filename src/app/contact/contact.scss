@@ -1,31 +1,7 @@
-.contact-page {
+:host {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 32px;
-}
-
-.contact-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.page-title {
-  margin: 0;
-}
-
-.add-button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 10px;
-  background-color: #2a3647;
-  color: #ffffff;
-  font-size: 16px;
-  cursor: pointer;
+  height: 100%;
+  background-color: #f6f7f8;
 }
 
 .add-overlay {
@@ -34,34 +10,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 1rem;
   background-color: rgba(0, 0, 0, 0.3);
 }
 
 .success-toast {
   position: fixed;
-  bottom: 32px;
+  bottom: 2rem;
   left: 50%;
   transform: translateX(-50%);
-  padding: 20px 24px;
-  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
   background-color: #2a3647;
   color: #ffffff;
-}
-
-@media (max-width: 768px) {
-  .button-label {
-    display: none;
-  }
-
-  .add-button {
-    position: fixed;
-    right: 16px;
-    bottom: 80px;
-    width: 56px;
-    height: 56px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 50%;
-  }
+  font-size: 1.25rem;
 }

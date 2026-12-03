@@ -1,17 +1,10 @@
-<section class="contact-page">
-  <header class="contact-header">
-    <h1 class="page-title">Contacts</h1>
-    <button type="button" class="add-button" aria-label="Add new contact" (click)="openForm()">
-      <span class="button-label">Add new contact</span>
-      <img class="button-icon" src="assets/icons/add-person.svg" alt="" />
-    </button>
-  </header>
-  @if (isFormOpen()) {
-    <aside class="add-overlay">
-      <app-contact-add (formClosed)="closeForm()" (contactCreated)="handleCreated()" />
-    </aside>
-  }
-  @if (isToastVisible()) {
-    <output class="success-toast">Contact successfully created</output>
-  }
-</section>
+<app-contact-list (addClicked)="openForm()" />
+<app-contact-detail />
+@if (isFormOpen()) {
+  <aside class="add-overlay">
+    <app-contact-add (formClosed)="closeForm()" (contactCreated)="handleCreated()" />
+  </aside>
+}
+@if (isToastVisible()) {
+  <output class="success-toast">Contact successfully created</output>
+}

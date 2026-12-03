@@ -1,23 +1,19 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import { Contacts } from '../services/contacts';
+import { Component, signal } from '@angular/core';
+import { ContactList } from './contact-list/contact-list';
+import { ContactDetail } from './contact-detail/contact-detail';
 import { ContactAdd } from './contact-add/contact-add';
 
 const TOAST_DURATION = 2000;
 
 @Component({
-  imports: [ContactAdd],
+  imports: [ContactList, ContactDetail, ContactAdd],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',
 })
-export class Contact implements OnInit {
-  readonly contactService = inject(Contacts);
+export class Contact {
   readonly isFormOpen = signal(false);
   readonly isToastVisible = signal(false);
-
-  ngOnInit(): void {
-    this.contactService.loadContacts();
-  }
 
   openForm(): void {
     this.isFormOpen.set(true);
