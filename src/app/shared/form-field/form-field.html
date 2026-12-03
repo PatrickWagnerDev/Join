@@ -3,9 +3,9 @@
     class="form-input"
     [type]="inputType()"
     [placeholder]="placeholderText()"
-    [formControl]="fieldControl()"
-    (blur)="convertToLowerCase()"
+    [formField]="fieldTree()"
     [class.input-invalid]="hasError()"
+    (blur)="convertToLowerCase()"
   />
   <span class="error-message">{{ errorText() }}</span>
 </label>

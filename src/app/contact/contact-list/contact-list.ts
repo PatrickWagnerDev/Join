@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { Contacts } from '../../services/contacts';
 import { ContactData } from '../../models/contact-data';
 import { getContactInitials } from '../../shared/contact-initials';
@@ -19,6 +19,7 @@ export class ContactList {
   protected readonly contactGroups = computed(() =>
     this.groupByLetter(this.contactsService.allContacts()));
   protected readonly getContactInitials = getContactInitials;
+  readonly addClicked = output<void>();
 
   constructor() {
     this.contactsService.loadContacts();

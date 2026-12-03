@@ -89,3 +89,28 @@
 
 2026-12-03 - Contact list hover
 - contact-list.scss: hover gradient #f9f9f9 to #f0f0f0 (top to bottom, measured in Figma) via ::before with 100ms opacity transition, not on selected entry
+
+2026-12-03 - Merged dev into Stefan
+- Merged origin/dev (contacts service, ContactData interface, README setup, supabase.ts @Service)
+- Conflict logs/debug.log: kept shared version from dev, file is tracked again (reverts "stop tracking logs/debug.log")
+
+2026-12-03 - Renamed contactData.ts to kebab-case
+- src/app/models/contactData.ts -> contact-data.ts, import in contacts.ts updated
+
+2026-12-03 - Add contact with Signal Forms
+- contact-validators.ts: switched from Reactive Forms ValidatorFn to Signal Forms schema (contactSchema with validate), added createError, emailTaken and saveFailed messages
+- form-field: input fieldTree (FieldTree<string>) bound via [formField], lowercase on blur kept
+- New src/app/contact/contact-add/ (form with name, email, phone, submit() calls Contacts.createContact, button disabled while submitting, random avatar color from Supabase palette, duplicate email check)
+- contact.ts/html/scss: loads contacts, simple list with avatar, add button (icon only below 768px), overlay with contact-add, toast "Contact successfully created"
+- Build ok (budget warning 514 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-03 - Removed contact list from contact component
+- Contact list is built by Patrick: removed list markup, readInitials() and list styles
+- loadContacts() in ngOnInit kept for the duplicate email check in contact-add
+
+2026-12-03 - Merged dev into Stefan (contact list, detail, fonts)
+- Conflicts resolved: contact.ts/html/scss combine ContactList, ContactDetail and ContactAdd (overlay, toast), own loadContacts() removed (contact-list loads)
+- contact-list: add button at top with output addClicked, round icon button below 64rem (rem units)
+- logs/debug.log: kept entries of both branches
+- src/styles/_fonts.scss: font urls changed from './assets/...' to '/assets/...' (build could not resolve them)
+- Build ok (budget warning 522 kB > 500 kB), tests: only known app.spec.ts title test fails

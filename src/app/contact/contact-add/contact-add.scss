@@ -1,0 +1,58 @@
+.contact-add {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(480px, 100%);
+  padding: 32px;
+  border-radius: 30px;
+  background-color: #ffffff;
+}
+
+.add-title {
+  margin: 0;
+  font-size: 32px;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.submit-error {
+  min-height: 16px;
+  margin: 0;
+  font-size: 12px;
+  color: #ff3d00;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.cancel-button,
+.create-button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cancel-button {
+  border: 1px solid #2a3647;
+  background-color: #ffffff;
+  color: #2a3647;
+}
+
+.create-button {
+  border: none;
+  background-color: #2a3647;
+  color: #ffffff;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
