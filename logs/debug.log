@@ -57,3 +57,6 @@
 2026-12-03 - Merged dev into Stefan
 - Merged origin/dev (contacts service, ContactData interface, README setup, supabase.ts @Service)
 - Conflict logs/debug.log: kept shared version from dev, file is tracked again (reverts "stop tracking logs/debug.log")
+
+2026-12-03 - Renamed contactData.ts to kebab-case
+- src/app/models/contactData.ts -> contact-data.ts, import in contacts.ts updated
