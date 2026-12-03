@@ -7,7 +7,7 @@
           <button type="button" class="contact-entry"
             [class.is-selected]="contact.id === contactsService.selectedContactId()"
             (click)="contactsService.selectContact(contact.id)">
-            <span class="contact-avatar" [style.background-color]="contact.color">{{ initialsOf(contact.name) }}</span>
+            <span class="contact-avatar" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</span>
             <span class="contact-text">
               <span class="contact-name">{{ contact.name }}</span>
               <span class="contact-email">{{ contact.email }}</span>

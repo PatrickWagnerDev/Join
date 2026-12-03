@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Contacts } from '../../services/contacts';
 import { ContactData } from '../../models/contact-data';
+import { getContactInitials } from '../../shared/contact-initials';
 
 interface ContactGroup {
   letter: string;
@@ -16,20 +17,10 @@ export class ContactList {
   protected readonly contactsService = inject(Contacts);
   protected readonly contactGroups = computed(() =>
     this.groupByLetter(this.contactsService.allContacts()));
+  protected readonly getContactInitials = getContactInitials;
 
   constructor() {
     this.contactsService.loadContacts();
-  }
-
-  /**
-   * Builds the initials from the first and last name.
-   * @param fullName - Name of the contact.
-   * @returns Up to two uppercase letters.
-   */
-  protected initialsOf(fullName: string): string {
-    const NAME_PARTS = fullName.trim().split(/\s+/);
-    const LAST_PART = NAME_PARTS.length > 1 ? NAME_PARTS[NAME_PARTS.length - 1] : '';
-    return (NAME_PARTS[0].charAt(0) + LAST_PART.charAt(0)).toUpperCase();
   }
 
   /**
