@@ -23,10 +23,10 @@ export class Contacts {
    * @returns True if loading succeeded.
    */
   async loadContacts(): Promise<boolean> {
-    const { data, error } = await this.database
+    const { data: LOADED_CONTACTS, error: LOAD_ERROR } = await this.database
       .from('contacts').select('id, name, email, phone, color');
-    if (error) return false;
-    this.allContacts.set(this.sortByName(data));
+    if (LOAD_ERROR) return false;
+    this.allContacts.set(this.sortByName(LOADED_CONTACTS));
     return true;
   }
 
@@ -36,11 +36,11 @@ export class Contacts {
    * @returns The saved contact or null on error.
    */
   async createContact(newContact: Omit<ContactData, 'id'>): Promise<ContactData | null> {
-    const { data, error } = await this.database
+    const { data: SAVED_CONTACT, error: INSERT_ERROR } = await this.database
       .from('contacts').insert(newContact).select('id, name, email, phone, color').single();
-    if (error) return null;
-    this.allContacts.update((contacts) => this.sortByName([...contacts, data]));
-    return data;
+    if (INSERT_ERROR) return null;
+    this.allContacts.update((contacts) => this.sortByName([...contacts, SAVED_CONTACT]));
+    return SAVED_CONTACT;
   }
 
   /**
@@ -49,11 +49,12 @@ export class Contacts {
    * @returns True if saving succeeded.
    */
   async updateContact(changedContact: ContactData): Promise<boolean> {
-    const { id, ...changedFields } = changedContact;
-    const { error } = await this.database.from('contacts').update(changedFields).eq('id', id);
-    if (error) return false;
+    const { id: CONTACT_ID, ...CHANGED_FIELDS } = changedContact;
+    const { error: UPDATE_ERROR } = await this.database
+      .from('contacts').update(CHANGED_FIELDS).eq('id', CONTACT_ID);
+    if (UPDATE_ERROR) return false;
     this.allContacts.update((contacts) =>
-      this.sortByName(contacts.map((contact) => (contact.id === id ? changedContact : contact))));
+      this.sortByName(contacts.map((contact) => (contact.id === CONTACT_ID ? changedContact : contact))));
     return true;
   }
 
@@ -63,8 +64,8 @@ export class Contacts {
    * @returns True if deleting succeeded.
    */
   async deleteContact(contactId: number): Promise<boolean> {
-    const { error } = await this.database.from('contacts').delete().eq('id', contactId);
-    if (error) return false;
+    const { error: DELETE_ERROR } = await this.database.from('contacts').delete().eq('id', contactId);
+    if (DELETE_ERROR) return false;
     this.allContacts.update((contacts) => contacts.filter((contact) => contact.id !== contactId));
     return true;
   }
