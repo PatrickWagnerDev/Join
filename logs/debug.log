@@ -70,3 +70,4 @@
 
 2026-12-03 - UPPER_CASE constants in contacts service
 - contacts.ts: destructured constants renamed to UPPER_CASE (LOADED_CONTACTS, LOAD_ERROR, SAVED_CONTACT, ...)
+- CLAUDE.md: const always UPPER_CASE, class names, min font size 16px, no font-family in components
