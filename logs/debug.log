@@ -75,3 +75,4 @@
 2026-12-03 - Shared contact initials
 - Added src/app/shared/contact-initials.ts (getContactInitials), ContactList uses it
 - CLAUDE.md: rem instead of px, mobile breakpoint max-width 64rem for now
+- contact-list.scss: sizes converted from px to rem (borders stay px)

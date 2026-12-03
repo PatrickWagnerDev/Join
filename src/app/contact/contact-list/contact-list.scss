@@ -1,18 +1,18 @@
 .contact-list {
   box-sizing: border-box;
   width: 100%;
-  max-width: 400px;
+  max-width: 25rem;
   height: 100%;
-  padding: 32px 24px;
+  padding: 2rem 1.5rem;
   overflow-y: auto;
   background-color: #ffffff;
 }
 
 .letter-heading {
   margin: 0;
-  padding: 16px 36px;
+  padding: 1rem 2.25rem;
   border-bottom: 1px solid #d1d1d1;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 400;
 }
 
@@ -25,11 +25,11 @@
 .contact-entry {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 2.1875rem;
   width: 100%;
-  padding: 15px 24px;
+  padding: 0.9375rem 1.5rem;
   border: unset;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background-color: #ffffff;
   text-align: left;
   cursor: pointer;
@@ -50,30 +50,30 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 42px;
-  height: 42px;
+  width: 2.625rem;
+  height: 2.625rem;
   border: 2px solid #ffffff;
   border-radius: 50%;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .contact-text {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0.3125rem;
   min-width: 0;
 }
 
 .contact-name {
   color: #000000;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .contact-email {
   overflow: hidden;
   color: #007cee;
-  font-size: 16px;
+  font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
