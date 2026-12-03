@@ -62,3 +62,8 @@
 
 2026-12-03 - Contact selection in service
 - contacts.ts: selectedContactId signal, selectedContact computed, selectContact()
+
+2026-12-03 - Contact list (E2.1)
+- Added src/app/contact/contact-list/ (ContactList: grouped by first letter, avatar with initials and DB color, selection via Contacts service)
+- contact.ts/contact.html: embedded <app-contact-list />
+- No font-family (comes with global styles), no hover effect yet, min font size 16px
