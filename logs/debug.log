@@ -59,3 +59,6 @@
 
 2026-12-03 - Rename ContactData file
 - Renamed src/app/models/contactData.ts to contact-data.ts (kebab-case), updated import in contacts.ts
+
+2026-12-03 - Contact selection in service
+- contacts.ts: selectedContactId signal, selectedContact computed, selectContact()

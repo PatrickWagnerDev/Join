@@ -1,4 +1,4 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, computed, inject, signal } from '@angular/core';
 import { Supabase } from './supabase';
 import { ContactData } from '../models/contact-data';
 
@@ -6,6 +6,17 @@ import { ContactData } from '../models/contact-data';
 export class Contacts {
   private readonly database = inject(Supabase).client;
   readonly allContacts = signal<ContactData[]>([]);
+  readonly selectedContactId = signal<number | null>(null);
+  readonly selectedContact = computed(() =>
+    this.allContacts().find((contact) => contact.id === this.selectedContactId()) ?? null);
+
+  /**
+   * Marks a contact as selected.
+   * @param contactId - Id of the contact, or null to clear the selection.
+   */
+  selectContact(contactId: number | null): void {
+    this.selectedContactId.set(contactId);
+  }
 
   /**
    * Loads all contacts from the database into allContacts, sorted by name.
