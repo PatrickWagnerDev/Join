@@ -1,0 +1,20 @@
+<section class="contact-list">
+  @for (contactGroup of contactGroups(); track contactGroup.letter) {
+    <h2 class="letter-heading">{{ contactGroup.letter }}</h2>
+    <ul class="contact-entries">
+      @for (contact of contactGroup.contacts; track contact.id) {
+        <li>
+          <button type="button" class="contact-entry"
+            [class.is-selected]="contact.id === contactsService.selectedContactId()"
+            (click)="contactsService.selectContact(contact.id)">
+            <span class="contact-avatar" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</span>
+            <span class="contact-text">
+              <span class="contact-name">{{ contact.name }}</span>
+              <span class="contact-email">{{ contact.email }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>
