@@ -1,0 +1,11 @@
+<label class="form-field">
+  <input
+    class="form-input"
+    [type]="inputType()"
+    [placeholder]="placeholderText()"
+    [formControl]="fieldControl()"
+    (blur)="convertToLowerCase()"
+    [class.input-invalid]="hasError()"
+  />
+  <span class="error-message">{{ errorText() }}</span>
+</label>
