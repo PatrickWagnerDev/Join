@@ -128,3 +128,4 @@
 - Overlay slides in from the right (600ms ease-out) and slides out to the right on cancel, close and after saving; contact-add emits formClosed/contactCreated on animationend (isClosing, startClosing, finishClosing)
 - contact.scss: .add-overlay overflow-x hidden, prevents a horizontal scrollbar during the slide animation (overlay jumped at the end)
 - contact-add.scss: slide duration changed from 600ms to 450ms (user decision, looks smoother)
+- Mobile add button was behind the contact entries: contact-list.scss .add-button z-index 1, contact.scss .add-overlay z-index 2 (overlay stays in front of the button)

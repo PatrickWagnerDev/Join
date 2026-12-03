@@ -6,6 +6,7 @@
 
 .add-overlay {
   position: fixed;
+  z-index: 2;
   inset: 0;
   display: flex;
   padding: 1rem;
