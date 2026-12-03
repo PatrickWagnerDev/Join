@@ -1,6 +1,6 @@
 import { Service, inject, signal } from '@angular/core';
 import { Supabase } from './supabase';
-import { ContactData } from '../models/contactData';
+import { ContactData } from '../models/contact-data';
 
 @Service()
 export class Contacts {

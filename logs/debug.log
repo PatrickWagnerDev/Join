@@ -53,3 +53,9 @@
 - supabase.ts: switched from @Injectable to @Service() like contacts.ts
 - contacts.ts: converted function comments from JSDoc to TSDoc
 - Committed and pushed "add contacts service and ContactData interface", opened PR to dev
+
+2026-12-03 - Naming convention
+- CLAUDE.md: file and folder names in kebab-case (team decision), camelCase for variables and functions
+
+2026-12-03 - Rename ContactData file
+- Renamed src/app/models/contactData.ts to contact-data.ts (kebab-case), updated import in contacts.ts
