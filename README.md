@@ -59,7 +59,7 @@ Clone the repository:
 git clone https://github.com/PatrickWagnerDev/Join.git
 ```
 
-Create the Supabase configuration by copying `src/environments/environment.example.ts` to `src/environments/environment.ts` and filling in the project URL and the publishable key. This file is excluded from the repository.
+Create the file `src/environments/environment.ts` with the project URL and the publishable key. This file is excluded from the repository.
 
 ```ts
 export const SUPABASE_CONFIG = {
