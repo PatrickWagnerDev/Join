@@ -1,3 +1,20 @@
+2026-12-02 - Logs and Claude setup
+- Added logs/debug.log, ignored logs/ and CLAUDE.md in .gitignore
+- Moved docs/CLAUDE.md to project root
+
+2026-12-02 - Supabase setup
+- Installed @supabase/supabase-js
+- Supabase table contacts (id int8 identity, name, email unique, phone, color hex, created_at), RLS with open policies for anon and authenticated
+- 12 dummy contacts (domain join-demo.test, invalid phone numbers, avatar colors from Figma)
+- Revoked EXECUTE on public.rls_auto_enable() from public, anon, authenticated
+
+2026-12-02 - Environment and docs
+- Added src/environments/environment.ts (gitignored) and environment.example.ts
+- README: Supabase setup step and Database section
+
+2026-12-02 - Supabase service
+- Added src/app/services/supabase.ts (creates the Supabase client once)
+
 2026-12-02 - Add reusable contact validation
 - Added src/app/shared/validators/contact-validators.ts (requiredField, validateName, EMAIL_VALIDATOR, PHONE_VALIDATOR, ERROR_MESSAGES)
 - Added src/app/shared/form-field/ (reusable input with red error message below the field)
@@ -23,3 +40,9 @@
 
 2026-12-03 - Removed environment.example.ts
 - Deleted src/environments/environment.example.ts on user request (environment.ts stays local, gitignored)
+
+2026-12-03 - Merged dev into patrick
+- Fast-forward merge of origin/dev (contact component, contacts service stub, validators, form field)
+- Merged own log entries into the shared logs/debug.log
+- README: setup step now describes creating environment.ts directly (environment.example.ts was removed)
+- Committed and pushed "merge own log entries and update readme setup"
