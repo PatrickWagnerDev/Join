@@ -216,3 +216,7 @@
 2026-12-04 - Close overlay on backdrop click
 - contact.ts/html: mousedown on .contact-overlay (only when the backdrop itself is the target) calls closeForm or closeDialog via viewChild, same slide-out as the X button
 - mousedown instead of click, so selecting text in an input and releasing outside does not close the overlay
+
+2026-12-04 - Toast slide animation
+- contact.scss: toast slides in from the right and out to the right on desktop, from below and down on mobile, same duration as the overlays (overlay.$slide-duration, 125ms); keyframes keep translateX(-50%) for centering
+- contact.ts/html: isToastClosing signal, toast removed on animationend after slide-out, clearTimeout so an older timer does not close a newer toast

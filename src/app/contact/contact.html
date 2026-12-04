@@ -20,5 +20,5 @@
   </aside>
 }
 @if (toastMessage(); as message) {
-  <output class="success-toast">{{ message }}</output>
+  <output class="success-toast" [class.is-closing]="isToastClosing()" (animationend)="finishToast()">{{ message }}</output>
 }
