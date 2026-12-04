@@ -147,3 +147,6 @@
 - contact.scss: page background --color-background, toast --color-primary and --color-white
 - contact-list.scss: add button (Stefan) --color-primary and --color-white
 - Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
+
+2026-12-04 - Dark Join logo
+- Added public/join-logo-dark.svg (copy of assets/favicon.svg) for the mobile header (E1.4)
