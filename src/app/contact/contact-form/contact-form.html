@@ -1,0 +1,46 @@
+<section class="contact-form" [class.is-closing]="isClosing()" (animationend)="finishClosing()">
+  <header class="form-intro">
+    <img class="intro-logo" src="join-logo-white.svg" alt="Join" />
+    <h2 class="form-title">{{ isEditMode() ? 'Edit contact' : 'Add contact' }}</h2>
+    @if (!isEditMode()) {
+      <p class="form-subtitle">Tasks are better with a team!</p>
+    }
+    <span class="intro-divider"></span>
+  </header>
+  @if (editedContact(); as contact) {
+    <span class="avatar-initials" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</span>
+  } @else {
+    <figure class="avatar-placeholder">
+      <img class="avatar-icon" src="assets/icons/person-large.svg" alt="" />
+    </figure>
+  }
+  <form class="contact-fields" novalidate (submit)="saveContact($event)">
+    <app-form-field [fieldTree]="contactForm.name" placeholderText="Name" iconSource="assets/icons/contact-person.svg" />
+    <app-form-field [fieldTree]="contactForm.email" placeholderText="Email" inputType="email" iconSource="assets/icons/contact-mail.svg" [lowerCaseValue]="true" />
+    <app-form-field [fieldTree]="contactForm.phone" placeholderText="Phone" inputType="tel" iconSource="assets/icons/contact-call.svg" />
+    <p class="submit-error">{{ contactForm().errors()[0]?.message }}</p>
+    <footer class="form-actions">
+      @if (isEditMode()) {
+        <button type="button" class="secondary-button" (click)="requestDelete()">Delete</button>
+        <button type="submit" class="primary-button" [disabled]="contactForm().submitting()">
+          Save
+          <img class="button-icon" src="assets/icons/check-create-white.svg" alt="" />
+        </button>
+      } @else {
+        <button type="button" class="secondary-button mobile-hidden" (click)="closeForm()">
+          Cancel
+          <img class="button-icon icon-default" src="assets/icons/clear-x.svg" alt="" />
+          <img class="button-icon icon-hover" src="assets/icons/clear-x-hover.svg" alt="" />
+        </button>
+        <button type="submit" class="primary-button" [disabled]="contactForm().submitting()">
+          Create contact
+          <img class="button-icon" src="assets/icons/check-create-white.svg" alt="" />
+        </button>
+      }
+    </footer>
+  </form>
+  <button type="button" class="close-button" aria-label="Close" (click)="closeForm()">
+    <img class="close-dark" src="assets/icons/close-dark.svg" alt="" />
+    <img class="close-light" src="assets/icons/close-white.svg" alt="" />
+  </button>
+</section>

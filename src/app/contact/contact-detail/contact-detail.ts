@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { Contacts } from '../../services/contacts';
 import { getContactInitials } from '../../shared/contact-initials';
 
@@ -11,4 +11,6 @@ import { getContactInitials } from '../../shared/contact-initials';
 export class ContactDetail {
   protected readonly contactsService = inject(Contacts);
   protected readonly getContactInitials = getContactInitials;
+  readonly editClicked = output<void>();
+  readonly deleteClicked = output<void>();
 }

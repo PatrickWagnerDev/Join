@@ -1,31 +1,39 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Contacts } from '../services/contacts';
+import { ContactData } from '../models/contact-data';
 import { ContactList } from './contact-list/contact-list';
 import { ContactDetail } from './contact-detail/contact-detail';
-import { ContactAdd } from './contact-add/contact-add';
+import { ContactForm } from './contact-form/contact-form';
+import { ContactDelete } from './contact-delete/contact-delete';
 
 const TOAST_DURATION = 2000;
 
+type OverlayKind = 'add' | 'edit' | 'delete';
+
 @Component({
-  imports: [ContactList, ContactDetail, ContactAdd],
+  imports: [ContactList, ContactDetail, ContactForm, ContactDelete],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',
 })
 export class Contact {
-  readonly isFormOpen = signal(false);
-  readonly isToastVisible = signal(false);
+  private readonly contactsService = inject(Contacts);
+  readonly activeOverlay = signal<OverlayKind | null>(null);
+  readonly toastMessage = signal<string | null>(null);
+  readonly targetContact = signal<ContactData | null>(null);
 
-  openForm(): void {
-    this.isFormOpen.set(true);
+  openOverlay(overlayKind: OverlayKind): void {
+    this.targetContact.set(this.contactsService.selectedContact());
+    this.activeOverlay.set(overlayKind);
   }
 
-  closeForm(): void {
-    this.isFormOpen.set(false);
+  closeOverlay(): void {
+    this.activeOverlay.set(null);
   }
 
-  handleCreated(): void {
-    this.closeForm();
-    this.isToastVisible.set(true);
-    setTimeout(() => this.isToastVisible.set(false), TOAST_DURATION);
+  showToast(message: string): void {
+    this.closeOverlay();
+    this.toastMessage.set(message);
+    setTimeout(() => this.toastMessage.set(null), TOAST_DURATION);
   }
 }

@@ -53,11 +53,69 @@
   font-weight: 500;
 }
 
+.headline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
 .detail-name {
   margin: 0;
   overflow-wrap: anywhere;
   font-size: 2.9375rem;
   font-weight: 500;
+}
+
+.contact-actions {
+  position: static;
+  display: flex;
+  gap: 1rem;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  background: none;
+  list-style: none;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-divider);
+  }
+}
+
+.action-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  mask: var(--icon-source) center / contain no-repeat;
+}
+
+.edit-icon {
+  --icon-source: url('/assets/icons/edit.svg');
+}
+
+.delete-icon {
+  --icon-source: url('/assets/icons/delete.svg');
+}
+
+.menu-button {
+  display: none;
 }
 
 .info-heading {
@@ -168,5 +226,51 @@
   .detail-name {
     font-size: 2.25rem;
     font-weight: 700;
+  }
+
+  .contact-actions {
+    position: fixed;
+    inset: auto 1rem 9.25rem auto;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    border-radius: 1.25rem 1.25rem 0 1.25rem;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+
+    &:not(:popover-open) {
+      display: none;
+    }
+  }
+
+  .action-button {
+    padding: 0.5rem;
+  }
+
+  .menu-button {
+    position: fixed;
+    right: 1rem;
+    bottom: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--color-divider);
+    }
+  }
+
+  .menu-dots {
+    width: 0.25rem;
+    height: 1rem;
+    fill: var(--color-white);
   }
 }

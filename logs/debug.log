@@ -147,3 +147,15 @@
 - contact.scss: page background --color-background, toast --color-primary and --color-white
 - contact-list.scss: add button (Stefan) --color-primary and --color-white
 - Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
+
+2026-12-04 - Overlay slide duration per checklist
+- contact-add.scss: slide-in and slide-out duration changed from 450ms to 125ms (checklist requirement)
+
+2026-12-04 - Edit contact overlay and delete confirmation dialog
+- Figma copy used: edit overlay desktop node 48005:7645, mobile node 597:3917, mobile contact view 597:3831, contact options menu 71395:18181
+- contact-add renamed to contact-form (ContactForm): one component for add and edit, edit mode when editedContact input is set (title "Edit contact", initials avatar, Delete/Save buttons, prefilled via linkedSignal, updateContact, own email excluded from duplicate check, color kept)
+- New contact-delete (ContactDelete): confirmation dialog, deleteContact, clears selection, error message on failure
+- New src/styles/_overlay-dialog.scss: mixins slide-animation (125ms), slide-keyframes, dialog-buttons (secondary-button, primary-button, submit-error, form-actions), used by contact-form and contact-delete
+- contact-detail: Edit and Delete actions below the name (icons via CSS mask, hover blue); mobile: floating menu button with three dots opens the same actions as popover (HTML popover API, no JS state)
+- contact.ts/html: activeOverlay ('add' | 'edit' | 'delete'), targetContact snapshot (delete dialog stays until the slide-out ends), toast text per action, .add-overlay renamed to .contact-overlay
+- Build ok (budget warning 540 kB > 500 kB), tests: only known app.spec.ts title test fails
