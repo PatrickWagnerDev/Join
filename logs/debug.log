@@ -163,3 +163,11 @@
 - Values from Figma: height 96px, padding 20/40/20/96px, shadow 0 4px 4px 10%, claim 20px, help 32px #686868, avatar 56px border 3px; gap 1rem estimated
 - shell: header above main
 - tsc ok, tests: only known app.spec.ts title test fails; live server: no scrollbars, no console errors
+
+2026-12-04 - Desktop sidebar (E1.4)
+- New src/app/layout/sidebar/ (Sidebar: white logo, menu, Privacy Policy and Legal notice)
+- Only Contacts is a router link (routerLinkActive is-active), other items and legal links are placeholders without target
+- Menu icons from assets/summary_page via CSS mask with currentColor (active item white)
+- Figma: width 232px, padding 64px, #2A3647, shadow, item 46px, gap 15px, text #E7E7E7, active #091931, hover #2A3D59; logo-menu distance, legal gap and indent estimated
+- shell: sidebar left of header and main
+- tsc ok, tests: only known app.spec.ts title test fails; live server: active Contacts, no scrollbars, no console errors

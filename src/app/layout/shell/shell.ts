@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from '../header/header';
+import { Sidebar } from '../sidebar/sidebar';
 
 @Component({
-  imports: [RouterOutlet, Header],
+  imports: [RouterOutlet, Header, Sidebar],
   selector: 'app-shell',
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
