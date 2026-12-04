@@ -1,12 +1,11 @@
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { Contacts } from '../services/contacts';
+import { Toasts } from '../services/toasts';
 import { ContactData } from '../models/contact-data';
 import { ContactList } from './contact-list/contact-list';
 import { ContactDetail } from './contact-detail/contact-detail';
 import { ContactForm } from './contact-form/contact-form';
 import { ContactDelete } from './contact-delete/contact-delete';
-
-const TOAST_DURATION = 2000;
 
 type OverlayKind = 'add' | 'edit' | 'delete';
 
@@ -18,11 +17,9 @@ type OverlayKind = 'add' | 'edit' | 'delete';
 })
 export class Contact {
   private readonly contactsService = inject(Contacts);
+  private readonly toastsService = inject(Toasts);
   readonly activeOverlay = signal<OverlayKind | null>(null);
-  readonly toastMessage = signal<string | null>(null);
   readonly targetContact = signal<ContactData | null>(null);
-  readonly isToastClosing = signal(false);
-  private toastTimer?: ReturnType<typeof setTimeout>;
   private readonly contactForm = viewChild(ContactForm);
   private readonly contactDelete = viewChild(ContactDelete);
 
@@ -43,13 +40,6 @@ export class Contact {
 
   showToast(message: string): void {
     this.closeOverlay();
-    clearTimeout(this.toastTimer);
-    this.isToastClosing.set(false);
-    this.toastMessage.set(message);
-    this.toastTimer = setTimeout(() => this.isToastClosing.set(true), TOAST_DURATION);
-  }
-
-  finishToast(): void {
-    if (this.isToastClosing()) this.toastMessage.set(null);
+    this.toastsService.showToast(message);
   }
 }
