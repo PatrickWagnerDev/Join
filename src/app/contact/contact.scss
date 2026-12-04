@@ -1,7 +1,4 @@
-@use '../../styles/overlay-dialog' as overlay;
-
 :host {
-  --mobile-fab-bottom: 7rem;
   display: flex;
   height: 100%;
   background-color: var(--color-background);
@@ -16,72 +13,4 @@
   overflow-x: hidden;
   overflow-y: auto;
   background-color: rgba(0, 0, 0, 0.3);
-}
-
-.success-toast {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 1.25rem 1.5rem;
-  border-radius: 1.25rem;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-size: 1.25rem;
-  animation: toast-slide-in overlay.$slide-duration ease-out;
-
-  &.is-closing {
-    animation: toast-slide-out overlay.$slide-duration ease-out forwards;
-  }
-}
-
-@keyframes toast-slide-in {
-  from {
-    transform: translateX(100vw);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes toast-slide-out {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(100vw);
-  }
-}
-
-@keyframes toast-rise-in {
-  from {
-    transform: translate(-50%, 100vh);
-  }
-
-  to {
-    transform: translate(-50%, 0);
-  }
-}
-
-@keyframes toast-drop-out {
-  from {
-    transform: translate(-50%, 0);
-  }
-
-  to {
-    transform: translate(-50%, 100vh);
-  }
-}
-
-@media (max-width: 64rem) {
-  .success-toast {
-    bottom: calc(var(--mobile-fab-bottom) + 4.5rem);
-    animation-name: toast-rise-in;
-
-    &.is-closing {
-      animation-name: toast-drop-out;
-    }
-  }
 }

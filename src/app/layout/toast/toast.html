@@ -1,0 +1,4 @@
+@if (toastsService.toastMessage(); as message) {
+  <output class="success-toast" [class.is-closing]="toastsService.isToastClosing()"
+    (animationend)="toastsService.finishToast()">{{ message }}</output>
+}

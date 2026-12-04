@@ -232,3 +232,15 @@
 2026-12-04 - Merged dev into patrick
 - Merged origin/dev (Stefan: toast slides in and out like the overlays)
 - Conflict logs/debug.log: kept entries of both branches
+
+2026-12-04 - Central toast (colleague feedback: "Toast zentral ausloesbar")
+- New src/app/services/toasts.ts (Toasts): toastMessage, isToastClosing, showToast(message), finishToast; logic moved from contact.ts
+- New src/app/layout/toast/ (Toast, app-toast): renders the toast, styles and slide keyframes moved from contact.scss, z-index 3 above overlay and tab bar
+- shell.html/ts: <app-toast /> after the mobile nav, toast available on every page
+- contact.ts/html/scss: toast state, output and styles removed, showToast closes the overlay and calls Toasts.showToast
+- _variables.scss: --mobile-fab-bottom 7rem moved from contact :host to :root (toast in the shell needs it, usable for board and add task)
+- Usage in other pages: inject(Toasts).showToast(message)
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: toast moved into central service rendered in shell)
+- Conflict logs/debug.log: kept entries of both branches
