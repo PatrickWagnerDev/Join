@@ -171,3 +171,7 @@
 - Figma: width 232px, padding 64px, #2A3647, shadow, item 46px, gap 15px, text #E7E7E7, active #091931, hover #2A3D59; logo-menu distance, legal gap and indent estimated
 - shell: sidebar left of header and main
 - tsc ok, tests: only known app.spec.ts title test fails; live server: active Contacts, no scrollbars, no console errors
+
+2026-12-04 - Sidebar legal link hover (E1.4)
+- sidebar.scss: legal links hover bold and --color-button-hover (#124658) as in Figma "Text Button" Variant2 (user decision), transition 100ms
+- Live server: hover color rgb(18, 70, 88), weight 700
