@@ -150,3 +150,10 @@
 
 2026-12-04 - Dark Join logo
 - Added public/join-logo-dark.svg (copy of assets/favicon.svg) for the mobile header (E1.4)
+
+2026-12-04 - Shell and routing (E1.4)
+- New src/app/layout/shell/ (Shell with main and router-outlet)
+- app.routes.ts: shell route with child route contacts, empty path and unknown paths redirect to contacts
+- app.html: removed "Router test" line
+- shell.scss: height calc(100dvh - 1rem) compensates the default body margin until _reset.scss exists (remove then)
+- tsc ok, tests: only known app.spec.ts title test fails; live server: no scrollbars, list scrolls, redirect works, no console errors

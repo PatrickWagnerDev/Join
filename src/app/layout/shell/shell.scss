@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  height: calc(100dvh - 1rem);
+}
+
+.shell-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
