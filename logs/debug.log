@@ -212,3 +212,7 @@
 - contact-list.scss: add button hover --color-divider with shadow, active --color-button-active, transition 100ms; mobile round button hover --color-button-hover (Figma Secondary mobile contact)
 - contact-detail.scss: mobile menu button hover changed from --color-divider to --color-button-hover (Figma Menu Contact options)
 - Colors read from Figma screenshots and mapped to existing variables
+
+2026-12-04 - Merged dev into patrick
+- Fast-forward to origin/dev (Stefan: edit contact overlay, delete confirmation dialog, contact-form replaces contact-add, stricter email and name validation, mobile buttons and toast above tab bar, button hover states)
+- tsc ok, tests: only known app.spec.ts title test fails
