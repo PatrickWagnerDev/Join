@@ -94,3 +94,9 @@ a.menu-item {
     font-weight: 700;
   }
 }
+
+@media (max-width: 64rem) {
+  :host {
+    display: none;
+  }
+}

@@ -175,3 +175,10 @@
 2026-12-04 - Sidebar legal link hover (E1.4)
 - sidebar.scss: legal links hover bold and --color-button-hover (#124658) as in Figma "Text Button" Variant2 (user decision), transition 100ms
 - Live server: hover color rgb(18, 70, 88), weight 700
+
+2026-12-04 - Mobile header and tab bar (E1.4)
+- New src/app/layout/mobile-nav/ (MobileNav: tab bar below 64rem, only Contacts is a router link, tabs shrink to fit 320px)
+- header: dark logo, height 5rem, padding 1.25rem 1rem, claim and help hidden, avatar 2.5rem below 64rem (logo and avatar size estimated)
+- sidebar hidden below 64rem; shell column layout below 64rem, shell-column min-height 0 so the tab bar stays at the bottom
+- tsc ok, tests: only known app.spec.ts title test fails; live server 400px and 320px: no scrollbars, detail and back arrow work, overlay covers the tab bar, no console errors
+- Found in Stefans code (not changed): mobile add button touches the tab bar, toast is hidden behind the tab bar

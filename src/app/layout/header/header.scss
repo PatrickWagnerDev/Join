@@ -40,3 +40,29 @@
   border: 3px solid var(--color-primary);
   border-radius: 50%;
 }
+
+.header-logo {
+  display: none;
+  height: 2.5rem;
+}
+
+@media (max-width: 64rem) {
+  .app-header {
+    height: 5rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .header-logo {
+    display: block;
+  }
+
+  .header-claim,
+  .help-icon {
+    display: none;
+  }
+
+  .user-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

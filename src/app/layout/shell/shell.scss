@@ -8,10 +8,17 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
 }
 
 .page-content {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+}
+
+@media (max-width: 64rem) {
+  :host {
+    flex-direction: column;
+  }
 }
