@@ -67,9 +67,9 @@ export class ContactForm {
   }
 
   private buildContact(): Omit<ContactData, 'id'> {
-    const { name, email, phone } = this.contactModel();
+    const { name: NAME, email: EMAIL, phone: PHONE } = this.contactModel();
     const CONTACT_COLOR = this.editedContact()?.color ?? this.pickColor();
-    return { name: name.trim(), email: email.trim().toLowerCase(), phone: phone.trim(), color: CONTACT_COLOR };
+    return { name: NAME.trim(), email: EMAIL.trim().toLowerCase(), phone: PHONE.trim(), color: CONTACT_COLOR };
   }
 
   private isEmailTaken(email: string): boolean {

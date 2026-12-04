@@ -15,8 +15,8 @@ export class FormField {
   iconSource = input('');
 
   hasError(): boolean {
-    const fieldState = this.fieldTree()();
-    return fieldState.invalid() && fieldState.touched();
+    const FIELD_STATE = this.fieldTree()();
+    return FIELD_STATE.invalid() && FIELD_STATE.touched();
   }
 
   errorText(): string {
@@ -26,7 +26,7 @@ export class FormField {
 
   convertToLowerCase(): void {
     if (!this.lowerCaseValue()) return;
-    const fieldValue = this.fieldTree()().value;
-    fieldValue.set(fieldValue().toLowerCase());
+    const FIELD_VALUE = this.fieldTree()().value;
+    FIELD_VALUE.set(FIELD_VALUE().toLowerCase());
   }
 }

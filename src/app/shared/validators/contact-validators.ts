@@ -6,8 +6,8 @@ export interface ContactFormModel {
   phone: string;
 }
 
-const NAME_PATTERN = /^[A-Za-zÄÖÜäöüß'-]+(\s+[A-Za-zÄÖÜäöüß'-]+)+$/;
-const EMAIL_PATTERN = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+const NAME_PATTERN = /^\p{L}[\p{L}'-]*(\s+\p{L}[\p{L}'-]*)+$/u;
+const EMAIL_PATTERN = /^[a-z0-9._%+-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/;
 const PHONE_PATTERN = /^\+?\d+$/;
 
 export const ERROR_MESSAGES: Record<string, string> = {
@@ -25,9 +25,9 @@ export function createError(errorKind: string): ValidationError {
 }
 
 function checkRequired(value: string, checkValue: (trimmedValue: string) => ValidationError | null): ValidationError | null {
-  const trimmedValue = value.trim();
-  if (!trimmedValue) return createError('requiredField');
-  return checkValue(trimmedValue);
+  const TRIMMED_VALUE = value.trim();
+  if (!TRIMMED_VALUE) return createError('requiredField');
+  return checkValue(TRIMMED_VALUE);
 }
 
 function checkName(trimmedValue: string): ValidationError | null {

@@ -201,3 +201,9 @@
 - contact-list.scss: mobile add button bottom var(--mobile-fab-bottom) (was 5rem, touched the tab bar)
 - contact-detail.scss: menu button and options popover use the same variable
 - contact.scss: mobile toast bottom calc(var(--mobile-fab-bottom) + 4.5rem), above tab bar and button (was 2rem, hidden behind the tab bar; colleague feedback 320px/400px)
+
+2026-12-04 - Email and name validation (colleague feedback, Definition of Done)
+- contact-validators.ts: EMAIL_PATTERN domain built from parts ending with a dot, rejects test@test..de and test@.test.de (pasted proposal was missing the backslash before the dot)
+- contact-validators.ts: NAME_PATTERN with \p{L} and flag u, accepts accents (Jose Garcia with accents, Francois Nunez), rejects "- -" (pasted proposal was missing the * quantifier)
+- Regexes checked with node against all feedback examples
+- Local consts renamed to UPPER_CASE: contact-validators.ts TRIMMED_VALUE, form-field.ts FIELD_STATE and FIELD_VALUE, contact-form.ts NAME, EMAIL, PHONE (app.spec.ts left as generated)
