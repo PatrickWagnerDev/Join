@@ -207,3 +207,8 @@
 - contact-validators.ts: NAME_PATTERN with \p{L} and flag u, accepts accents (Jose Garcia with accents, Francois Nunez), rejects "- -" (pasted proposal was missing the * quantifier)
 - Regexes checked with node against all feedback examples
 - Local consts renamed to UPPER_CASE: contact-validators.ts TRIMMED_VALUE, form-field.ts FIELD_STATE and FIELD_VALUE, contact-form.ts NAME, EMAIL, PHONE (app.spec.ts left as generated)
+
+2026-12-04 - Add contact button hover (Figma component Primary-contact)
+- contact-list.scss: add button hover --color-divider with shadow, active --color-button-active, transition 100ms; mobile round button hover --color-button-hover (Figma Secondary mobile contact)
+- contact-detail.scss: mobile menu button hover changed from --color-divider to --color-button-hover (Figma Menu Contact options)
+- Colors read from Figma screenshots and mapped to existing variables

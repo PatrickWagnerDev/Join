@@ -27,6 +27,16 @@
   color: var(--color-white);
   font-size: 1.3125rem;
   cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-divider);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  &:active {
+    background-color: var(--color-button-active);
+  }
 }
 
 .letter-heading {
@@ -144,5 +154,9 @@
     margin: 0;
     padding: 0;
     border-radius: 50%;
+
+    &:hover {
+      background-color: var(--color-button-hover);
+    }
   }
 }
