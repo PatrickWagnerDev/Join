@@ -137,3 +137,8 @@
 2026-12-04 - Merged dev into patrick
 - Merged origin/dev (PR #10 global styles and design tokens, PR #11 add contact overlay styling)
 - Conflict logs/debug.log: kept entries of both branches
+
+2026-12-04 - Global color variables in contact list and detail
+- contact-list.scss, contact-detail.scss: hex colors replaced by --color-white, --color-primary, --color-border-light, --color-text-primary, --color-text-secondary, --color-divider (only own lines, add-button of Stefan unchanged)
+- Without variable: link blue #007cee and hover gradient
+- Build ok, tests: only known app.spec.ts title test fails, colors checked on live server

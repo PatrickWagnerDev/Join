@@ -10,7 +10,7 @@
   height: 100%;
   padding: 2rem 1.5rem;
   overflow-y: auto;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .add-button {
@@ -32,7 +32,7 @@
 .letter-heading {
   margin: 0;
   padding: 1rem 2.25rem;
-  border-bottom: 1px solid #d1d1d1;
+  border-bottom: 1px solid var(--color-border-light);
   font-size: 1.25rem;
   font-weight: 400;
 }
@@ -51,7 +51,7 @@
   padding: 0.9375rem 1.5rem;
   border: unset;
   border-radius: 0.625rem;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   text-align: left;
   cursor: pointer;
   position: relative;
@@ -74,10 +74,10 @@
   }
 
   &.is-selected {
-    background-color: #2a3647;
+    background-color: var(--color-primary);
 
     .contact-name {
-      color: #ffffff;
+      color: var(--color-white);
     }
   }
 }
@@ -90,9 +90,9 @@
   box-sizing: border-box;
   width: 2.625rem;
   height: 2.625rem;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-white);
   border-radius: 50%;
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 1rem;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .contact-name {
-  color: #000000;
+  color: var(--color-text-primary);
   font-size: 1.25rem;
 }
 

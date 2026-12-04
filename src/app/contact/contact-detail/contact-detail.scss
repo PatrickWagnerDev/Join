@@ -25,8 +25,8 @@
 .page-subtitle {
   margin: 0;
   padding-left: 1.5rem;
-  border-left: 3px solid #29abe2;
-  color: #2a3647;
+  border-left: 3px solid var(--color-divider);
+  color: var(--color-text-secondary);
   font-size: 1.6875rem;
   line-height: 3.6875rem;
 }
@@ -46,9 +46,9 @@
   box-sizing: border-box;
   width: 7.5rem;
   height: 7.5rem;
-  border: 3px solid #ffffff;
+  border: 3px solid var(--color-white);
   border-radius: 50%;
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 2.9375rem;
   font-weight: 500;
 }
@@ -90,7 +90,7 @@
 }
 
 .phone-link {
-  color: #000000;
+  color: var(--color-text-primary);
   text-decoration: none;
 }
 
@@ -144,7 +144,7 @@
       width: 5.625rem;
       height: 3px;
       margin-top: 0.5rem;
-      background-color: #29abe2;
+      background-color: var(--color-divider);
     }
   }
 
