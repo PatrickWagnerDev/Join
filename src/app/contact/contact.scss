@@ -1,4 +1,5 @@
 :host {
+  --mobile-fab-bottom: 7rem;
   display: flex;
   height: 100%;
   background-color: var(--color-background);
@@ -25,4 +26,10 @@
   background-color: var(--color-primary);
   color: var(--color-white);
   font-size: 1.25rem;
+}
+
+@media (max-width: 64rem) {
+  .success-toast {
+    bottom: calc(var(--mobile-fab-bottom) + 4.5rem);
+  }
 }

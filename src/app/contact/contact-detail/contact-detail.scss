@@ -230,7 +230,7 @@
 
   .contact-actions {
     position: fixed;
-    inset: auto 1rem 9.25rem auto;
+    inset: auto 1rem calc(var(--mobile-fab-bottom) + 4.25rem) auto;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.625rem;
@@ -250,7 +250,7 @@
   .menu-button {
     position: fixed;
     right: 1rem;
-    bottom: 5rem;
+    bottom: var(--mobile-fab-bottom);
     display: flex;
     align-items: center;
     justify-content: center;

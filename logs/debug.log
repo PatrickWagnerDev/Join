@@ -148,6 +148,41 @@
 - contact-list.scss: add button (Stefan) --color-primary and --color-white
 - Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
 
+2026-12-04 - Dark Join logo
+- Added public/join-logo-dark.svg (copy of assets/favicon.svg) for the mobile header (E1.4)
+
+2026-12-04 - Shell and routing (E1.4)
+- New src/app/layout/shell/ (Shell with main and router-outlet)
+- app.routes.ts: shell route with child route contacts, empty path and unknown paths redirect to contacts
+- app.html: removed "Router test" line
+- shell.scss: height calc(100dvh - 1rem) compensates the default body margin until _reset.scss exists (remove then)
+- tsc ok, tests: only known app.spec.ts title test fails; live server: no scrollbars, list scrolls, redirect works, no console errors
+
+2026-12-04 - Desktop header (E1.4)
+- New src/app/layout/header/ (Header: claim, help icon via CSS mask, empty avatar circle)
+- Values from Figma: height 96px, padding 20/40/20/96px, shadow 0 4px 4px 10%, claim 20px, help 32px #686868, avatar 56px border 3px; gap 1rem estimated
+- shell: header above main
+- tsc ok, tests: only known app.spec.ts title test fails; live server: no scrollbars, no console errors
+
+2026-12-04 - Desktop sidebar (E1.4)
+- New src/app/layout/sidebar/ (Sidebar: white logo, menu, Privacy Policy and Legal notice)
+- Only Contacts is a router link (routerLinkActive is-active), other items and legal links are placeholders without target
+- Menu icons from assets/summary_page via CSS mask with currentColor (active item white)
+- Figma: width 232px, padding 64px, #2A3647, shadow, item 46px, gap 15px, text #E7E7E7, active #091931, hover #2A3D59; logo-menu distance, legal gap and indent estimated
+- shell: sidebar left of header and main
+- tsc ok, tests: only known app.spec.ts title test fails; live server: active Contacts, no scrollbars, no console errors
+
+2026-12-04 - Sidebar legal link hover (E1.4)
+- sidebar.scss: legal links hover bold and --color-button-hover (#124658) as in Figma "Text Button" Variant2 (user decision), transition 100ms
+- Live server: hover color rgb(18, 70, 88), weight 700
+
+2026-12-04 - Mobile header and tab bar (E1.4)
+- New src/app/layout/mobile-nav/ (MobileNav: tab bar below 64rem, only Contacts is a router link, tabs shrink to fit 320px)
+- header: dark logo, height 5rem, padding 1.25rem 1rem, claim and help hidden, avatar 2.5rem below 64rem (logo and avatar size estimated)
+- sidebar hidden below 64rem; shell column layout below 64rem, shell-column min-height 0 so the tab bar stays at the bottom
+- tsc ok, tests: only known app.spec.ts title test fails; live server 400px and 320px: no scrollbars, detail and back arrow work, overlay covers the tab bar, no console errors
+- Found in Stefans code (not changed): mobile add button touches the tab bar, toast is hidden behind the tab bar
+
 2026-12-04 - Overlay slide duration per checklist
 - contact-add.scss: slide-in and slide-out duration changed from 450ms to 125ms (checklist requirement)
 
@@ -159,3 +194,10 @@
 - contact-detail: Edit and Delete actions below the name (icons via CSS mask, hover blue); mobile: floating menu button with three dots opens the same actions as popover (HTML popover API, no JS state)
 - contact.ts/html: activeOverlay ('add' | 'edit' | 'delete'), targetContact snapshot (delete dialog stays until the slide-out ends), toast text per action, .add-overlay renamed to .contact-overlay
 - Build ok (budget warning 540 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-04 - Merged dev into Stefan, mobile buttons and toast above the tab bar
+- Merged origin/dev (Patrick: shell, header, sidebar, mobile header and tab bar); conflict logs/debug.log: kept entries of both branches
+- contact.scss: --mobile-fab-bottom 7rem on :host (Figma: 2rem above the 5rem tab bar), inherited by list and detail
+- contact-list.scss: mobile add button bottom var(--mobile-fab-bottom) (was 5rem, touched the tab bar)
+- contact-detail.scss: menu button and options popover use the same variable
+- contact.scss: mobile toast bottom calc(var(--mobile-fab-bottom) + 4.5rem), above tab bar and button (was 2rem, hidden behind the tab bar; colleague feedback 320px/400px)
