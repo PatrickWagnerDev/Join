@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { Contacts } from '../services/contacts';
 import { ContactData } from '../models/contact-data';
 import { ContactList } from './contact-list/contact-list';
@@ -21,6 +21,8 @@ export class Contact {
   readonly activeOverlay = signal<OverlayKind | null>(null);
   readonly toastMessage = signal<string | null>(null);
   readonly targetContact = signal<ContactData | null>(null);
+  private readonly contactForm = viewChild(ContactForm);
+  private readonly contactDelete = viewChild(ContactDelete);
 
   openOverlay(overlayKind: OverlayKind): void {
     this.targetContact.set(this.contactsService.selectedContact());
@@ -29,6 +31,12 @@ export class Contact {
 
   closeOverlay(): void {
     this.activeOverlay.set(null);
+  }
+
+  closeOnBackdrop(pointerEvent: MouseEvent): void {
+    if (pointerEvent.target !== pointerEvent.currentTarget) return;
+    this.contactForm()?.closeForm();
+    this.contactDelete()?.closeDialog();
   }
 
   showToast(message: string): void {

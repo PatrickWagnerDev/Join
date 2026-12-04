@@ -216,3 +216,11 @@
 2026-12-04 - Merged dev into patrick
 - Fast-forward to origin/dev (Stefan: edit contact overlay, delete confirmation dialog, contact-form replaces contact-add, stricter email and name validation, mobile buttons and toast above tab bar, button hover states)
 - tsc ok, tests: only known app.spec.ts title test fails
+
+2026-12-04 - Close overlay on backdrop click
+- contact.ts/html: mousedown on .contact-overlay (only when the backdrop itself is the target) calls closeForm or closeDialog via viewChild, same slide-out as the X button
+- mousedown instead of click, so selecting text in an input and releasing outside does not close the overlay
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: close contact overlay on backdrop click)
+- Conflict logs/debug.log: kept entries of both branches
