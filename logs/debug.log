@@ -224,3 +224,11 @@
 2026-12-04 - Merged dev into patrick
 - Merged origin/dev (Stefan: close contact overlay on backdrop click)
 - Conflict logs/debug.log: kept entries of both branches
+
+2026-12-04 - Toast slide animation
+- contact.scss: toast slides in from the right and out to the right on desktop, from below and down on mobile, same duration as the overlays (overlay.$slide-duration, 125ms); keyframes keep translateX(-50%) for centering
+- contact.ts/html: isToastClosing signal, toast removed on animationend after slide-out, clearTimeout so an older timer does not close a newer toast
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: toast slides in and out like the overlays)
+- Conflict logs/debug.log: kept entries of both branches

@@ -21,6 +21,8 @@ export class Contact {
   readonly activeOverlay = signal<OverlayKind | null>(null);
   readonly toastMessage = signal<string | null>(null);
   readonly targetContact = signal<ContactData | null>(null);
+  readonly isToastClosing = signal(false);
+  private toastTimer?: ReturnType<typeof setTimeout>;
   private readonly contactForm = viewChild(ContactForm);
   private readonly contactDelete = viewChild(ContactDelete);
 
@@ -41,7 +43,13 @@ export class Contact {
 
   showToast(message: string): void {
     this.closeOverlay();
+    clearTimeout(this.toastTimer);
+    this.isToastClosing.set(false);
     this.toastMessage.set(message);
-    setTimeout(() => this.toastMessage.set(null), TOAST_DURATION);
+    this.toastTimer = setTimeout(() => this.isToastClosing.set(true), TOAST_DURATION);
+  }
+
+  finishToast(): void {
+    if (this.isToastClosing()) this.toastMessage.set(null);
   }
 }
