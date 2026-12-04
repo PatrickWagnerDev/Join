@@ -12,6 +12,7 @@ export class FormField {
   placeholderText = input('');
   inputType = input('text');
   lowerCaseValue = input(false);
+  iconSource = input('');
 
   hasError(): boolean {
     const fieldState = this.fieldTree()();
