@@ -142,3 +142,8 @@
 - contact-list.scss, contact-detail.scss: hex colors replaced by --color-white, --color-primary, --color-border-light, --color-text-primary, --color-text-secondary, --color-divider (only own lines, add-button of Stefan unchanged)
 - Without variable: link blue #007cee and hover gradient
 - Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
+
+2026-12-04 - Global color variables in contact page and add button
+- contact.scss: page background --color-background, toast --color-primary and --color-white
+- contact-list.scss: add button (Stefan) --color-primary and --color-white
+- Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
