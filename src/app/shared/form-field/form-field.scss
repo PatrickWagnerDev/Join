@@ -1,7 +1,9 @@
+@use '../../../styles/breakpoints' as *;
+
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--spacing-4);
   width: 100%;
 }
 
@@ -14,16 +16,16 @@
   box-sizing: border-box;
   width: 100%;
   padding: 0.8125rem 1.3125rem;
-  border: 1px solid rgba(107, 107, 107, 0.71);
-  border-radius: 0.625rem;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-s);
   background-color: var(--color-white);
   font: inherit;
-  font-size: 1.25rem;
-  line-height: 1.2;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-default);
   outline: none;
 
   &::placeholder {
-    color: rgba(107, 107, 107, 0.71);
+    color: var(--color-input-border);
   }
 
   &:focus {
@@ -52,12 +54,12 @@
 
 .error-message {
   min-height: 1.2rem;
-  font-size: 1rem;
-  line-height: 1.2;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
   color: var(--color-priority-urgent);
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   .form-input {
     padding-top: 0.4375rem;
     padding-bottom: 0.4375rem;

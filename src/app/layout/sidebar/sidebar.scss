@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 :host {
   position: relative;
   z-index: 2;
@@ -12,7 +14,7 @@
   height: 100%;
   padding: 4rem 0;
   background-color: var(--color-primary);
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-surface);
 }
 
 .sidebar-logo {
@@ -30,21 +32,18 @@
 .menu-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--spacing-8);
   box-sizing: border-box;
   height: 2.875rem;
   padding: 0 3.5rem;
-  color: #e7e7e7;
-  font-size: 1rem;
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xs);
   text-decoration: none;
 }
 
 a.menu-item {
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
-
   &:hover {
-    background-color: #2a3d59;
+    background-color: var(--color-nav-hover);
   }
 
   &.is-active {
@@ -80,22 +79,22 @@ a.menu-item {
 .sidebar-legal {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--spacing-20);
   padding-left: 3.875rem;
 }
 
 .legal-link {
-  color: #e7e7e7;
-  font-size: 1rem;
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xs);
   transition: color 100ms ease-in-out;
 
   &:hover {
     color: var(--color-button-hover);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   :host {
     display: none;
   }

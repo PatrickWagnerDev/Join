@@ -213,13 +213,25 @@
 - contact-detail.scss: mobile menu button hover changed from --color-divider to --color-button-hover (Figma Menu Contact options)
 - Colors read from Figma screenshots and mapped to existing variables
 
+2026-12-04 - Merged dev into patrick
+- Fast-forward to origin/dev (Stefan: edit contact overlay, delete confirmation dialog, contact-form replaces contact-add, stricter email and name validation, mobile buttons and toast above tab bar, button hover states)
+- tsc ok, tests: only known app.spec.ts title test fails
+
 2026-12-04 - Close overlay on backdrop click
 - contact.ts/html: mousedown on .contact-overlay (only when the backdrop itself is the target) calls closeForm or closeDialog via viewChild, same slide-out as the X button
 - mousedown instead of click, so selecting text in an input and releasing outside does not close the overlay
 
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: close contact overlay on backdrop click)
+- Conflict logs/debug.log: kept entries of both branches
+
 2026-12-04 - Toast slide animation
 - contact.scss: toast slides in from the right and out to the right on desktop, from below and down on mobile, same duration as the overlays (overlay.$slide-duration, 125ms); keyframes keep translateX(-50%) for centering
 - contact.ts/html: isToastClosing signal, toast removed on animationend after slide-out, clearTimeout so an older timer does not close a newer toast
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: toast slides in and out like the overlays)
+- Conflict logs/debug.log: kept entries of both branches
 
 2026-12-04 - Central toast (colleague feedback: "Toast zentral ausloesbar")
 - New src/app/services/toasts.ts (Toasts): toastMessage, isToastClosing, showToast(message), finishToast; logic moved from contact.ts
@@ -228,6 +240,10 @@
 - contact.ts/html/scss: toast state, output and styles removed, showToast closes the overlay and calls Toasts.showToast
 - _variables.scss: --mobile-fab-bottom 7rem moved from contact :host to :root (toast in the shell needs it, usable for board and add task)
 - Usage in other pages: inject(Toasts).showToast(message)
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: toast moved into central service rendered in shell)
+- Conflict logs/debug.log: kept entries of both branches
 
 2026-12-07 - Color variables from Patrick's Trello comment (E1.4)
 - _variables.scss: added --color-link #007cee, --color-hover-gradient-start #f9f9f9, --color-hover-gradient-end #f0f0f0, --color-input-border rgba(107, 107, 107, 0.71), --color-overlay-backdrop rgba(0, 0, 0, 0.3)
@@ -253,3 +269,56 @@
 
 2026-12-07 - Shell full viewport height after global reset
 - shell.scss: height calc(100dvh - 1rem) changed to 100dvh, _reset.scss (Naiba, E1.3) sets body margin 0, so the 1rem compensation left a gap below the tab bar
+
+2026-12-07 - Merged dev into patrick
+- Merged origin/dev (Naiba: E1.3 base styles, Stefan: shell uses full viewport height after global reset)
+- Conflict logs/debug.log: kept entries of both branches
+
+2026-12-07 - Mobile nav: keep tab labels on one line
+- .nav-tab gets white-space: nowrap so "Add Tasks" no longer wraps at 320px with the Inter font
+- Checked at 320px: all four labels single line, no overlap, no horizontal overflow
+
+2026-12-07 - Replace hardcoded colors and shadows with global variables (Sprint 1 final testing)
+- #007cee -> --color-link, hover gradient -> --color-hover-gradient-start/end, overlay backdrop -> --color-overlay-backdrop, #686868 -> --color-icon, #e7e7e7 -> --color-icon-light, input border -> --color-input-border
+- box-shadow values -> --shadow-surface, --shadow-soft, --shadow-hover
+- Touched files of the other members: contact, contact-delete, contact-detail, contact-form, contact-list, form-field, _overlay-dialog.scss
+- Left as is: #2a3d59 (nav hover, no variable) and drop-shadow filter in contact-form
+- Checked computed values in Chrome, no console errors
+
+2026-12-07 - Convert remaining sizes from px to rem (Sprint 1 final testing)
+- Divider line height and radius 3px -> 0.1875rem in contact-delete, contact-form, contact-detail (same rendered size at 16px root)
+- Kept in px on purpose: thin borders (1-3px), calc(... - 1px) border compensation, box-shadow offsets, SCSS breakpoint variables
+- Checked in Chrome: lines still 3px, dialogs unchanged, no console errors
+
+2026-12-07 - Remove component rules that duplicate the global reset (Sprint 1 final testing)
+- Removed cursor: pointer, border: none/unset and transition lines on buttons and links, now covered by _reset.scss (button, a)
+- Files: contact-delete, contact-detail, contact-form, contact-list, mobile-nav, sidebar, _overlay-dialog.scss (3 of them from other members)
+- Kept on purpose: border: none on the popover menu (UA border), ::before opacity transition, transition on non-link span.legal-link, cursor: not-allowed
+- Checked computed styles in Chrome: all buttons keep pointer, no border, 0.1s transition; no console errors
+
+2026-12-07 - Use global design variables for font sizes, weights, spacing and radii (Sprint 1 final testing)
+- 123 values in 11 scss files now use --font-size-*, --font-weight-*, --line-height-default, --spacing-*, --radius-* where the value matched a variable exactly
+- Files: contact, contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, sidebar, toast, form-field, _overlay-dialog.scss (7 of them from other members)
+- Not converted: values without a matching variable (e.g. 6.25rem, 1.875rem spacing), widths and heights, values inside calc()
+- Verified by comparing computed styles of all elements before and after: desktop (page, add, edit, delete) and 400px (detail, menu, add), 0 differences
+
+2026-12-07 - Add unit tests (Sprint 1 final testing)
+- New: contact-validators.spec.ts (required, name, email, phone incl. checklist cases), contact-initials.spec.ts, toasts.spec.ts
+- contacts.spec.ts: placeholder replaced by tests for loading and sorting, selecting, deleting and load error, with a mocked Supabase client (no network)
+- app.spec.ts: removed the failing title test that checked the old placeholder heading
+- Removed unnecessary tests: contact.spec.ts (generated placeholder that only created the page component), the duplicate valid-contact validator test and the toast restart edge case
+- Result: 5 test files, 36 tests, all passing
+
+2026-12-07 - Set $global-mobile-breakpoint to 64rem
+- Changed from 812px to 64rem (same value all components use in their media queries); the variable was not used anywhere else
+
+2026-12-07 - Add _breakpoints.scss and use it in all media queries
+- New src/styles/_breakpoints.scss with $global-mobile-breakpoint (64rem) and $global-tablet-breakpoint (1024px), moved out of _variables.scss so components do not pull in the :root block
+- 10 component stylesheets now use @media (max-width: $global-mobile-breakpoint) instead of a hardcoded 64rem: contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, shell, sidebar, toast, form-field
+- Checked in Chrome: layout switches between mobile and desktop exactly at 1024px / 1025px as before, no console errors
+
+2026-12-07 - Add --color-nav-hover and --shadow-icon variables
+- _variables.scss: --color-nav-hover (#2a3d59) and --shadow-icon (drop-shadow(0 0 2px rgba(0, 0, 0, 0.4)))
+- Used in sidebar.scss, mobile-nav.scss (hover) and contact-form.scss (avatar placeholder filter)
+- No hardcoded colors left in component stylesheets
+- Checked in Chrome: variables resolve, avatar filter unchanged, no console errors; nav hover could not be triggered (only the active Contacts link is a real link)

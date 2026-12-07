@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 :host {
   display: none;
   position: relative;
@@ -10,9 +12,9 @@
   justify-content: space-between;
   box-sizing: border-box;
   height: 5rem;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-16);
   background-color: var(--color-primary);
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-surface);
 }
 
 .nav-tab {
@@ -23,17 +25,15 @@
   justify-content: center;
   height: 4.75rem;
   border-radius: 1rem;
-  color: #e7e7e7;
-  font-size: 1rem;
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xs);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 a.nav-tab {
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
-
   &:hover {
-    background-color: #2a3d59;
+    background-color: var(--color-nav-hover);
   }
 
   &.is-active {
@@ -65,7 +65,7 @@ a.nav-tab {
   mask-image: url('/assets/summary_page/contacts.svg');
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   :host {
     display: block;
   }
