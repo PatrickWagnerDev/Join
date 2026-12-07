@@ -397,3 +397,7 @@
 2026-12-07 - E4.1 step 7: README table structure
 - README.md: documented tables tasks, subtasks and task_contacts, access note for all tables, dummy tasks
 - Documentation only, no code changed
+
+2026-12-07 - Add task route and menu links
+- New page src/app/task/add-task (AddTask) with title "Add Task", route /add-task
+- Sidebar and mobile nav: "Add Task" is a routerLink with active state; mobile label fixed from "Add Tasks" to "Add Task"
