@@ -284,3 +284,8 @@
 - Touched files of the other members: contact, contact-delete, contact-detail, contact-form, contact-list, form-field, _overlay-dialog.scss
 - Left as is: #2a3d59 (nav hover, no variable) and drop-shadow filter in contact-form
 - Checked computed values in Chrome, no console errors
+
+2026-12-07 - Convert remaining sizes from px to rem (Sprint 1 final testing)
+- Divider line height and radius 3px -> 0.1875rem in contact-delete, contact-form, contact-detail (same rendered size at 16px root)
+- Kept in px on purpose: thin borders (1-3px), calc(... - 1px) border compensation, box-shadow offsets, SCSS breakpoint variables
+- Checked in Chrome: lines still 3px, dialogs unchanged, no console errors
