@@ -326,3 +326,7 @@
 2026-12-07 - Mobile overlays slide in from the bottom
 - _overlay-dialog.scss: slide-animation switches to rise-in / drop-out keyframes below $global-mobile-breakpoint (125ms, translateY 100vh)
 - Applies to add contact, edit contact and delete dialog; desktop keeps the side slide
+
+2026-12-07 - Phone number requires at least 3 digits
+- contact-validators.ts: PHONE_MIN_DIGITS = 3, new error phoneTooShort ("Please enter at least 3 digits"); + does not count as digit
+- contact-validators.spec.ts: accepts 123, rejects 1, 12, +12 with phoneTooShort

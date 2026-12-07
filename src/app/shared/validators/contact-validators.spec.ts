@@ -42,8 +42,12 @@ describe('contactSchema', () => {
     (email) => expect(getErrorKinds('email', email)).toEqual(['invalidEmail']),
   );
 
-  it.each(['+49170123456', '0170123456'])('accepts the phone number %s', (phone) => {
+  it.each(['+49170123456', '0170123456', '123'])('accepts the phone number %s', (phone) => {
     expect(getErrorKinds('phone', phone)).toEqual([]);
+  });
+
+  it.each(['1', '12', '+12'])('rejects the too short phone number %s', (phone) => {
+    expect(getErrorKinds('phone', phone)).toEqual(['phoneTooShort']);
   });
 
   it.each(['abc', '+49 170', '++49170', '0170-123'])('rejects the phone number %s', (phone) => {

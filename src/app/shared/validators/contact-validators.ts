@@ -9,6 +9,7 @@ export interface ContactFormModel {
 const NAME_PATTERN = /^\p{L}[\p{L}'-]*(\s+\p{L}[\p{L}'-]*)+$/u;
 const EMAIL_PATTERN = /^[a-z0-9._%+-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/;
 const PHONE_PATTERN = /^\+?\d+$/;
+const PHONE_MIN_DIGITS = 3;
 
 export const ERROR_MESSAGES: Record<string, string> = {
   requiredField: 'This field is required',
@@ -17,6 +18,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   invalidEmail: 'Please enter a valid email',
   emailTaken: 'This email already exists',
   invalidPhone: 'Only digits, optionally starting with +',
+  phoneTooShort: 'Please enter at least 3 digits',
   saveFailed: 'Contact could not be saved',
 };
 
@@ -40,7 +42,9 @@ function checkEmail(trimmedValue: string): ValidationError | null {
 }
 
 function checkPhone(trimmedValue: string): ValidationError | null {
-  return PHONE_PATTERN.test(trimmedValue) ? null : createError('invalidPhone');
+  if (!PHONE_PATTERN.test(trimmedValue)) return createError('invalidPhone');
+  const DIGIT_COUNT = trimmedValue.replace('+', '').length;
+  return DIGIT_COUNT < PHONE_MIN_DIGITS ? createError('phoneTooShort') : null;
 }
 
 export function contactSchema(path: SchemaPathTree<ContactFormModel>): void {
