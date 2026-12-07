@@ -316,3 +316,9 @@
 - New src/styles/_breakpoints.scss with $global-mobile-breakpoint (64rem) and $global-tablet-breakpoint (1024px), moved out of _variables.scss so components do not pull in the :root block
 - 10 component stylesheets now use @media (max-width: $global-mobile-breakpoint) instead of a hardcoded 64rem: contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, shell, sidebar, toast, form-field
 - Checked in Chrome: layout switches between mobile and desktop exactly at 1024px / 1025px as before, no console errors
+
+2026-12-07 - Add --color-nav-hover and --shadow-icon variables
+- _variables.scss: --color-nav-hover (#2a3d59) and --shadow-icon (drop-shadow(0 0 2px rgba(0, 0, 0, 0.4)))
+- Used in sidebar.scss, mobile-nav.scss (hover) and contact-form.scss (avatar placeholder filter)
+- No hardcoded colors left in component stylesheets
+- Checked in Chrome: variables resolve, avatar filter unchanged, no console errors; nav hover could not be triggered (only the active Contacts link is a real link)

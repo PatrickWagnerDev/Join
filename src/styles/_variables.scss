@@ -33,6 +33,7 @@ $global-max-width: 1440px;
   --color-icon-light: #e7e7e7;
   --color-border-grey: #d9d9d9;
   --color-border-medium: #cdcdcd;
+  --color-nav-hover: #2a3d59;
 
   --font-size-xxs: 0.875rem;
   --font-size-xs: 1rem;
@@ -69,4 +70,5 @@ $global-max-width: 1440px;
   --shadow-surface: 0 0 4px rgba(0, 0, 0, 0.4);
   --shadow-subtle: 0 0 5px 3px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
+  --shadow-icon: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
 }

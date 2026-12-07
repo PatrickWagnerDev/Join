@@ -43,7 +43,7 @@
 
 a.menu-item {
   &:hover {
-    background-color: #2a3d59;
+    background-color: var(--color-nav-hover);
   }
 
   &.is-active {
