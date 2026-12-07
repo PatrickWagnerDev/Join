@@ -289,3 +289,9 @@
 - Divider line height and radius 3px -> 0.1875rem in contact-delete, contact-form, contact-detail (same rendered size at 16px root)
 - Kept in px on purpose: thin borders (1-3px), calc(... - 1px) border compensation, box-shadow offsets, SCSS breakpoint variables
 - Checked in Chrome: lines still 3px, dialogs unchanged, no console errors
+
+2026-12-07 - Remove component rules that duplicate the global reset (Sprint 1 final testing)
+- Removed cursor: pointer, border: none/unset and transition lines on buttons and links, now covered by _reset.scss (button, a)
+- Files: contact-delete, contact-detail, contact-form, contact-list, mobile-nav, sidebar, _overlay-dialog.scss (3 of them from other members)
+- Kept on purpose: border: none on the popover menu (UA border), ::before opacity transition, transition on non-link span.legal-link, cursor: not-allowed
+- Checked computed styles in Chrome: all buttons keep pointer, no border, 0.1s transition; no console errors

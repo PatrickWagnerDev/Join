@@ -21,13 +21,10 @@
   width: 100%;
   margin-bottom: 1rem;
   padding: 0.75rem 1.5rem;
-  border: none;
   border-radius: 0.625rem;
   background-color: var(--color-primary);
   color: var(--color-white);
   font-size: 1.3125rem;
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
 
   &:hover {
     background-color: var(--color-divider);
@@ -59,14 +56,11 @@
   gap: 2.1875rem;
   width: 100%;
   padding: 0.9375rem 1.5rem;
-  border: unset;
   border-radius: 0.625rem;
   background-color: var(--color-white);
   text-align: left;
-  cursor: pointer;
   position: relative;
   isolation: isolate;
-  transition: background-color 100ms ease-in-out;
 
   &::before {
     content: '';

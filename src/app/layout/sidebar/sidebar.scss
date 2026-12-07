@@ -40,9 +40,6 @@
 }
 
 a.menu-item {
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
-
   &:hover {
     background-color: #2a3d59;
   }

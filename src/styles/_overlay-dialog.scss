@@ -41,7 +41,6 @@ $slide-duration: 125ms;
     border-radius: 0.625rem;
     font: inherit;
     line-height: 1.2;
-    cursor: pointer;
   }
 
   .secondary-button {
@@ -71,7 +70,6 @@ $slide-duration: 125ms;
   }
 
   .primary-button {
-    border: none;
     background-color: var(--color-primary);
     color: var(--color-white);
     font-size: 1.3125rem;

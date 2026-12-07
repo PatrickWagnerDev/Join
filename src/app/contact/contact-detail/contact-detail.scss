@@ -87,12 +87,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0;
-  border: none;
   background: none;
   color: var(--color-primary);
   font: inherit;
   font-size: 1rem;
-  cursor: pointer;
 
   &:hover {
     color: var(--color-divider);
@@ -155,10 +153,7 @@
 .back-button {
   display: none;
   padding: 0;
-  border: unset;
   background: none;
-  cursor: pointer;
-  transition: opacity 100ms ease-in-out;
 }
 
 .back-icon {
@@ -257,11 +252,9 @@
     width: 3.5rem;
     height: 3.5rem;
     padding: 0;
-    border: none;
     border-radius: 50%;
     background-color: var(--color-primary);
     box-shadow: var(--shadow-hover);
-    cursor: pointer;
 
     &:hover {
       background-color: var(--color-button-hover);
