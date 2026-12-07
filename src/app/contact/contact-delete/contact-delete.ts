@@ -1,6 +1,7 @@
 import { Component, OutputEmitterRef, inject, input, output, signal } from '@angular/core';
 import { ContactData } from '../../models/contact-data';
 import { Contacts } from '../../services/contacts';
+import { Tasks } from '../../services/tasks';
 
 @Component({
   selector: 'app-contact-delete',
@@ -9,6 +10,7 @@ import { Contacts } from '../../services/contacts';
 })
 export class ContactDelete {
   private readonly contactService = inject(Contacts);
+  private readonly taskService = inject(Tasks);
   readonly contactToDelete = input.required<ContactData>();
   readonly dialogClosed = output<void>();
   readonly contactDeleted = output<void>();
@@ -22,6 +24,7 @@ export class ContactDelete {
     const IS_DELETED = await this.contactService.deleteContact(this.contactToDelete().id);
     this.isDeleting.set(false);
     if (!IS_DELETED) return this.hasError.set(true);
+    await this.taskService.loadTasks();
     this.contactService.selectContact(null);
     this.startClosing(this.contactDeleted);
   }

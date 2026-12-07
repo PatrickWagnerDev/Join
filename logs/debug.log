@@ -388,3 +388,8 @@
 - Checked the same select against the real database with the publishable key: 8 tasks with subtasks and contact ids
 - tsc ok, ng test 62 tests passing
 - Open in E4.1: reload tasks after deleting a contact (contact-delete.ts), README table structure
+
+2026-12-07 - E4.1 step 6: reload tasks after deleting a contact
+- contact-delete.ts (Stefan code, changed with permission in the testing phase): injects Tasks and calls loadTasks after a successful deleteContact
+- Live test in Chrome: temporary test contact linked to a task via SQL, deleted in the app. Requests: DELETE contacts, then GET tasks. Link removed by cascade, no console errors. Test contact removed, database back to 13 contacts and 8 tasks
+- tsc ok, ng test 62 tests passing, ng build without warnings
