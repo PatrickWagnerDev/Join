@@ -250,3 +250,6 @@
 - _reset.scss: button and a get the transition mixin globally
 - _layout.scss: unused grid code removed (.grid-container, app-navbar, .main-content, 1250px media query)
 - Teammate files not changed: shell calc(100dvh - 1rem) stays with Patrick, breakpoint variable open
+
+2026-12-07 - Shell full viewport height after global reset
+- shell.scss: height calc(100dvh - 1rem) changed to 100dvh, _reset.scss (Naiba, E1.3) sets body margin 0, so the 1rem compensation left a gap below the tab bar
