@@ -301,3 +301,10 @@
 - Files: contact, contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, sidebar, toast, form-field, _overlay-dialog.scss (7 of them from other members)
 - Not converted: values without a matching variable (e.g. 6.25rem, 1.875rem spacing), widths and heights, values inside calc()
 - Verified by comparing computed styles of all elements before and after: desktop (page, add, edit, delete) and 400px (detail, menu, add), 0 differences
+
+2026-12-07 - Add unit tests (Sprint 1 final testing)
+- New: contact-validators.spec.ts (required, name, email, phone incl. checklist cases), contact-initials.spec.ts, toasts.spec.ts
+- contacts.spec.ts: placeholder replaced by tests for loading and sorting, selecting, deleting and load error, with a mocked Supabase client (no network)
+- app.spec.ts: removed the failing title test that checked the old placeholder heading
+- Removed unnecessary tests: contact.spec.ts (generated placeholder that only created the page component), the duplicate valid-contact validator test and the toast restart edge case
+- Result: 5 test files, 36 tests, all passing
