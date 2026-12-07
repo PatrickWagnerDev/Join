@@ -143,7 +143,7 @@
 }
 
 .email-link {
-  color: #007cee;
+  color: var(--color-link);
   text-decoration: none;
 }
 
@@ -236,7 +236,7 @@
     padding: 0.625rem;
     border-radius: 1.25rem 1.25rem 0 1.25rem;
     background-color: var(--color-white);
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-soft);
 
     &:not(:popover-open) {
       display: none;
@@ -260,7 +260,7 @@
     border: none;
     border-radius: 50%;
     background-color: var(--color-primary);
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow-hover);
     cursor: pointer;
 
     &:hover {

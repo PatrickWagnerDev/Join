@@ -31,7 +31,7 @@
 
   &:hover {
     background-color: var(--color-divider);
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow-hover);
   }
 
   &:active {
@@ -74,7 +74,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background-image: linear-gradient(to bottom, #f9f9f9, #f0f0f0);
+    background-image: linear-gradient(to bottom, var(--color-hover-gradient-start), var(--color-hover-gradient-end));
     opacity: 0;
     transition: opacity 100ms ease-in-out;
   }
@@ -120,7 +120,7 @@
 
 .contact-email {
   overflow: hidden;
-  color: #007cee;
+  color: var(--color-link);
   font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;

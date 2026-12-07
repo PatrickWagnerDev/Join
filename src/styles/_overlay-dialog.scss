@@ -54,7 +54,7 @@ $slide-duration: 125ms;
       padding: calc(1rem - 1px);
       border: 2px solid var(--color-button-hover);
       color: var(--color-button-hover);
-      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--shadow-hover);
 
       .icon-default {
         display: none;
@@ -79,7 +79,7 @@ $slide-duration: 125ms;
 
     &:hover:not(:disabled) {
       background-color: var(--color-button-hover);
-      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--shadow-hover);
     }
 
     &:disabled {

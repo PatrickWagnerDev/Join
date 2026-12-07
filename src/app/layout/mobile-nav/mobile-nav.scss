@@ -12,7 +12,7 @@
   height: 5rem;
   padding: 0 1rem;
   background-color: var(--color-primary);
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-surface);
 }
 
 .nav-tab {
@@ -23,7 +23,7 @@
   justify-content: center;
   height: 4.75rem;
   border-radius: 1rem;
-  color: #e7e7e7;
+  color: var(--color-icon-light);
   font-size: 1rem;
   text-decoration: none;
   white-space: nowrap;

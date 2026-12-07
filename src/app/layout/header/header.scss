@@ -11,7 +11,7 @@
   height: 6rem;
   padding: 1.25rem 2.5rem 1.25rem 6rem;
   background-color: var(--color-white);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
 }
 
 .header-claim {
@@ -29,7 +29,7 @@
 .help-icon {
   width: 2rem;
   height: 2rem;
-  background-color: #686868;
+  background-color: var(--color-icon);
   mask: url('/assets/summary_page/help.svg') center / contain no-repeat;
 }
 

@@ -277,3 +277,10 @@
 2026-12-07 - Mobile nav: keep tab labels on one line
 - .nav-tab gets white-space: nowrap so "Add Tasks" no longer wraps at 320px with the Inter font
 - Checked at 320px: all four labels single line, no overlap, no horizontal overflow
+
+2026-12-07 - Replace hardcoded colors and shadows with global variables (Sprint 1 final testing)
+- #007cee -> --color-link, hover gradient -> --color-hover-gradient-start/end, overlay backdrop -> --color-overlay-backdrop, #686868 -> --color-icon, #e7e7e7 -> --color-icon-light, input border -> --color-input-border
+- box-shadow values -> --shadow-surface, --shadow-soft, --shadow-hover
+- Touched files of the other members: contact, contact-delete, contact-detail, contact-form, contact-list, form-field, _overlay-dialog.scss
+- Left as is: #2a3d59 (nav hover, no variable) and drop-shadow filter in contact-form
+- Checked computed values in Chrome, no console errors

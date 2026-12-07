@@ -14,7 +14,7 @@
   box-sizing: border-box;
   width: 100%;
   padding: 0.8125rem 1.3125rem;
-  border: 1px solid rgba(107, 107, 107, 0.71);
+  border: 1px solid var(--color-input-border);
   border-radius: 0.625rem;
   background-color: var(--color-white);
   font: inherit;
@@ -23,7 +23,7 @@
   outline: none;
 
   &::placeholder {
-    color: rgba(107, 107, 107, 0.71);
+    color: var(--color-input-border);
   }
 
   &:focus {
