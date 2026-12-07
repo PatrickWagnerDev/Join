@@ -416,3 +416,8 @@
 - New icons priority-urgent/medium/low.svg from Figma, used as CSS mask
 - FormField border and placeholder color via --field-border-color (fallback --color-input-border); task form sets it to --color-icon (#686868) like Figma
 - AddTask page top padding 7.75rem like Figma
+
+2026-12-07 - Save task from add task page
+- AddTask loads tasks on start (correct position at the end of the column), saves via Tasks.createTask with the button disabled while saving
+- On failure the red message "Task could not be saved" shows in the form footer
+- On success toast "Task added to board" and navigation to /board (route still missing, Naiba builds the board; until then the wildcard redirects to contacts)
