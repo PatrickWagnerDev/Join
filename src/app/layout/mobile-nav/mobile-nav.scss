@@ -1,0 +1,72 @@
+@use '../../../styles/breakpoints' as *;
+
+:host {
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+
+.mobile-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 5rem;
+  padding: 0 var(--spacing-16);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-surface);
+}
+
+.nav-tab {
+  display: flex;
+  flex: 0 1 5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 4.75rem;
+  border-radius: 1rem;
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xs);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.nav-tab {
+  &:hover {
+    background-color: var(--color-nav-hover);
+  }
+
+  &.is-active {
+    background-color: var(--color-button-active);
+    color: var(--color-white);
+  }
+}
+
+.tab-icon {
+  width: 1.875rem;
+  height: 1.875rem;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.summary-icon {
+  mask-image: url('/assets/summary_page/summary.svg');
+}
+
+.add-task-icon {
+  mask-image: url('/assets/summary_page/add-task.svg');
+}
+
+.board-icon {
+  mask-image: url('/assets/summary_page/board-icon.svg');
+}
+
+.contacts-icon {
+  mask-image: url('/assets/summary_page/contacts.svg');
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  :host {
+    display: block;
+  }
+}

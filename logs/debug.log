@@ -1,0 +1,324 @@
+2026-12-02 - Logs and Claude setup
+- Added logs/debug.log, ignored logs/ and CLAUDE.md in .gitignore
+- Moved docs/CLAUDE.md to project root
+
+2026-12-02 - Supabase setup
+- Installed @supabase/supabase-js
+- Supabase table contacts (id int8 identity, name, email unique, phone, color hex, created_at), RLS with open policies for anon and authenticated
+- 12 dummy contacts (domain join-demo.test, invalid phone numbers, avatar colors from Figma)
+- Revoked EXECUTE on public.rls_auto_enable() from public, anon, authenticated
+
+2026-12-02 - Environment and docs
+- Added src/environments/environment.ts (gitignored) and environment.example.ts
+- README: Supabase setup step and Database section
+
+2026-12-02 - Supabase service
+- Added src/app/services/supabase.ts (creates the Supabase client once)
+
+2026-12-02 - Add reusable contact validation
+- Added src/app/shared/validators/contact-validators.ts (requiredField, validateName, EMAIL_VALIDATOR, PHONE_VALIDATOR, ERROR_MESSAGES)
+- Added src/app/shared/form-field/ (reusable input with red error message below the field)
+- Phone is required; only digits with optional leading +
+
+2026-12-02 - Add start route
+- app.routes.ts: empty path '' now loads Contact component
+- app.html: removed Angular placeholder, added test text above router-outlet
+
+2026-12-02 - Stricter email validation
+- contact-validators.ts: EMAIL_PATTERN only allows lowercase letters, digits and . _ % + - (domain ending min. 2 letters)
+- Added validateEmail with own error emailUppercase ('Email must not contain uppercase letters')
+- EMAIL_VALIDATOR now points to validateEmail
+
+2026-12-03 - Merged dev into Stefan
+- Merged origin/dev (supabase service, icons, favicon changes) without conflicts
+- index.html: favicon now points to assets/favicon.svg (join-fav.ico was deleted in dev)
+- Created src/environments/environment.ts (gitignored) with Supabase URL and publishable key
+
+2026-12-03 - Email uppercase allowed, converted to lowercase
+- contact-validators.ts: removed emailUppercase error, validateEmail checks lowercased value
+- form-field: new input lowerCaseValue, convertToLowerCase() on blur lowercases the control value
+
+2026-12-03 - Removed environment.example.ts
+- Deleted src/environments/environment.example.ts on user request (environment.ts stays local, gitignored)
+
+2026-12-03 - Merged dev into patrick
+- Fast-forward merge of origin/dev (contact component, contacts service stub, validators, form field)
+- Merged own log entries into the shared logs/debug.log
+- README: setup step now describes creating environment.ts directly (environment.example.ts was removed)
+- Committed and pushed "merge own log entries and update readme setup"
+
+2026-12-03 - Contacts service and ContactData interface
+- Added src/app/models/contactData.ts (interface ContactData: id, name, email, phone, color)
+- contacts.ts: allContacts signal, loadContacts, createContact, updateContact, deleteContact, sortByName (errors return false/null, no console output)
+- supabase.ts: switched from @Injectable to @Service() like contacts.ts
+- contacts.ts: converted function comments from JSDoc to TSDoc
+- Committed and pushed "add contacts service and ContactData interface", opened PR to dev
+
+2026-12-03 - Naming convention
+- CLAUDE.md: file and folder names in kebab-case (team decision), camelCase for variables and functions
+
+2026-12-03 - Rename ContactData file
+- Renamed src/app/models/contactData.ts to contact-data.ts (kebab-case), updated import in contacts.ts
+
+2026-12-03 - Contact selection in service
+- contacts.ts: selectedContactId signal, selectedContact computed, selectContact()
+
+2026-12-03 - Contact list (E2.1)
+- Added src/app/contact/contact-list/ (ContactList: grouped by first letter, avatar with initials and DB color, selection via Contacts service)
+- contact.ts/contact.html: embedded <app-contact-list />
+- No font-family (comes with global styles), no hover effect yet, min font size 16px
+
+2026-12-03 - UPPER_CASE constants in contacts service
+- contacts.ts: destructured constants renamed to UPPER_CASE (LOADED_CONTACTS, LOAD_ERROR, SAVED_CONTACT, ...)
+- CLAUDE.md: const always UPPER_CASE, class names, min font size 16px, no font-family in components
+
+2026-12-03 - Shared contact initials
+- Added src/app/shared/contact-initials.ts (getContactInitials), ContactList uses it
+- CLAUDE.md: rem instead of px, mobile breakpoint max-width 64rem for now
+- contact-list.scss: sizes converted from px to rem (borders stay px)
+
+2026-12-03 - Contact detail (E2.2) desktop
+- Added src/app/contact/contact-detail/ (ContactDetail: title, avatar, name, email and phone of selected contact)
+- contact.ts/html: embedded <app-contact-detail />; contact.scss: flex layout, background #f6f7f8
+
+2026-12-03 - Contact detail (E2.2) mobile
+- Below 64rem list and detail switch: list hides when a contact is selected, detail hides without selection
+- Back arrow (arrow-left-blue.png) clears the selection; mobile sizes for title, avatar and name
+- contact-list: min-width 0 on mobile to prevent horizontal scroll
+- Tested at 400px and 320px: no horizontal scroll
+
+2026-12-03 - Contact list hover
+- contact-list.scss: hover gradient #f9f9f9 to #f0f0f0 (top to bottom, measured in Figma) via ::before with 100ms opacity transition, not on selected entry
+
+2026-12-03 - Merged dev into Stefan
+- Merged origin/dev (contacts service, ContactData interface, README setup, supabase.ts @Service)
+- Conflict logs/debug.log: kept shared version from dev, file is tracked again (reverts "stop tracking logs/debug.log")
+
+2026-12-03 - Renamed contactData.ts to kebab-case
+- src/app/models/contactData.ts -> contact-data.ts, import in contacts.ts updated
+
+2026-12-03 - Add contact with Signal Forms
+- contact-validators.ts: switched from Reactive Forms ValidatorFn to Signal Forms schema (contactSchema with validate), added createError, emailTaken and saveFailed messages
+- form-field: input fieldTree (FieldTree<string>) bound via [formField], lowercase on blur kept
+- New src/app/contact/contact-add/ (form with name, email, phone, submit() calls Contacts.createContact, button disabled while submitting, random avatar color from Supabase palette, duplicate email check)
+- contact.ts/html/scss: loads contacts, simple list with avatar, add button (icon only below 768px), overlay with contact-add, toast "Contact successfully created"
+- Build ok (budget warning 514 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-03 - Removed contact list from contact component
+- Contact list is built by Patrick: removed list markup, readInitials() and list styles
+- loadContacts() in ngOnInit kept for the duplicate email check in contact-add
+
+2026-12-03 - Merged dev into Stefan (contact list, detail, fonts)
+- Conflicts resolved: contact.ts/html/scss combine ContactList, ContactDetail and ContactAdd (overlay, toast), own loadContacts() removed (contact-list loads)
+- contact-list: add button at top with output addClicked, round icon button below 64rem (rem units)
+- logs/debug.log: kept entries of both branches
+- src/styles/_fonts.scss: font urls changed from './assets/...' to '/assets/...' (build could not resolve them)
+- Build ok (budget warning 522 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-03 - Merged dev into patrick
+- Fast-forward to origin/dev (PR #8 contact list/detail, PR #7 fonts and scss styles, PR #9 contact add form)
+- tsc ok, tests: only known app.spec.ts title test fails
+
+2026-12-03 - Styled add contact overlay (Figma)
+- Figma copy of the Join design used (overlay desktop node 576:4756, mobile node 597:3724)
+- contact-add.html/scss: dark intro panel with logo, title, subtitle, divider; avatar placeholder; form; cancel and create buttons with icons; close button (dark on desktop, white on mobile)
+- Mobile below 64rem: stacked layout, no logo, no cancel button, avatar overlaps the intro panel
+- form-field: new input iconSource (icon inside the field on the right), styles in rem, error message 1rem
+- New icons from Figma in public/assets/icons: contact-person, contact-mail, contact-call, close-dark, close-white, person-large
+- contact.scss: overlay scrolls if the form is taller than the screen
+- Hover only on create button (--color-button-hover), cancel hover still open
+- Build ok (budget warning 527 kB), tests: only known app.spec.ts title test fails
+- Hover from Figma components page (Secondary 70:797, Primary check button 70:812): cancel gets 2px border, text and icon #124658 (new icon clear-x-hover.svg) and shadow; create gets #124658 background and shadow. Close button has no hover variant in Figma
+- Overlay slides in from the right (600ms ease-out) and slides out to the right on cancel, close and after saving; contact-add emits formClosed/contactCreated on animationend (isClosing, startClosing, finishClosing)
+- contact.scss: .add-overlay overflow-x hidden, prevents a horizontal scrollbar during the slide animation (overlay jumped at the end)
+- contact-add.scss: slide duration changed from 600ms to 450ms (user decision, looks smoother)
+- Mobile add button was behind the contact entries: contact-list.scss .add-button z-index 1, contact.scss .add-overlay z-index 2 (overlay stays in front of the button)
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (PR #10 global styles and design tokens, PR #11 add contact overlay styling)
+- Conflict logs/debug.log: kept entries of both branches
+
+2026-12-04 - Global color variables in contact list and detail
+- contact-list.scss, contact-detail.scss: hex colors replaced by --color-white, --color-primary, --color-border-light, --color-text-primary, --color-text-secondary, --color-divider (only own lines, add-button of Stefan unchanged)
+- Without variable: link blue #007cee and hover gradient
+- Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
+
+2026-12-04 - Global color variables in contact page and add button
+- contact.scss: page background --color-background, toast --color-primary and --color-white
+- contact-list.scss: add button (Stefan) --color-primary and --color-white
+- Build ok, tests: only known app.spec.ts title test fails, colors checked on live server
+
+2026-12-04 - Dark Join logo
+- Added public/join-logo-dark.svg (copy of assets/favicon.svg) for the mobile header (E1.4)
+
+2026-12-04 - Shell and routing (E1.4)
+- New src/app/layout/shell/ (Shell with main and router-outlet)
+- app.routes.ts: shell route with child route contacts, empty path and unknown paths redirect to contacts
+- app.html: removed "Router test" line
+- shell.scss: height calc(100dvh - 1rem) compensates the default body margin until _reset.scss exists (remove then)
+- tsc ok, tests: only known app.spec.ts title test fails; live server: no scrollbars, list scrolls, redirect works, no console errors
+
+2026-12-04 - Desktop header (E1.4)
+- New src/app/layout/header/ (Header: claim, help icon via CSS mask, empty avatar circle)
+- Values from Figma: height 96px, padding 20/40/20/96px, shadow 0 4px 4px 10%, claim 20px, help 32px #686868, avatar 56px border 3px; gap 1rem estimated
+- shell: header above main
+- tsc ok, tests: only known app.spec.ts title test fails; live server: no scrollbars, no console errors
+
+2026-12-04 - Desktop sidebar (E1.4)
+- New src/app/layout/sidebar/ (Sidebar: white logo, menu, Privacy Policy and Legal notice)
+- Only Contacts is a router link (routerLinkActive is-active), other items and legal links are placeholders without target
+- Menu icons from assets/summary_page via CSS mask with currentColor (active item white)
+- Figma: width 232px, padding 64px, #2A3647, shadow, item 46px, gap 15px, text #E7E7E7, active #091931, hover #2A3D59; logo-menu distance, legal gap and indent estimated
+- shell: sidebar left of header and main
+- tsc ok, tests: only known app.spec.ts title test fails; live server: active Contacts, no scrollbars, no console errors
+
+2026-12-04 - Sidebar legal link hover (E1.4)
+- sidebar.scss: legal links hover bold and --color-button-hover (#124658) as in Figma "Text Button" Variant2 (user decision), transition 100ms
+- Live server: hover color rgb(18, 70, 88), weight 700
+
+2026-12-04 - Mobile header and tab bar (E1.4)
+- New src/app/layout/mobile-nav/ (MobileNav: tab bar below 64rem, only Contacts is a router link, tabs shrink to fit 320px)
+- header: dark logo, height 5rem, padding 1.25rem 1rem, claim and help hidden, avatar 2.5rem below 64rem (logo and avatar size estimated)
+- sidebar hidden below 64rem; shell column layout below 64rem, shell-column min-height 0 so the tab bar stays at the bottom
+- tsc ok, tests: only known app.spec.ts title test fails; live server 400px and 320px: no scrollbars, detail and back arrow work, overlay covers the tab bar, no console errors
+- Found in Stefans code (not changed): mobile add button touches the tab bar, toast is hidden behind the tab bar
+
+2026-12-04 - Overlay slide duration per checklist
+- contact-add.scss: slide-in and slide-out duration changed from 450ms to 125ms (checklist requirement)
+
+2026-12-04 - Edit contact overlay and delete confirmation dialog
+- Figma copy used: edit overlay desktop node 48005:7645, mobile node 597:3917, mobile contact view 597:3831, contact options menu 71395:18181
+- contact-add renamed to contact-form (ContactForm): one component for add and edit, edit mode when editedContact input is set (title "Edit contact", initials avatar, Delete/Save buttons, prefilled via linkedSignal, updateContact, own email excluded from duplicate check, color kept)
+- New contact-delete (ContactDelete): confirmation dialog, deleteContact, clears selection, error message on failure
+- New src/styles/_overlay-dialog.scss: mixins slide-animation (125ms), slide-keyframes, dialog-buttons (secondary-button, primary-button, submit-error, form-actions), used by contact-form and contact-delete
+- contact-detail: Edit and Delete actions below the name (icons via CSS mask, hover blue); mobile: floating menu button with three dots opens the same actions as popover (HTML popover API, no JS state)
+- contact.ts/html: activeOverlay ('add' | 'edit' | 'delete'), targetContact snapshot (delete dialog stays until the slide-out ends), toast text per action, .add-overlay renamed to .contact-overlay
+- Build ok (budget warning 540 kB > 500 kB), tests: only known app.spec.ts title test fails
+
+2026-12-04 - Merged dev into Stefan, mobile buttons and toast above the tab bar
+- Merged origin/dev (Patrick: shell, header, sidebar, mobile header and tab bar); conflict logs/debug.log: kept entries of both branches
+- contact.scss: --mobile-fab-bottom 7rem on :host (Figma: 2rem above the 5rem tab bar), inherited by list and detail
+- contact-list.scss: mobile add button bottom var(--mobile-fab-bottom) (was 5rem, touched the tab bar)
+- contact-detail.scss: menu button and options popover use the same variable
+- contact.scss: mobile toast bottom calc(var(--mobile-fab-bottom) + 4.5rem), above tab bar and button (was 2rem, hidden behind the tab bar; colleague feedback 320px/400px)
+
+2026-12-04 - Email and name validation (colleague feedback, Definition of Done)
+- contact-validators.ts: EMAIL_PATTERN domain built from parts ending with a dot, rejects test@test..de and test@.test.de (pasted proposal was missing the backslash before the dot)
+- contact-validators.ts: NAME_PATTERN with \p{L} and flag u, accepts accents (Jose Garcia with accents, Francois Nunez), rejects "- -" (pasted proposal was missing the * quantifier)
+- Regexes checked with node against all feedback examples
+- Local consts renamed to UPPER_CASE: contact-validators.ts TRIMMED_VALUE, form-field.ts FIELD_STATE and FIELD_VALUE, contact-form.ts NAME, EMAIL, PHONE (app.spec.ts left as generated)
+
+2026-12-04 - Add contact button hover (Figma component Primary-contact)
+- contact-list.scss: add button hover --color-divider with shadow, active --color-button-active, transition 100ms; mobile round button hover --color-button-hover (Figma Secondary mobile contact)
+- contact-detail.scss: mobile menu button hover changed from --color-divider to --color-button-hover (Figma Menu Contact options)
+- Colors read from Figma screenshots and mapped to existing variables
+
+2026-12-04 - Merged dev into patrick
+- Fast-forward to origin/dev (Stefan: edit contact overlay, delete confirmation dialog, contact-form replaces contact-add, stricter email and name validation, mobile buttons and toast above tab bar, button hover states)
+- tsc ok, tests: only known app.spec.ts title test fails
+
+2026-12-04 - Close overlay on backdrop click
+- contact.ts/html: mousedown on .contact-overlay (only when the backdrop itself is the target) calls closeForm or closeDialog via viewChild, same slide-out as the X button
+- mousedown instead of click, so selecting text in an input and releasing outside does not close the overlay
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: close contact overlay on backdrop click)
+- Conflict logs/debug.log: kept entries of both branches
+
+2026-12-04 - Toast slide animation
+- contact.scss: toast slides in from the right and out to the right on desktop, from below and down on mobile, same duration as the overlays (overlay.$slide-duration, 125ms); keyframes keep translateX(-50%) for centering
+- contact.ts/html: isToastClosing signal, toast removed on animationend after slide-out, clearTimeout so an older timer does not close a newer toast
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: toast slides in and out like the overlays)
+- Conflict logs/debug.log: kept entries of both branches
+
+2026-12-04 - Central toast (colleague feedback: "Toast zentral ausloesbar")
+- New src/app/services/toasts.ts (Toasts): toastMessage, isToastClosing, showToast(message), finishToast; logic moved from contact.ts
+- New src/app/layout/toast/ (Toast, app-toast): renders the toast, styles and slide keyframes moved from contact.scss, z-index 3 above overlay and tab bar
+- shell.html/ts: <app-toast /> after the mobile nav, toast available on every page
+- contact.ts/html/scss: toast state, output and styles removed, showToast closes the overlay and calls Toasts.showToast
+- _variables.scss: --mobile-fab-bottom 7rem moved from contact :host to :root (toast in the shell needs it, usable for board and add task)
+- Usage in other pages: inject(Toasts).showToast(message)
+
+2026-12-04 - Merged dev into patrick
+- Merged origin/dev (Stefan: toast moved into central service rendered in shell)
+- Conflict logs/debug.log: kept entries of both branches
+
+2026-12-07 - Color variables from Patrick's Trello comment (E1.4)
+- _variables.scss: added --color-link #007cee, --color-hover-gradient-start #f9f9f9, --color-hover-gradient-end #f0f0f0, --color-input-border rgba(107, 107, 107, 0.71), --color-overlay-backdrop rgba(0, 0, 0, 0.3)
+- _reset.scss: body { margin: 0; } already present, no change
+- shell.scss: calc(100dvh - 1rem) not changed, teammate's file, open question
+- Components not changed, colors are replaced by the component owners
+
+2026-12-07 - Base styling system (Sprint 1, User Experience / Design)
+- _variables.scss: font sizes (--font-size-xs to --font-size-xxxl), font weights (400/500/600/700), spacing (--spacing-xxs to --spacing-xxl), radius (--radius-s/m/l/round), shadows (--shadow-soft/hover/surface); values taken from existing component styles, rem
+- New _mixins.scss: $transition-duration 100ms, @mixin transition($property), usage: @use '../../../styles/mixins' as *; @include transition(background-color);
+- _reset.scss: body overflow-x hidden, button border unset and cursor pointer, input/textarea/select border unset; body margin 0 kept for E1.4
+- _layout.scss: app-shell max-width $global-max-width (1440px), centered with margin-inline auto
+- Teammate files (shell, header, sidebar, mobile-nav, contact components) not changed
+- Fix: app-shell max-width removed, it centered the whole app incl. sidebar and header and left empty space on the left on wide screens
+- _layout.scss: .page-content gets --color-background, pages inside .page-content get max-width $global-max-width (1440px), left-aligned next to the sidebar like the Figma desktop view
+
+2026-12-07 - E1.3 Figma check and base styles
+- _variables.scss: added from Figma --color-error, --color-icon, --color-icon-light, --color-border-grey, --color-border-medium, --font-size-xxs (14px), --line-height-default (1.2), --shadow-subtle, --shadow-card; spacing renamed to px scale --spacing-4 to --spacing-48 incl. 10/12/20; unused media queries (--error-font-size, --padding-*) removed
+- _mixins.scss: transition mixin accepts several properties (transition-property/duration/timing-function), 100ms ease-in-out as in the Figma prototype
+- _reset.scss: button and a get the transition mixin globally
+- _layout.scss: unused grid code removed (.grid-container, app-navbar, .main-content, 1250px media query)
+- Teammate files not changed: shell calc(100dvh - 1rem) stays with Patrick, breakpoint variable open
+
+2026-12-07 - Shell full viewport height after global reset
+- shell.scss: height calc(100dvh - 1rem) changed to 100dvh, _reset.scss (Naiba, E1.3) sets body margin 0, so the 1rem compensation left a gap below the tab bar
+
+2026-12-07 - Merged dev into patrick
+- Merged origin/dev (Naiba: E1.3 base styles, Stefan: shell uses full viewport height after global reset)
+- Conflict logs/debug.log: kept entries of both branches
+
+2026-12-07 - Mobile nav: keep tab labels on one line
+- .nav-tab gets white-space: nowrap so "Add Tasks" no longer wraps at 320px with the Inter font
+- Checked at 320px: all four labels single line, no overlap, no horizontal overflow
+
+2026-12-07 - Replace hardcoded colors and shadows with global variables (Sprint 1 final testing)
+- #007cee -> --color-link, hover gradient -> --color-hover-gradient-start/end, overlay backdrop -> --color-overlay-backdrop, #686868 -> --color-icon, #e7e7e7 -> --color-icon-light, input border -> --color-input-border
+- box-shadow values -> --shadow-surface, --shadow-soft, --shadow-hover
+- Touched files of the other members: contact, contact-delete, contact-detail, contact-form, contact-list, form-field, _overlay-dialog.scss
+- Left as is: #2a3d59 (nav hover, no variable) and drop-shadow filter in contact-form
+- Checked computed values in Chrome, no console errors
+
+2026-12-07 - Convert remaining sizes from px to rem (Sprint 1 final testing)
+- Divider line height and radius 3px -> 0.1875rem in contact-delete, contact-form, contact-detail (same rendered size at 16px root)
+- Kept in px on purpose: thin borders (1-3px), calc(... - 1px) border compensation, box-shadow offsets, SCSS breakpoint variables
+- Checked in Chrome: lines still 3px, dialogs unchanged, no console errors
+
+2026-12-07 - Remove component rules that duplicate the global reset (Sprint 1 final testing)
+- Removed cursor: pointer, border: none/unset and transition lines on buttons and links, now covered by _reset.scss (button, a)
+- Files: contact-delete, contact-detail, contact-form, contact-list, mobile-nav, sidebar, _overlay-dialog.scss (3 of them from other members)
+- Kept on purpose: border: none on the popover menu (UA border), ::before opacity transition, transition on non-link span.legal-link, cursor: not-allowed
+- Checked computed styles in Chrome: all buttons keep pointer, no border, 0.1s transition; no console errors
+
+2026-12-07 - Use global design variables for font sizes, weights, spacing and radii (Sprint 1 final testing)
+- 123 values in 11 scss files now use --font-size-*, --font-weight-*, --line-height-default, --spacing-*, --radius-* where the value matched a variable exactly
+- Files: contact, contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, sidebar, toast, form-field, _overlay-dialog.scss (7 of them from other members)
+- Not converted: values without a matching variable (e.g. 6.25rem, 1.875rem spacing), widths and heights, values inside calc()
+- Verified by comparing computed styles of all elements before and after: desktop (page, add, edit, delete) and 400px (detail, menu, add), 0 differences
+
+2026-12-07 - Add unit tests (Sprint 1 final testing)
+- New: contact-validators.spec.ts (required, name, email, phone incl. checklist cases), contact-initials.spec.ts, toasts.spec.ts
+- contacts.spec.ts: placeholder replaced by tests for loading and sorting, selecting, deleting and load error, with a mocked Supabase client (no network)
+- app.spec.ts: removed the failing title test that checked the old placeholder heading
+- Removed unnecessary tests: contact.spec.ts (generated placeholder that only created the page component), the duplicate valid-contact validator test and the toast restart edge case
+- Result: 5 test files, 36 tests, all passing
+
+2026-12-07 - Set $global-mobile-breakpoint to 64rem
+- Changed from 812px to 64rem (same value all components use in their media queries); the variable was not used anywhere else
+
+2026-12-07 - Add _breakpoints.scss and use it in all media queries
+- New src/styles/_breakpoints.scss with $global-mobile-breakpoint (64rem) and $global-tablet-breakpoint (1024px), moved out of _variables.scss so components do not pull in the :root block
+- 10 component stylesheets now use @media (max-width: $global-mobile-breakpoint) instead of a hardcoded 64rem: contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, shell, sidebar, toast, form-field
+- Checked in Chrome: layout switches between mobile and desktop exactly at 1024px / 1025px as before, no console errors
+
+2026-12-07 - Add --color-nav-hover and --shadow-icon variables
+- _variables.scss: --color-nav-hover (#2a3d59) and --shadow-icon (drop-shadow(0 0 2px rgba(0, 0, 0, 0.4)))
+- Used in sidebar.scss, mobile-nav.scss (hover) and contact-form.scss (avatar placeholder filter)
+- No hardcoded colors left in component stylesheets
+- Checked in Chrome: variables resolve, avatar filter unchanged, no console errors; nav hover could not be triggered (only the active Contacts link is a real link)

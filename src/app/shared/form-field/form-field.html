@@ -1,0 +1,17 @@
+<label class="form-field">
+  <span class="input-wrapper">
+    <input
+      class="form-input"
+      [class.has-icon]="iconSource()"
+      [type]="inputType()"
+      [placeholder]="placeholderText()"
+      [formField]="fieldTree()"
+      [class.input-invalid]="hasError()"
+      (blur)="convertToLowerCase()"
+    />
+    @if (iconSource()) {
+      <img class="input-icon" [src]="iconSource()" alt="" />
+    }
+  </span>
+  <span class="error-message">{{ errorText() }}</span>
+</label>

@@ -1,0 +1,50 @@
+<section class="contact-detail">
+  <header class="detail-header">
+    <h1 class="page-title">Contacts</h1>
+    <p class="page-subtitle">Better with a team</p>
+    <button type="button" class="back-button" aria-label="Back to contact list"
+      (click)="contactsService.selectContact(null)">
+      <img class="back-icon" src="assets/icons/arrow-left-blue.png" alt="">
+    </button>
+  </header>
+  @if (contactsService.selectedContact(); as selectedContact) {
+    <article class="contact-card">
+      <header class="card-headline">
+        <span class="detail-avatar" [style.background-color]="selectedContact.color">{{ getContactInitials(selectedContact.name) }}</span>
+        <section class="headline-content">
+          <h2 class="detail-name">{{ selectedContact.name }}</h2>
+          <menu id="contact-menu" class="contact-actions" popover>
+            <li>
+              <button type="button" class="action-button" popovertarget="contact-menu" popovertargetaction="hide"
+                (click)="editClicked.emit()">
+                <span class="action-icon edit-icon"></span>
+                Edit
+              </button>
+            </li>
+            <li>
+              <button type="button" class="action-button" popovertarget="contact-menu" popovertargetaction="hide"
+                (click)="deleteClicked.emit()">
+                <span class="action-icon delete-icon"></span>
+                Delete
+              </button>
+            </li>
+          </menu>
+        </section>
+      </header>
+      <h3 class="info-heading">Contact Information</h3>
+      <dl class="info-list">
+        <dt class="info-label">Email</dt>
+        <dd class="info-value"><a class="email-link" [href]="'mailto:' + selectedContact.email">{{ selectedContact.email }}</a></dd>
+        <dt class="info-label">Phone</dt>
+        <dd class="info-value"><a class="phone-link" [href]="'tel:' + selectedContact.phone">{{ selectedContact.phone }}</a></dd>
+      </dl>
+    </article>
+    <button type="button" class="menu-button" popovertarget="contact-menu" aria-label="Contact options">
+      <svg class="menu-dots" viewBox="0 0 4 16" aria-hidden="true">
+        <circle cx="2" cy="2" r="2" />
+        <circle cx="2" cy="8" r="2" />
+        <circle cx="2" cy="14" r="2" />
+      </svg>
+    </button>
+  }
+</section>

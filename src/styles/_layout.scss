@@ -1,0 +1,9 @@
+@use 'variables' as *;
+
+.page-content {
+  background-color: var(--color-background);
+}
+
+.page-content > * {
+  max-width: $global-max-width;
+}

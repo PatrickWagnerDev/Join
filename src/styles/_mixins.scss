@@ -1,0 +1,7 @@
+$transition-duration: 100ms;
+
+@mixin transition($properties: all) {
+  transition-property: $properties;
+  transition-duration: $transition-duration;
+  transition-timing-function: ease-in-out;
+}

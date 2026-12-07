@@ -1,0 +1,74 @@
+// SCSS Variables
+$global-max-width: 1440px;
+
+
+// CSS Root Variables
+:root {
+  --color-background: #f6f7f8;
+  --color-text-primary: #000000;
+  --color-text-secondary: #2a3647;
+  --color-primary: #2a3647;
+  --color-button-hover: #124658;
+  --color-button-active: #091931;
+  --font-family: 'Inter', sans-serif;
+  --color-divider: #29abe2;
+  --mobile-fab-bottom: 7rem;
+
+  // Shared design tokens 
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-border-light: #d1d1d1;
+  --color-icon-muted: #a8a8a8;
+  --color-surface-hover: #f0f4f8;
+  --color-priority-urgent: #ff3d00;
+  --color-priority-medium: #ffa800;
+  --color-priority-low: #7ae229;
+  --color-link: #007cee;
+  --color-hover-gradient-start: #f9f9f9;
+  --color-hover-gradient-end: #f0f0f0;
+  --color-input-border: rgba(107, 107, 107, 0.71);
+  --color-overlay-backdrop: rgba(0, 0, 0, 0.3);
+  --color-error: #fd5b4f;
+  --color-icon: #686868;
+  --color-icon-light: #e7e7e7;
+  --color-border-grey: #d9d9d9;
+  --color-border-medium: #cdcdcd;
+  --color-nav-hover: #2a3d59;
+
+  --font-size-xxs: 0.875rem;
+  --font-size-xs: 1rem;
+  --font-size-s: 1.25rem;
+  --font-size-m: 1.3125rem;
+  --font-size-l: 1.6875rem;
+  --font-size-xl: 2.25rem;
+  --font-size-xxl: 2.9375rem;
+  --font-size-xxxl: 3.8125rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-default: 1.2;
+
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-10: 0.625rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-40: 2.5rem;
+  --spacing-48: 3rem;
+
+  --radius-s: 0.625rem;
+  --radius-m: 1.25rem;
+  --radius-l: 1.875rem;
+  --radius-round: 50%;
+
+  --shadow-soft: 0 4px 4px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 4px rgba(0, 0, 0, 0.25);
+  --shadow-surface: 0 0 4px rgba(0, 0, 0, 0.4);
+  --shadow-subtle: 0 0 5px 3px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
+  --shadow-icon: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+}

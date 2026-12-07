@@ -1,0 +1,101 @@
+@use '../../../styles/breakpoints' as *;
+
+:host {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 14.5rem;
+  height: 100%;
+  padding: 4rem 0;
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-surface);
+}
+
+.sidebar-logo {
+  align-self: center;
+  width: 6.25rem;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem;
+  margin: 7rem 0 auto;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  height: 2.875rem;
+  padding: 0 3.5rem;
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xs);
+  text-decoration: none;
+}
+
+a.menu-item {
+  &:hover {
+    background-color: var(--color-nav-hover);
+  }
+
+  &.is-active {
+    background-color: var(--color-button-active);
+    color: var(--color-white);
+  }
+}
+
+.menu-icon {
+  flex-shrink: 0;
+  width: 1.875rem;
+  height: 1.875rem;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.summary-icon {
+  mask-image: url('/assets/summary_page/summary.svg');
+}
+
+.add-task-icon {
+  mask-image: url('/assets/summary_page/add-task.svg');
+}
+
+.board-icon {
+  mask-image: url('/assets/summary_page/board-icon.svg');
+}
+
+.contacts-icon {
+  mask-image: url('/assets/summary_page/contacts.svg');
+}
+
+.sidebar-legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding-left: 3.875rem;
+}
+
+.legal-link {
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xs);
+  transition: color 100ms ease-in-out;
+
+  &:hover {
+    color: var(--color-button-hover);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  :host {
+    display: none;
+  }
+}

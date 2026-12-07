@@ -1,0 +1,29 @@
+@use 'mixins' as *;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  overflow-x: hidden;
+}
+
+button {
+  border: unset;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  border: unset;
+}
+
+button,
+a {
+  @include transition((background-color, color, border-color, box-shadow, opacity));
+}
