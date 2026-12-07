@@ -308,3 +308,6 @@
 - app.spec.ts: removed the failing title test that checked the old placeholder heading
 - Removed unnecessary tests: contact.spec.ts (generated placeholder that only created the page component), the duplicate valid-contact validator test and the toast restart edge case
 - Result: 5 test files, 36 tests, all passing
+
+2026-12-07 - Set $global-mobile-breakpoint to 64rem
+- Changed from 812px to 64rem (same value all components use in their media queries); the variable was not used anywhere else
