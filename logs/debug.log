@@ -311,3 +311,8 @@
 
 2026-12-07 - Set $global-mobile-breakpoint to 64rem
 - Changed from 812px to 64rem (same value all components use in their media queries); the variable was not used anywhere else
+
+2026-12-07 - Add _breakpoints.scss and use it in all media queries
+- New src/styles/_breakpoints.scss with $global-mobile-breakpoint (64rem) and $global-tablet-breakpoint (1024px), moved out of _variables.scss so components do not pull in the :root block
+- 10 component stylesheets now use @media (max-width: $global-mobile-breakpoint) instead of a hardcoded 64rem: contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, shell, sidebar, toast, form-field
+- Checked in Chrome: layout switches between mobile and desktop exactly at 1024px / 1025px as before, no console errors

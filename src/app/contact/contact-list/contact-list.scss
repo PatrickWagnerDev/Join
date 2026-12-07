@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 :host {
   display: block;
   flex-shrink: 0;
@@ -120,7 +122,7 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   :host {
     flex: 1;
     min-width: 0;

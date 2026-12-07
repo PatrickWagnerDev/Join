@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 :host {
   position: relative;
   z-index: 1;
@@ -46,7 +48,7 @@
   height: 2.5rem;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   .app-header {
     height: 5rem;
     padding: var(--spacing-20) var(--spacing-16);

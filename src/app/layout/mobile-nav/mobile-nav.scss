@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 :host {
   display: none;
   position: relative;
@@ -63,7 +65,7 @@ a.nav-tab {
   mask-image: url('/assets/summary_page/contacts.svg');
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   :host {
     display: block;
   }

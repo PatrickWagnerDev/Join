@@ -1,4 +1,5 @@
 @use '../../../styles/overlay-dialog' as overlay;
+@use '../../../styles/breakpoints' as *;
 
 @include overlay.slide-keyframes;
 @include overlay.dialog-buttons;
@@ -64,7 +65,7 @@
   background-color: transparent;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   .delete-dialog {
     padding: var(--spacing-40) var(--spacing-24) var(--spacing-32);
   }

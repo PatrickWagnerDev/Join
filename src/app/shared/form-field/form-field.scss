@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 .form-field {
   display: flex;
   flex-direction: column;
@@ -57,7 +59,7 @@
   color: var(--color-priority-urgent);
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   .form-input {
     padding-top: 0.4375rem;
     padding-bottom: 0.4375rem;

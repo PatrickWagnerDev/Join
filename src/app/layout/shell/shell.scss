@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as *;
+
 :host {
   display: flex;
   height: 100dvh;
@@ -17,7 +19,7 @@
   overflow: hidden;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   :host {
     flex-direction: column;
   }

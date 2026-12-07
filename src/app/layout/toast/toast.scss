@@ -1,4 +1,5 @@
 @use '../../../styles/overlay-dialog' as overlay;
+@use '../../../styles/breakpoints' as *;
 
 .success-toast {
   position: fixed;
@@ -58,7 +59,7 @@
   }
 }
 
-@media (max-width: 64rem) {
+@media (max-width: $global-mobile-breakpoint) {
   .success-toast {
     bottom: calc(var(--mobile-fab-bottom) + 4.5rem);
     animation-name: toast-rise-in;
