@@ -15,7 +15,7 @@
   align-items: center;
   width: min(75.75rem, 100%);
   min-height: 37rem;
-  border-radius: 1.875rem;
+  border-radius: var(--radius-l);
   overflow: hidden;
   background-color: var(--color-white);
 }
@@ -28,7 +28,7 @@
   flex: 0 0 29.1875rem;
   align-self: stretch;
   box-sizing: border-box;
-  padding: 4.125rem 3rem;
+  padding: 4.125rem var(--spacing-48);
   background-color: var(--color-primary);
   color: var(--color-white);
 }
@@ -36,27 +36,27 @@
 .intro-logo {
   width: 3.475rem;
   height: auto;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--spacing-12);
 }
 
 .form-title {
   margin: 0;
-  font-size: 3.8125rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--font-size-xxxl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-default);
 }
 
 .form-subtitle {
-  margin: 0.5rem 0 0;
-  font-size: 1.6875rem;
-  line-height: 1.2;
+  margin: var(--spacing-8) 0 0;
+  font-size: var(--font-size-l);
+  line-height: var(--line-height-default);
 }
 
 .intro-divider {
   display: block;
   width: 5.625rem;
   height: 0.1875rem;
-  margin-top: 1rem;
+  margin-top: var(--spacing-16);
   border-radius: 0.1875rem;
   background-color: var(--color-divider);
 }
@@ -72,7 +72,7 @@
   height: 7.5rem;
   margin: 0 4.5rem 4rem 5.1875rem;
   border: 3px solid var(--color-white);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
 }
 
@@ -82,8 +82,8 @@
 
 .avatar-initials {
   color: var(--color-white);
-  font-size: 2.9375rem;
-  font-weight: 500;
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-medium);
 }
 
 .avatar-icon {
@@ -94,9 +94,9 @@
 .contact-fields {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--spacing-8);
   width: 26.375rem;
-  margin-right: 3rem;
+  margin-right: var(--spacing-48);
 }
 
 .close-button {
@@ -109,7 +109,7 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background-color: transparent;
 }
 
@@ -122,7 +122,7 @@
     flex-direction: column;
     width: min(24.75rem, 100%);
     min-height: 0;
-    padding-bottom: 2rem;
+    padding-bottom: var(--spacing-32);
     box-shadow: var(--shadow-surface);
   }
 
@@ -130,7 +130,7 @@
     flex: none;
     align-self: stretch;
     height: 22rem;
-    padding: 4.125rem 1.5rem;
+    padding: 4.125rem var(--spacing-24);
   }
 
   .intro-logo {
@@ -138,16 +138,16 @@
   }
 
   .form-title {
-    font-size: 2.9375rem;
+    font-size: var(--font-size-xxl);
   }
 
   .form-subtitle {
-    font-size: 1.25rem;
+    font-size: var(--font-size-s);
   }
 
   .avatar-placeholder,
   .avatar-initials {
-    margin: -3.75rem 0 2rem;
+    margin: -3.75rem 0 var(--spacing-32);
   }
 
   .contact-fields {
@@ -155,7 +155,7 @@
     width: 100%;
     max-width: 22.75rem;
     margin: 0;
-    padding: 0 1rem;
+    padding: 0 var(--spacing-16);
     gap: 0;
   }
 
@@ -168,11 +168,11 @@
   }
 
   .primary-button {
-    padding: 1.125rem 0.625rem;
+    padding: 1.125rem var(--spacing-10);
   }
 
   .secondary-button {
-    padding: 1.125rem 0.625rem;
+    padding: 1.125rem var(--spacing-10);
 
     &:hover {
       padding: calc(1.125rem - 1px) calc(0.625rem - 1px);

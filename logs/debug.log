@@ -295,3 +295,9 @@
 - Files: contact-delete, contact-detail, contact-form, contact-list, mobile-nav, sidebar, _overlay-dialog.scss (3 of them from other members)
 - Kept on purpose: border: none on the popover menu (UA border), ::before opacity transition, transition on non-link span.legal-link, cursor: not-allowed
 - Checked computed styles in Chrome: all buttons keep pointer, no border, 0.1s transition; no console errors
+
+2026-12-07 - Use global design variables for font sizes, weights, spacing and radii (Sprint 1 final testing)
+- 123 values in 11 scss files now use --font-size-*, --font-weight-*, --line-height-default, --spacing-*, --radius-* where the value matched a variable exactly
+- Files: contact, contact-delete, contact-detail, contact-form, contact-list, header, mobile-nav, sidebar, toast, form-field, _overlay-dialog.scss (7 of them from other members)
+- Not converted: values without a matching variable (e.g. 6.25rem, 1.875rem spacing), widths and heights, values inside calc()
+- Verified by comparing computed styles of all elements before and after: desktop (page, add, edit, delete) and 400px (detail, menu, add), 0 differences

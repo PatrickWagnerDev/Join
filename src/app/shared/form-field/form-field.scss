@@ -1,7 +1,7 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--spacing-4);
   width: 100%;
 }
 
@@ -15,11 +15,11 @@
   width: 100%;
   padding: 0.8125rem 1.3125rem;
   border: 1px solid var(--color-input-border);
-  border-radius: 0.625rem;
+  border-radius: var(--radius-s);
   background-color: var(--color-white);
   font: inherit;
-  font-size: 1.25rem;
-  line-height: 1.2;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-default);
   outline: none;
 
   &::placeholder {
@@ -52,8 +52,8 @@
 
 .error-message {
   min-height: 1.2rem;
-  font-size: 1rem;
-  line-height: 1.2;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
   color: var(--color-priority-urgent);
 }
 

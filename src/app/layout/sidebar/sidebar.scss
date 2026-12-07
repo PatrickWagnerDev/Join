@@ -30,12 +30,12 @@
 .menu-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--spacing-8);
   box-sizing: border-box;
   height: 2.875rem;
   padding: 0 3.5rem;
   color: var(--color-icon-light);
-  font-size: 1rem;
+  font-size: var(--font-size-xs);
   text-decoration: none;
 }
 
@@ -77,18 +77,18 @@ a.menu-item {
 .sidebar-legal {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--spacing-20);
   padding-left: 3.875rem;
 }
 
 .legal-link {
   color: var(--color-icon-light);
-  font-size: 1rem;
+  font-size: var(--font-size-xs);
   transition: color 100ms ease-in-out;
 
   &:hover {
     color: var(--color-button-hover);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 }
 

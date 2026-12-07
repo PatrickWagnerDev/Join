@@ -16,8 +16,8 @@
   align-items: flex-start;
   box-sizing: border-box;
   width: min(32rem, 100%);
-  padding: 3rem;
-  border-radius: 1.875rem;
+  padding: var(--spacing-48);
+  border-radius: var(--radius-l);
   background-color: var(--color-white);
   box-shadow: var(--shadow-surface);
 }
@@ -25,23 +25,23 @@
 .dialog-title {
   margin: 0;
   color: var(--color-primary);
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-default);
 }
 
 .dialog-divider {
   display: block;
   width: 5.625rem;
   height: 0.1875rem;
-  margin: 1rem 0 1.5rem;
+  margin: var(--spacing-16) 0 var(--spacing-24);
   border-radius: 0.1875rem;
   background-color: var(--color-divider);
 }
 
 .dialog-text {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--font-size-s);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -60,13 +60,13 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background-color: transparent;
 }
 
 @media (max-width: 64rem) {
   .delete-dialog {
-    padding: 2.5rem 1.5rem 2rem;
+    padding: var(--spacing-40) var(--spacing-24) var(--spacing-32);
   }
 
   .dialog-title {
@@ -79,7 +79,7 @@
 
   .secondary-button,
   .primary-button {
-    padding: 1rem 0.75rem;
+    padding: var(--spacing-16) var(--spacing-12);
   }
 
   .secondary-button:hover {

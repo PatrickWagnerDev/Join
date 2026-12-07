@@ -8,7 +8,7 @@
   width: 100%;
   max-width: 25rem;
   height: 100%;
-  padding: 2rem 1.5rem;
+  padding: var(--spacing-32) var(--spacing-24);
   overflow-y: auto;
   background-color: var(--color-white);
 }
@@ -17,14 +17,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--spacing-16);
   width: 100%;
-  margin-bottom: 1rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.625rem;
+  margin-bottom: var(--spacing-16);
+  padding: var(--spacing-12) var(--spacing-24);
+  border-radius: var(--radius-s);
   background-color: var(--color-primary);
   color: var(--color-white);
-  font-size: 1.3125rem;
+  font-size: var(--font-size-m);
 
   &:hover {
     background-color: var(--color-divider);
@@ -38,10 +38,10 @@
 
 .letter-heading {
   margin: 0;
-  padding: 1rem 2.25rem;
+  padding: var(--spacing-16) 2.25rem;
   border-bottom: 1px solid var(--color-border-light);
-  font-size: 1.25rem;
-  font-weight: 400;
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
 }
 
 .contact-entries {
@@ -55,8 +55,8 @@
   align-items: center;
   gap: 2.1875rem;
   width: 100%;
-  padding: 0.9375rem 1.5rem;
-  border-radius: 0.625rem;
+  padding: 0.9375rem var(--spacing-24);
+  border-radius: var(--radius-s);
   background-color: var(--color-white);
   text-align: left;
   position: relative;
@@ -95,9 +95,9 @@
   width: 2.625rem;
   height: 2.625rem;
   border: 2px solid var(--color-white);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   color: var(--color-white);
-  font-size: 1rem;
+  font-size: var(--font-size-xs);
 }
 
 .contact-text {
@@ -109,13 +109,13 @@
 
 .contact-name {
   color: var(--color-text-primary);
-  font-size: 1.25rem;
+  font-size: var(--font-size-s);
 }
 
 .contact-email {
   overflow: hidden;
   color: var(--color-link);
-  font-size: 1rem;
+  font-size: var(--font-size-xs);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -147,7 +147,7 @@
     height: 3.5rem;
     margin: 0;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
 
     &:hover {
       background-color: var(--color-button-hover);
