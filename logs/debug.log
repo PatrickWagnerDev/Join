@@ -244,3 +244,32 @@
 2026-12-04 - Merged dev into patrick
 - Merged origin/dev (Stefan: toast moved into central service rendered in shell)
 - Conflict logs/debug.log: kept entries of both branches
+
+2026-12-07 - Color variables from Patrick's Trello comment (E1.4)
+- _variables.scss: added --color-link #007cee, --color-hover-gradient-start #f9f9f9, --color-hover-gradient-end #f0f0f0, --color-input-border rgba(107, 107, 107, 0.71), --color-overlay-backdrop rgba(0, 0, 0, 0.3)
+- _reset.scss: body { margin: 0; } already present, no change
+- shell.scss: calc(100dvh - 1rem) not changed, teammate's file, open question
+- Components not changed, colors are replaced by the component owners
+
+2026-12-07 - Base styling system (Sprint 1, User Experience / Design)
+- _variables.scss: font sizes (--font-size-xs to --font-size-xxxl), font weights (400/500/600/700), spacing (--spacing-xxs to --spacing-xxl), radius (--radius-s/m/l/round), shadows (--shadow-soft/hover/surface); values taken from existing component styles, rem
+- New _mixins.scss: $transition-duration 100ms, @mixin transition($property), usage: @use '../../../styles/mixins' as *; @include transition(background-color);
+- _reset.scss: body overflow-x hidden, button border unset and cursor pointer, input/textarea/select border unset; body margin 0 kept for E1.4
+- _layout.scss: app-shell max-width $global-max-width (1440px), centered with margin-inline auto
+- Teammate files (shell, header, sidebar, mobile-nav, contact components) not changed
+- Fix: app-shell max-width removed, it centered the whole app incl. sidebar and header and left empty space on the left on wide screens
+- _layout.scss: .page-content gets --color-background, pages inside .page-content get max-width $global-max-width (1440px), left-aligned next to the sidebar like the Figma desktop view
+
+2026-12-07 - E1.3 Figma check and base styles
+- _variables.scss: added from Figma --color-error, --color-icon, --color-icon-light, --color-border-grey, --color-border-medium, --font-size-xxs (14px), --line-height-default (1.2), --shadow-subtle, --shadow-card; spacing renamed to px scale --spacing-4 to --spacing-48 incl. 10/12/20; unused media queries (--error-font-size, --padding-*) removed
+- _mixins.scss: transition mixin accepts several properties (transition-property/duration/timing-function), 100ms ease-in-out as in the Figma prototype
+- _reset.scss: button and a get the transition mixin globally
+- _layout.scss: unused grid code removed (.grid-container, app-navbar, .main-content, 1250px media query)
+- Teammate files not changed: shell calc(100dvh - 1rem) stays with Patrick, breakpoint variable open
+
+2026-12-07 - Shell full viewport height after global reset
+- shell.scss: height calc(100dvh - 1rem) changed to 100dvh, _reset.scss (Naiba, E1.3) sets body margin 0, so the 1rem compensation left a gap below the tab bar
+
+2026-12-07 - Merged dev into patrick
+- Merged origin/dev (Naiba: E1.3 base styles, Stefan: shell uses full viewport height after global reset)
+- Conflict logs/debug.log: kept entries of both branches
