@@ -368,3 +368,8 @@
 - Applied migration create_tasks_subtasks_task_contacts (tables tasks, subtasks, task_contacts, check constraints, position double precision, ON DELETE CASCADE for task_id and contact_id, indexes, RLS with open policies like contacts)
 - Checked: 3 tables exist with RLS on, 11 policies, security advisor without findings, performance advisor only notes the new indexes as not used yet (no data)
 - No code changed in this step
+
+2026-12-07 - E4.1 step 3: dummy tasks
+- Inserted 8 tasks (2 per status), 18 subtasks and 16 task-contact links into Supabase (contacts 1 to 12, test contact 21 not used)
+- Checked counts by query: 8 / 18 / 16, per status 2 each
+- No code changed in this step
