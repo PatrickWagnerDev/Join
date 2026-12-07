@@ -323,6 +323,12 @@
 - No hardcoded colors left in component stylesheets
 - Checked in Chrome: variables resolve, avatar filter unchanged, no console errors; nav hover could not be triggered (only the active Contacts link is a real link)
 
+2026-12-07 - Raise build budget warning thresholds
+- angular.json: initial bundle maximumWarning 500kB -> 700kB (bundle is 573kB, mostly the Supabase client), anyComponentStyle maximumWarning 4kB -> 6kB (contact-form.scss is 4.11kB)
+- maximumError values unchanged (1MB and 8kB)
+- ng build runs without warnings
+- Switched back to patrick and fast-forwarded to master (PR #17 merged)
+
 2026-12-07 - Mobile overlays slide in from the bottom
 - _overlay-dialog.scss: slide-animation switches to rise-in / drop-out keyframes below $global-mobile-breakpoint (125ms, translateY 100vh)
 - Applies to add contact, edit contact and delete dialog; desktop keeps the side slide
