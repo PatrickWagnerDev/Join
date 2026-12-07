@@ -92,13 +92,43 @@ Join uses Supabase (PostgreSQL) as backend.
 | `color`      | `text`        | Avatar color as hex value, e.g. `#FF7A00`        |
 | `created_at` | `timestamptz` | Creation date, set automatically                 |
 
+### Table `tasks`
+
+| Column        | Type               | Description                                                                 |
+| ------------- | ------------------ | --------------------------------------------------------------------------- |
+| `id`          | `bigint`           | Primary key, generated automatically                                        |
+| `title`       | `text`             | Title, required                                                             |
+| `description` | `text`             | Description, optional                                                       |
+| `due_date`    | `date`             | Due date                                                                    |
+| `priority`    | `text`             | `urgent`, `medium` (default) or `low`                                       |
+| `category`    | `text`             | `technical-task` or `user-story`                                            |
+| `status`      | `text`             | `todo` (default), `in-progress`, `await-feedback` or `done`                 |
+| `position`    | `double precision` | Order inside a column, a task dropped between two others gets their average |
+| `created_at`  | `timestamptz`      | Creation date, set automatically                                            |
+
+### Table `subtasks`
+
+| Column       | Type          | Description                                          |
+| ------------ | ------------- | ---------------------------------------------------- |
+| `id`         | `bigint`      | Primary key, generated automatically                 |
+| `task_id`    | `bigint`      | Task of the subtask, deleted together with the task  |
+| `title`      | `text`        | Title, required                                      |
+| `done`       | `boolean`     | Whether the subtask is completed, default `false`    |
+| `created_at` | `timestamptz` | Creation date, set automatically                     |
+
+### Table `task_contacts`
+
+Links tasks to their assigned contacts (many to many). The primary key is the pair `task_id` and `contact_id`. A link is deleted together with its task or its contact. Removing a contact from a task only deletes the link, the contact itself is never deleted this way.
+
 ### Access
 
-Row Level Security is enabled. Since Join is a demo project, all users, including guests, share the same data and have full read and write access to all contacts.
+Row Level Security is enabled on all tables. Since Join is a demo project, all users, including guests, share the same data and have full read and write access.
 
 ### Dummy Data
 
 The database contains 12 dummy contacts. Their email addresses use the reserved domain `join-demo.test` and their phone numbers are intentionally invalid, so no real person can be contacted.
+
+It also contains 8 dummy tasks, two per status, with 18 subtasks and assigned contacts.
 
 ## About
 
