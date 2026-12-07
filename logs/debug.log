@@ -354,3 +354,6 @@
 2026-12-07 - Record two decisions in the local CLAUDE.md
 - Mobile nav labels may be 14px (exception to the 16px minimum), edit overlay slides in from the right (checklist error)
 - CLAUDE.md is gitignored, so only this log entry is committed; PR #20 dev -> master sent
+
+2026-12-07 - Merged master into patrick
+- Merged origin/master (PR #20 merged, dev and master equal) into patrick, no conflicts
