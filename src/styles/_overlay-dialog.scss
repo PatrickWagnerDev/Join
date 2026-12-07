@@ -1,3 +1,5 @@
+@use 'breakpoints' as *;
+
 $slide-duration: 125ms;
 
 @mixin slide-animation {
@@ -5,6 +7,14 @@ $slide-duration: 125ms;
 
   &.is-closing {
     animation: slide-out $slide-duration ease-out forwards;
+  }
+
+  @media (max-width: $global-mobile-breakpoint) {
+    animation-name: rise-in;
+
+    &.is-closing {
+      animation-name: drop-out;
+    }
   }
 }
 
@@ -26,6 +36,26 @@ $slide-duration: 125ms;
 
     to {
       transform: translateX(100vw);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      transform: translateY(100vh);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes drop-out {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(100vh);
     }
   }
 }

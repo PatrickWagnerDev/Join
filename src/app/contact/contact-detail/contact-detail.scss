@@ -163,21 +163,22 @@
   height: 1.5rem;
 }
 
-@media (max-width: $global-mobile-breakpoint) {
-  :host {
-    display: none;
+.contact-card {
+  animation: card-slide-in 125ms ease-out;
+}
+
+@keyframes card-slide-in {
+  from {
+    transform: translateX(100vw);
   }
 
-  :host(.has-selection) {
-    display: block;
+  to {
+    transform: translateX(0);
   }
+}
 
-  .contact-detail {
-    padding: var(--spacing-32) var(--spacing-16);
-  }
-
+@media (max-width: $global-tablet-breakpoint) {
   .detail-header {
-    position: relative;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-8);
@@ -201,6 +202,28 @@
       margin-top: var(--spacing-8);
       background-color: var(--color-divider);
     }
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  :host {
+    display: none;
+  }
+
+  :host(.has-selection) {
+    display: block;
+  }
+
+  .contact-detail {
+    padding: var(--spacing-32) var(--spacing-16);
+  }
+
+  .detail-header {
+    position: relative;
+  }
+
+  .contact-card {
+    animation: none;
   }
 
   .back-button {
