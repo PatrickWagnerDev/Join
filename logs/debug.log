@@ -330,3 +330,6 @@
 2026-12-07 - Phone number requires at least 3 digits
 - contact-validators.ts: PHONE_MIN_DIGITS = 3, new error phoneTooShort ("Please enter at least 3 digits"); + does not count as digit
 - contact-validators.spec.ts: accepts 123, rejects 1, 12, +12 with phoneTooShort
+
+2026-12-07 - Smaller mobile nav labels
+- mobile-nav.scss: .nav-tab font-size from --font-size-xs (1rem) to --font-size-xxs (0.875rem) so the labels do not crowd each other
