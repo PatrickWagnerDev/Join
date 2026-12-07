@@ -350,3 +350,7 @@
 - tsc ok, ng test 40 tests passing, ng build without warnings
 - Chrome: tab labels single line at 320px, add overlay rises from the bottom at 320px and slides in from the right on desktop, phone with 2 digits shows the red hint, no horizontal overflow at 320/1100/1300px, no console errors
 - Open: mobile nav labels are 14px (project rule says minimum 16px), edit overlay direction (checklist says from the left)
+
+2026-12-07 - Record two decisions in the local CLAUDE.md
+- Mobile nav labels may be 14px (exception to the 16px minimum), edit overlay slides in from the right (checklist error)
+- CLAUDE.md is gitignored, so only this log entry is committed; PR #20 dev -> master sent
