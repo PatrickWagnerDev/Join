@@ -409,3 +409,10 @@
 - FormField: optional labelText, isRequired, isMultiline (textarea), hasActionButton and ng-content slot
 - _variables.scss: --color-required (#ff8190) for the required asterisk
 - AddTask page renders the form; right column, priority, category and saving follow in the next steps
+
+2026-12-07 - Task form priority and category, Figma alignment
+- TaskForm: priority buttons Urgent / Medium / Low (Medium preselected, selected button filled with priority color and white icon)
+- TaskForm: custom category dropdown (Technical Task, User Story), closes on outside click, Escape or selection; required error in red
+- New icons priority-urgent/medium/low.svg from Figma, used as CSS mask
+- FormField border and placeholder color via --field-border-color (fallback --color-input-border); task form sets it to --color-icon (#686868) like Figma
+- AddTask page top padding 7.75rem like Figma
