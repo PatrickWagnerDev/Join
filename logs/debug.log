@@ -363,3 +363,8 @@
 - Decisions: short DB values (todo, in-progress, await-feedback, done / urgent, medium, low / technical-task, user-story), several contacts per task via task_contacts, position field per column for reordering (double precision, midpoint insert), delete contact = DB cascade plus reload of tasks
 - Figma V1 checked: columns, priority, category, due date dd/mm/yyyy, overlay with Delete and Edit buttons
 - tsc ok, tests passing
+
+2026-12-07 - E4.1 step 2: Supabase migration
+- Applied migration create_tasks_subtasks_task_contacts (tables tasks, subtasks, task_contacts, check constraints, position double precision, ON DELETE CASCADE for task_id and contact_id, indexes, RLS with open policies like contacts)
+- Checked: 3 tables exist with RLS on, 11 policies, security advisor without findings, performance advisor only notes the new indexes as not used yet (no data)
+- No code changed in this step
