@@ -322,3 +322,7 @@
 - Used in sidebar.scss, mobile-nav.scss (hover) and contact-form.scss (avatar placeholder filter)
 - No hardcoded colors left in component stylesheets
 - Checked in Chrome: variables resolve, avatar filter unchanged, no console errors; nav hover could not be triggered (only the active Contacts link is a real link)
+
+2026-12-07 - Mobile overlays slide in from the bottom
+- _overlay-dialog.scss: slide-animation switches to rise-in / drop-out keyframes below $global-mobile-breakpoint (125ms, translateY 100vh)
+- Applies to add contact, edit contact and delete dialog; desktop keeps the side slide
