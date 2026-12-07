@@ -344,3 +344,9 @@
 - _breakpoints.scss: $global-tablet-breakpoint set to 74.375rem (1190px)
 - contact-detail.scss: title/subtitle stack with divider below the tablet breakpoint (moved from the mobile block)
 - contact-detail: card re-renders per contact id (@for track id) and slides in from the right in 125ms; disabled on mobile
+
+2026-12-07 - Merged dev into patrick and checked the mentor feedback fixes
+- Fast-forward to origin/dev (Stefan: overlays and toast slide in from the bottom on mobile, phone needs at least 3 digits, mobile nav labels 14px, contact header stacked below the tablet breakpoint, contact detail slides in on desktop)
+- tsc ok, ng test 40 tests passing, ng build without warnings
+- Chrome: tab labels single line at 320px, add overlay rises from the bottom at 320px and slides in from the right on desktop, phone with 2 digits shows the red hint, no horizontal overflow at 320/1100/1300px, no console errors
+- Open: mobile nav labels are 14px (project rule says minimum 16px), edit overlay direction (checklist says from the left)
