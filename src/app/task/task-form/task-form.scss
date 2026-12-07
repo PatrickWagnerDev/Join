@@ -1,0 +1,136 @@
+@use '../../../styles/overlay-dialog' as overlay;
+@use '../../../styles/breakpoints' as *;
+
+@include overlay.dialog-buttons;
+
+:host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 61rem;
+  min-height: 0;
+}
+
+.form-columns {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-48);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.form-column {
+  display: flex;
+  flex: 1 1 27.5rem;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: unset;
+}
+
+.column-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 26.5rem;
+  background-color: var(--color-border-light);
+}
+
+.date-button {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-16);
+  display: flex;
+  padding: 0;
+  border: unset;
+  background: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.date-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.date-picker {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: unset;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-16);
+}
+
+.required-hint {
+  margin: 0;
+  color: var(--color-black);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+.required-mark {
+  color: var(--color-required);
+}
+
+.submit-error {
+  flex: 1;
+  min-height: 0;
+}
+
+.form-actions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.secondary-button,
+.primary-button {
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+}
+
+.secondary-button {
+  padding-inline: var(--spacing-16);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .form-columns {
+    flex-direction: column;
+    gap: var(--spacing-16);
+  }
+
+  .form-column {
+    flex: none;
+  }
+
+  .column-divider,
+  .required-hint {
+    display: none;
+  }
+
+  .form-actions {
+    gap: var(--spacing-16);
+  }
+
+  .primary-button {
+    padding: var(--spacing-12) var(--spacing-16);
+  }
+}

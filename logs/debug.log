@@ -401,3 +401,11 @@
 2026-12-07 - Add task route and menu links
 - New page src/app/task/add-task (AddTask) with title "Add Task", route /add-task
 - Sidebar and mobile nav: "Add Task" is a routerLink with active state; mobile label fixed from "Add Tasks" to "Add Task"
+
+2026-12-07 - Task form with title, description and due date
+- New reusable TaskForm (src/app/task/task-form): inputs initialStatus, editedTask, submitLabel, isSaving, saveErrorText; output taskSubmitted (NewTaskData); Clear resets the form
+- Due date as dd/mm/yyyy text field, calendar button opens native date picker via showPicker(), stored as yyyy-mm-dd
+- New task-validators.ts (title, due date, category required; valid date; not in the past) and due-date.ts helpers, both with specs
+- FormField: optional labelText, isRequired, isMultiline (textarea), hasActionButton and ng-content slot
+- _variables.scss: --color-required (#ff8190) for the required asterisk
+- AddTask page renders the form; right column, priority, category and saving follow in the next steps
