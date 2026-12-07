@@ -373,3 +373,9 @@
 - Inserted 8 tasks (2 per status), 18 subtasks and 16 task-contact links into Supabase (contacts 1 to 12, test contact 21 not used)
 - Checked counts by query: 8 / 18 / 16, per status 2 each
 - No code changed in this step
+
+2026-12-07 - E4.1 step 4: task mapper and position helper
+- Added src/app/shared/task-mapper.ts (TaskRow, TaskFields, TASK_COLUMNS, mapTaskRow, toTaskFields) and task-position.ts (calculatePosition for reordering, usable by drag and drop in E4.5)
+- Added NewTaskData type in models/task-data.ts
+- Added task-mapper.spec.ts and task-position.spec.ts (10 new tests)
+- tsc ok, ng test 50 tests passing

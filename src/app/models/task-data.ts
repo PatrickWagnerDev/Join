@@ -16,3 +16,7 @@ export interface TaskData {
   assignedContactIds: number[];
   subtasks: SubtaskData[];
 }
+
+export type NewTaskData = Omit<TaskData, 'id' | 'position' | 'subtasks'> & {
+  subtasks: Omit<SubtaskData, 'id'>[];
+};
