@@ -273,3 +273,7 @@
 2026-12-07 - Merged dev into patrick
 - Merged origin/dev (Naiba: E1.3 base styles, Stefan: shell uses full viewport height after global reset)
 - Conflict logs/debug.log: kept entries of both branches
+
+2026-12-07 - Mobile nav: keep tab labels on one line
+- .nav-tab gets white-space: nowrap so "Add Tasks" no longer wraps at 320px with the Inter font
+- Checked at 320px: all four labels single line, no overlap, no horizontal overflow
