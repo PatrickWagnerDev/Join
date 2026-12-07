@@ -357,3 +357,9 @@
 
 2026-12-07 - Merged master into patrick
 - Merged origin/master (PR #20 merged, dev and master equal) into patrick, no conflicts
+
+2026-12-07 - E4.1 step 1: task types
+- Added src/app/models/subtask-data.ts and task-data.ts (TaskData, SubtaskData, TaskPriority, TaskCategory, TaskStatus)
+- Decisions: short DB values (todo, in-progress, await-feedback, done / urgent, medium, low / technical-task, user-story), several contacts per task via task_contacts, position field per column for reordering (double precision, midpoint insert), delete contact = DB cascade plus reload of tasks
+- Figma V1 checked: columns, priority, category, due date dd/mm/yyyy, overlay with Delete and Edit buttons
+- tsc ok, tests passing
