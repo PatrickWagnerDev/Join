@@ -3,6 +3,7 @@
 :host {
   display: flex;
   align-items: flex-start;
+  max-width: none;
   height: 100%;
   overflow-y: auto;
   background-color: var(--color-background);

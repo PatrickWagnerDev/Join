@@ -463,5 +463,9 @@
 2026-12-08 - Fewer avatars below assigned to
 - contact-select.ts: MAX_VISIBLE_AVATARS 5 -> 3, more selected contacts show as +N
 
+2026-12-08 - Add task scrollbar at the right window edge
+- add-task.scss: :host max-width none, overrides the global .page-content > * limit of 1440px; content stays limited by .add-task-page max-width 90rem
+- contact-select.ts: MAX_VISIBLE_AVATARS 3 -> 4
+
 2026-12-08 - Merged dev into Naiba
 - Conflict only in logs/debug.log (both sides added entries), kept both
