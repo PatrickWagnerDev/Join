@@ -30,27 +30,8 @@
           }
         </menu>
       </section>
-      <section #categorySelect class="field-group category-select" (keydown.escape)="closeCategoryList()">
-        <h2 class="group-label">Category<span class="required-mark">*</span></h2>
-        <button type="button" class="select-trigger" [class.is-open]="isCategoryOpen()"
-          [class.input-invalid]="hasCategoryError()" aria-haspopup="listbox" [attr.aria-expanded]="isCategoryOpen()"
-          (click)="toggleCategoryList()">
-          {{ categoryLabel() }}
-          <img class="select-arrow" src="assets/icons/arrow-dropdown.svg" alt="" />
-        </button>
-        @if (isCategoryOpen()) {
-          <ul class="select-options" role="listbox">
-            @for (option of categoryOptions; track option.value) {
-              <li role="option" [attr.aria-selected]="taskModel().category === option.value">
-                <button type="button" class="select-option" (click)="selectCategory(option.value)">
-                  {{ option.label }}
-                </button>
-              </li>
-            }
-          </ul>
-        }
-        <span class="error-message">{{ hasCategoryError() ? taskForm.category().errors()[0]?.message : '' }}</span>
-      </section>
+      <app-contact-select [formField]="taskForm.assignedContactIds" />
+      <app-category-select [formField]="taskForm.category" />
     </fieldset>
   </section>
   <footer class="form-footer">
