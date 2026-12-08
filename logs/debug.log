@@ -441,3 +441,7 @@
 2026-12-08 - Tighter spacing in the right column of the task form
 - task-form.scss: right column gap 16px -> 8px, no extra margin below the priority buttons
 - contact-select.scss: extra margin below assigned to removed
+
+2026-12-08 - Merged dev into patrick
+- Merged origin/dev (PR #22 and #23 from Stefan: add task page and route, task form with title, description, due date, priority, category, assigned to contact select, subtask editor, saving new tasks with redirect to the board, task validators, due date and contact filter helpers)
+- No conflicts. tsc ok, ng test 92 tests passing, ng build without warnings
