@@ -1,9 +1,12 @@
-import { Component, ElementRef, computed, input, linkedSignal, output, signal, viewChild } from '@angular/core';
-import { form, submit } from '@angular/forms/signals';
+import { Component, input, linkedSignal, output, viewChild } from '@angular/core';
+import { FormField as FormFieldDirective, form, submit } from '@angular/forms/signals';
 import { NewTaskData, TaskCategory, TaskData, TaskPriority, TaskStatus } from '../../models/task-data';
 import { getTodayIso, toDisplayDate, toIsoDate } from '../../shared/due-date';
 import { FormField } from '../../shared/form-field/form-field';
 import { TaskFormModel, taskSchema } from '../../shared/validators/task-validators';
+import { CategorySelect } from './category-select/category-select';
+import { ContactSelect } from './contact-select/contact-select';
+import { SubtaskEditor } from './subtask-editor/subtask-editor';
 
 const PRIORITY_OPTIONS: { value: TaskPriority; label: string }[] = [
   { value: 'urgent', label: 'Urgent' },
@@ -11,17 +14,11 @@ const PRIORITY_OPTIONS: { value: TaskPriority; label: string }[] = [
   { value: 'low', label: 'Low' },
 ];
 
-const CATEGORY_OPTIONS: { value: TaskCategory; label: string }[] = [
-  { value: 'technical-task', label: 'Technical Task' },
-  { value: 'user-story', label: 'User Story' },
-];
-
 @Component({
-  imports: [FormField],
+  imports: [FormField, FormFieldDirective, CategorySelect, ContactSelect, SubtaskEditor],
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
-  host: { '(document:click)': 'closeOnOutsideClick($event)' },
 })
 export class TaskForm {
   readonly initialStatus = input<TaskStatus>('todo');
@@ -32,56 +29,26 @@ export class TaskForm {
   readonly taskSubmitted = output<NewTaskData>();
   readonly taskModel = linkedSignal<TaskFormModel>(() => this.toFormModel(this.editedTask()));
   readonly taskForm = form(this.taskModel, taskSchema);
-  readonly isCategoryOpen = signal(false);
-  readonly categoryLabel = computed(() => this.findCategoryLabel(this.taskModel().category));
   protected readonly priorityOptions = PRIORITY_OPTIONS;
-  protected readonly categoryOptions = CATEGORY_OPTIONS;
   protected readonly todayIso = getTodayIso();
-  private readonly categorySelect = viewChild<ElementRef<HTMLElement>>('categorySelect');
+  private readonly subtaskEditor = viewChild(SubtaskEditor);
 
   async submitTask(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
-    this.isCategoryOpen.set(false);
     await submit(this.taskForm, async () => {
-      this.taskSubmitted.emit(this.buildTask());
+      const CATEGORY = this.taskModel().category;
+      if (CATEGORY) this.taskSubmitted.emit(this.buildTask(CATEGORY));
       return null;
     });
   }
 
   clearForm(): void {
-    this.isCategoryOpen.set(false);
     this.taskForm().reset(this.toFormModel(null));
+    this.subtaskEditor()?.resetEditor();
   }
 
   selectPriority(priority: TaskPriority): void {
     this.taskForm.priority().value.set(priority);
-  }
-
-  toggleCategoryList(): void {
-    if (this.isCategoryOpen()) this.closeCategoryList();
-    else this.isCategoryOpen.set(true);
-  }
-
-  selectCategory(category: TaskCategory): void {
-    this.taskForm.category().value.set(category);
-    this.closeCategoryList();
-  }
-
-  closeCategoryList(): void {
-    if (!this.isCategoryOpen()) return;
-    this.isCategoryOpen.set(false);
-    this.taskForm.category().markAsTouched();
-  }
-
-  closeOnOutsideClick(clickEvent: MouseEvent): void {
-    const SELECT_ELEMENT = this.categorySelect()?.nativeElement;
-    if (SELECT_ELEMENT?.contains(clickEvent.target as Node)) return;
-    this.closeCategoryList();
-  }
-
-  hasCategoryError(): boolean {
-    const CATEGORY_STATE = this.taskForm.category();
-    return CATEGORY_STATE.invalid() && CATEGORY_STATE.touched();
   }
 
   openDatePicker(datePicker: HTMLInputElement): void {
@@ -96,19 +63,14 @@ export class TaskForm {
     DUE_DATE_STATE.markAsTouched();
   }
 
-  private findCategoryLabel(category: TaskCategory | ''): string {
-    const CATEGORY_OPTION = CATEGORY_OPTIONS.find((option) => option.value === category);
-    return CATEGORY_OPTION?.label ?? 'Select task category';
-  }
-
-  private buildTask(): NewTaskData {
+  private buildTask(category: TaskCategory): NewTaskData {
     const TASK_MODEL = this.taskModel();
     return {
       title: TASK_MODEL.title.trim(),
       description: TASK_MODEL.description.trim() || null,
       dueDate: toIsoDate(TASK_MODEL.dueDate) ?? '',
       priority: TASK_MODEL.priority,
-      category: TASK_MODEL.category as TaskCategory,
+      category,
       status: this.editedTask()?.status ?? this.initialStatus(),
       assignedContactIds: [...TASK_MODEL.assignedContactIds],
       subtasks: TASK_MODEL.subtasks.map(({ title, done }) => ({ title, done })),
