@@ -441,3 +441,8 @@
 2026-12-08 - Tighter spacing in the right column of the task form
 - task-form.scss: right column gap 16px -> 8px, no extra margin below the priority buttons
 - contact-select.scss: extra margin below assigned to removed
+
+2026-12-08 - Review feedback add task
+- add-task.scss: whole add task page scrolls (:host overflow-y auto, align-items flex-start) instead of only the form columns
+- task-form.scss: height limit and overflow of .form-columns removed, footer scrolls with the form
+- task-form.ts: buildTask receives the category as parameter, cast "as TaskCategory" removed

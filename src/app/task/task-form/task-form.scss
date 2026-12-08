@@ -6,8 +6,6 @@
 :host {
   --field-border-color: var(--color-icon);
   display: flex;
-  flex: 1;
-  min-height: 0;
 }
 
 .task-form {
@@ -15,15 +13,11 @@
   flex-direction: column;
   width: 100%;
   max-width: 61rem;
-  min-height: 0;
 }
 
 .form-columns {
   display: flex;
-  flex: 1;
   gap: var(--spacing-48);
-  min-height: 0;
-  overflow-y: auto;
 }
 
 .form-column {
