@@ -1,0 +1,29 @@
+@use '../../../../styles/dropdown' as dropdown;
+@use '../../../../styles/breakpoints' as *;
+
+@include dropdown.dropdown-base;
+
+.select-option {
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: unset;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--color-black);
+  font: inherit;
+  font-size: var(--font-size-s);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .select-option {
+    padding-block: var(--spacing-8);
+    font-size: var(--font-size-xs);
+  }
+}

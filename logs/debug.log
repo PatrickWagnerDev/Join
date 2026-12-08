@@ -421,3 +421,23 @@
 - AddTask loads tasks on start (correct position at the end of the column), saves via Tasks.createTask with the button disabled while saving
 - On failure the red message "Task could not be saved" shows in the form footer
 - On success toast "Task added to board" and navigation to /board (route still missing, Naiba builds the board; until then the wildcard redirects to contacts)
+
+2026-12-08 - Assigned to dropdown and dropdown components
+- New ContactSelect (task-form/contact-select): multi select of contacts with search, avatars with initials and contact color, checkbox states from Figma (hover #eee, selected #2a3647, hover selected #091931); selected contacts shown as avatars below (max 5, then +N)
+- Only toggles the link (assignedContactIds), never deletes a contact; loads contacts if not loaded yet
+- Category dropdown moved into CategorySelect (task-form/category-select)
+- Both are signal form controls (FormValueControl) bound with [formField]; close on outside click and Escape
+- New _dropdown.scss mixin for shared dropdown styles, panel shadow --shadow-card, open border --color-button-hover like Figma
+- New contact-filter.ts (filter by name, toggle id) with spec; new icon checkbox-checked.svg; new token --color-option-hover
+- task-form.scss no longer exceeds the style budget
+
+2026-12-08 - Subtasks in task form
+- New SubtaskEditor (task-form/subtask-editor) as signal form control for subtasks ({ title, done: false })
+- Enter or check icon adds the subtask and clears the input, Enter never submits the task; X clears the input
+- Hover shows edit (pencil) and delete (trash); edit via pencil or double click, Enter or check saves, Escape cancels, empty title deletes
+- Long titles wrap (overflow-wrap: anywhere); on mobile the icons are always visible
+- Clear also resets the subtask input; icons subtask-check/delete/edit.svg from Figma; spec with 6 tests
+
+2026-12-08 - Tighter spacing in the right column of the task form
+- task-form.scss: right column gap 16px -> 8px, no extra margin below the priority buttons
+- contact-select.scss: extra margin below assigned to removed

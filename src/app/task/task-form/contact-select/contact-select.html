@@ -1,0 +1,38 @@
+<label class="select-label" for="contact-search">Assigned to</label>
+<section class="select-field">
+  <input id="contact-search" class="select-trigger" type="text" autocomplete="off" role="combobox"
+    aria-controls="contact-options" [attr.aria-expanded]="isOpen()" [class.is-open]="isOpen()"
+    [placeholder]="isOpen() ? '' : 'Select contacts to assign'" [value]="searchText()"
+    (click)="openList()" (input)="updateSearch(searchInput)" (keydown.enter)="$event.preventDefault()" #searchInput />
+  <button type="button" class="arrow-button" tabindex="-1" aria-hidden="true" (click)="toggleList()">
+    <img class="select-arrow" src="assets/icons/arrow-dropdown.svg" alt="" />
+  </button>
+  @if (isOpen()) {
+    <ul id="contact-options" class="select-panel" role="listbox" aria-multiselectable="true">
+      @for (contact of filteredContacts(); track contact.id) {
+        <li role="option" [attr.aria-selected]="isSelected(contact.id)">
+          <button type="button" class="contact-option" [class.is-selected]="isSelected(contact.id)"
+            (click)="toggleContact(contact.id)">
+            <span class="contact-avatar" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</span>
+            <span class="contact-name">{{ contact.name }}</span>
+            <span class="check-box"></span>
+          </button>
+        </li>
+      } @empty {
+        <li class="empty-hint">No contacts found</li>
+      }
+    </ul>
+  }
+</section>
+@if (selectedContacts().length > 0) {
+  <ul class="assigned-avatars" aria-label="Assigned contacts">
+    @for (contact of visibleAvatars(); track contact.id) {
+      <li class="contact-avatar" [style.background-color]="contact.color" [attr.title]="contact.name">
+        {{ getContactInitials(contact.name) }}
+      </li>
+    }
+    @if (hiddenCount() > 0) {
+      <li class="contact-avatar more-avatars">+{{ hiddenCount() }}</li>
+    }
+  </ul>
+}

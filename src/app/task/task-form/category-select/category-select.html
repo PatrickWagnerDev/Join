@@ -1,0 +1,20 @@
+<h2 class="select-label">Category<span class="required-mark">*</span></h2>
+<section class="select-field">
+  <button type="button" class="select-trigger" [class.is-open]="isOpen()" [class.input-invalid]="hasError()"
+    aria-haspopup="listbox" [attr.aria-expanded]="isOpen()" (click)="toggleList()">
+    {{ selectedLabel() }}
+  </button>
+  <button type="button" class="arrow-button" tabindex="-1" aria-hidden="true" (click)="toggleList()">
+    <img class="select-arrow" src="assets/icons/arrow-dropdown.svg" alt="" />
+  </button>
+  @if (isOpen()) {
+    <ul class="select-panel" role="listbox">
+      @for (option of categoryOptions; track option.value) {
+        <li role="option" [attr.aria-selected]="value() === option.value">
+          <button type="button" class="select-option" (click)="selectCategory(option.value)">{{ option.label }}</button>
+        </li>
+      }
+    </ul>
+  }
+</section>
+<span class="error-message">{{ hasError() ? errors()[0]?.message : '' }}</span>
