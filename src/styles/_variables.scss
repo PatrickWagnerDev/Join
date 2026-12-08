@@ -36,6 +36,11 @@ $global-max-width: 1440px;
   --color-border-grey: #d9d9d9;
   --color-border-medium: #cdcdcd;
   --color-nav-hover: #2a3d59;
+  --color-column-title: #42526e;
+  --color-user-story: #0038ff;
+  --color-technical-task: #1fd7c1;
+  --color-progress: #4589ff;
+  --color-progress-track: #f4f4f4;
 
   --font-size-xxs: 0.875rem;
   --font-size-xs: 1rem;
@@ -62,9 +67,11 @@ $global-max-width: 1440px;
   --spacing-40: 2.5rem;
   --spacing-48: 3rem;
 
+  --radius-xs: 0.5rem;
   --radius-s: 0.625rem;
   --radius-m: 1.25rem;
   --radius-l: 1.875rem;
+  --radius-card: 1.5rem;
   --radius-round: 50%;
 
   --shadow-soft: 0 4px 4px rgba(0, 0, 0, 0.1);
@@ -73,4 +80,6 @@ $global-max-width: 1440px;
   --shadow-subtle: 0 0 5px 3px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
   --shadow-icon: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+  --shadow-board-card: 0 0 10px 3px rgba(0, 0, 0, 0.08);
+  --shadow-empty-column: 0 0 4px rgba(0, 0, 0, 0.16);
 }
