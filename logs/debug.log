@@ -445,3 +445,14 @@
 2026-12-08 - Merged dev into patrick
 - Merged origin/dev (PR #22 and #23 from Stefan: add task page and route, task form with title, description, due date, priority, category, assigned to contact select, subtask editor, saving new tasks with redirect to the board, task validators, due date and contact filter helpers)
 - No conflicts. tsc ok, ng test 92 tests passing, ng build without warnings
+
+2026-12-08 - Review feedback add task
+- add-task.scss: whole add task page scrolls (:host overflow-y auto, align-items flex-start) instead of only the form columns
+- task-form.scss: height limit and overflow of .form-columns removed, footer scrolls with the form
+- task-form.ts: buildTask receives the category as parameter, cast "as TaskCategory" removed
+
+2026-12-08 - Fewer avatars below assigned to
+- contact-select.ts: MAX_VISIBLE_AVATARS 5 -> 3, more selected contacts show as +N
+
+2026-12-08 - Merged dev into patrick
+- Merged origin/dev (PR #24 from Stefan: whole add task page scrolls, category cast removed, max three assigned avatars)
