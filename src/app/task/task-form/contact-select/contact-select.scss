@@ -3,10 +3,6 @@
 
 @include dropdown.dropdown-base;
 
-:host {
-  margin-bottom: var(--spacing-8);
-}
-
 .select-trigger {
   cursor: text;
 }

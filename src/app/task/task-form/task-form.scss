@@ -37,6 +37,10 @@
   border: unset;
 }
 
+.form-column + .column-divider + .form-column {
+  gap: var(--spacing-8);
+}
+
 .column-divider {
   flex-shrink: 0;
   width: 1px;
@@ -62,7 +66,7 @@
 .priority-options {
   display: flex;
   gap: var(--spacing-16);
-  margin: 0 0 var(--spacing-8);
+  margin: 0;
   padding: 0;
   list-style: none;
 }

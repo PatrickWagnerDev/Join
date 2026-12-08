@@ -1,4 +1,4 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, input, linkedSignal, output, viewChild } from '@angular/core';
 import { FormField as FormFieldDirective, form, submit } from '@angular/forms/signals';
 import { NewTaskData, TaskCategory, TaskData, TaskPriority, TaskStatus } from '../../models/task-data';
 import { getTodayIso, toDisplayDate, toIsoDate } from '../../shared/due-date';
@@ -6,6 +6,7 @@ import { FormField } from '../../shared/form-field/form-field';
 import { TaskFormModel, taskSchema } from '../../shared/validators/task-validators';
 import { CategorySelect } from './category-select/category-select';
 import { ContactSelect } from './contact-select/contact-select';
+import { SubtaskEditor } from './subtask-editor/subtask-editor';
 
 const PRIORITY_OPTIONS: { value: TaskPriority; label: string }[] = [
   { value: 'urgent', label: 'Urgent' },
@@ -14,7 +15,7 @@ const PRIORITY_OPTIONS: { value: TaskPriority; label: string }[] = [
 ];
 
 @Component({
-  imports: [FormField, FormFieldDirective, CategorySelect, ContactSelect],
+  imports: [FormField, FormFieldDirective, CategorySelect, ContactSelect, SubtaskEditor],
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
@@ -30,6 +31,7 @@ export class TaskForm {
   readonly taskForm = form(this.taskModel, taskSchema);
   protected readonly priorityOptions = PRIORITY_OPTIONS;
   protected readonly todayIso = getTodayIso();
+  private readonly subtaskEditor = viewChild(SubtaskEditor);
 
   async submitTask(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
@@ -41,6 +43,7 @@ export class TaskForm {
 
   clearForm(): void {
     this.taskForm().reset(this.toFormModel(null));
+    this.subtaskEditor()?.resetEditor();
   }
 
   selectPriority(priority: TaskPriority): void {
