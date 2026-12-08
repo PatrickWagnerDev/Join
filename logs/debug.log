@@ -446,3 +446,6 @@
 - add-task.scss: whole add task page scrolls (:host overflow-y auto, align-items flex-start) instead of only the form columns
 - task-form.scss: height limit and overflow of .form-columns removed, footer scrolls with the form
 - task-form.ts: buildTask receives the category as parameter, cast "as TaskCategory" removed
+
+2026-12-08 - Fewer avatars below assigned to
+- contact-select.ts: MAX_VISIBLE_AVATARS 5 -> 3, more selected contacts show as +N
