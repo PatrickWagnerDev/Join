@@ -1,0 +1,31 @@
+<section class="board-page">
+  <header class="board-header">
+    <h1 class="page-title">Board</h1>
+    <button type="button" class="add-task-button" aria-label="Add task" (click)="openAddTask('todo')">
+      <span class="button-label">Add task</span>
+      <img class="button-icon" src="assets/icons/add-white.svg" alt="" />
+    </button>
+  </header>
+  <section class="board-columns">
+    @for (column of boardColumns; track column.status) {
+      <section class="board-column">
+        <header class="column-header">
+          <h2 class="column-title">{{ column.title }}</h2>
+          @if (column.hasAddButton) {
+            <button type="button" class="column-add-button" [attr.aria-label]="'Add task to ' + column.title"
+              (click)="openAddTask(column.status)">
+              <img src="assets/icons/add-blue.svg" alt="" />
+            </button>
+          }
+        </header>
+        <ul class="column-tasks">
+          @for (task of tasksByStatus()[column.status]; track task.id) {
+            <li class="column-task"><app-task-card [task]="task" /></li>
+          } @empty {
+            <li class="empty-column">No tasks {{ column.title }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </section>
+</section>

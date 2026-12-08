@@ -422,6 +422,19 @@
 - On failure the red message "Task could not be saved" shows in the form footer
 - On success toast "Task added to board" and navigation to /board (route still missing, Naiba builds the board; until then the wildcard redirects to contacts)
 
+2026-12-08 - Board view (E4.2)
+- New page src/app/board (Board): title, "Add task" button, four columns To do / In progress / Await feedback / Done (names as in Figma)
+- Tasks grouped by status in position order; empty column shows "No tasks <column>" in a dashed box
+- "+" in every column except Done and the "Add task" button open /add-task?status=... for now (overlay follows in E5.4, Patrick)
+- New TaskCard (src/app/board/task-card): category label, title, description cut after 2 lines, subtask progress bar with hover text "x of y subtasks done", up to 3 contact avatars plus "+N" (same as Stefan's task form), priority icon
+- Below 1190px columns stack, cards scroll horizontally inside a column without a visible scrollbar (as in Figma); below 1024px smaller title and icon-only add button
+- _variables.scss: column title, category, progress colors, --radius-xs, --radius-card, --shadow-board-card, --shadow-empty-column
+- Route /board in app.routes.ts (OK from Patrick); Add Task redirect after saving now lands on the board
+- Sidebar and mobile nav: "Board" is a routerLink with active state (OK from Patrick, requested by Stefan in E5.1)
+- Board limited to the Figma content width (75.5rem) so "Add task" ends with the Done column
+- Whole board area scrolls; on screens wider than 1440px the scrollbar still sits at the content edge (cause: max-width of .page-content > * in _layout.scss, open)
+- Supabase: test tasks 9 and 10 deleted with team's OK, 8 dummy tasks stay
+
 2026-12-08 - Assigned to dropdown and dropdown components
 - New ContactSelect (task-form/contact-select): multi select of contacts with search, avatars with initials and contact color, checkbox states from Figma (hover #eee, selected #2a3647, hover selected #091931); selected contacts shown as avatars below (max 5, then +N)
 - Only toggles the link (assignedContactIds), never deletes a contact; loads contacts if not loaded yet
@@ -453,3 +466,6 @@
 2026-12-08 - Add task scrollbar at the right window edge
 - add-task.scss: :host max-width none, overrides the global .page-content > * limit of 1440px; content stays limited by .add-task-page max-width 90rem
 - contact-select.ts: MAX_VISIBLE_AVATARS 3 -> 4
+
+2026-12-08 - Merged dev into Naiba
+- Conflict only in logs/debug.log (both sides added entries), kept both
