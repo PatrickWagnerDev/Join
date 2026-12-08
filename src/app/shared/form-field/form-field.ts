@@ -13,6 +13,10 @@ export class FormField {
   inputType = input('text');
   lowerCaseValue = input(false);
   iconSource = input('');
+  labelText = input('');
+  isRequired = input(false);
+  isMultiline = input(false);
+  hasActionButton = input(false);
 
   hasError(): boolean {
     const FIELD_STATE = this.fieldTree()();

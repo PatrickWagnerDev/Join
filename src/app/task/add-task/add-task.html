@@ -1,0 +1,4 @@
+<section class="add-task-page">
+  <h1 class="page-title">Add Task</h1>
+  <app-task-form [isSaving]="isSaving()" [saveErrorText]="saveErrorText()" (taskSubmitted)="saveTask($event)" />
+</section>

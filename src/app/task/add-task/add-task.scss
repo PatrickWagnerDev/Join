@@ -1,0 +1,35 @@
+@use '../../../styles/breakpoints' as *;
+
+:host {
+  display: flex;
+  height: 100%;
+  background-color: var(--color-background);
+}
+
+.add-task-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 90rem;
+  min-height: 0;
+  padding: 7.75rem var(--spacing-48) var(--spacing-48) 6rem;
+}
+
+.page-title {
+  margin: 0 0 var(--spacing-48);
+  font-size: var(--font-size-xxxl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-default);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .add-task-page {
+    padding: var(--spacing-32) var(--spacing-16) var(--spacing-16);
+  }
+
+  .page-title {
+    margin-bottom: var(--spacing-24);
+    font-size: var(--font-size-xxl);
+  }
+}

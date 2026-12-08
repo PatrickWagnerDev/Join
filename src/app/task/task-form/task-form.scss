@@ -1,0 +1,325 @@
+@use '../../../styles/overlay-dialog' as overlay;
+@use '../../../styles/breakpoints' as *;
+
+@include overlay.dialog-buttons;
+
+:host {
+  --field-border-color: var(--color-icon);
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 61rem;
+  min-height: 0;
+}
+
+.form-columns {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-48);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.form-column {
+  display: flex;
+  flex: 1 1 27.5rem;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: unset;
+}
+
+.column-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 26.5rem;
+  background-color: var(--color-border-light);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+}
+
+.group-label {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-default);
+}
+
+.priority-options {
+  display: flex;
+  gap: var(--spacing-16);
+  margin: 0 0 var(--spacing-8);
+  padding: 0;
+  list-style: none;
+}
+
+.priority-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.priority-button {
+  --priority-color: var(--color-priority-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  padding: var(--spacing-16) var(--spacing-10);
+  border: unset;
+  border-radius: var(--radius-s);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-surface);
+  color: var(--color-black);
+  font: inherit;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-default);
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+
+  &:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  &.is-selected {
+    background-color: var(--priority-color);
+    box-shadow: none;
+    color: var(--color-white);
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.priority-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 0.9375rem;
+  background-color: var(--priority-color);
+  mask: var(--priority-icon) center / contain no-repeat;
+}
+
+.is-selected .priority-icon {
+  background-color: var(--color-white);
+}
+
+.priority-urgent {
+  --priority-color: var(--color-priority-urgent);
+  --priority-icon: url('/assets/icons/priority-urgent.svg');
+}
+
+.priority-medium {
+  --priority-icon: url('/assets/icons/priority-medium.svg');
+}
+
+.priority-low {
+  --priority-color: var(--color-priority-low);
+  --priority-icon: url('/assets/icons/priority-low.svg');
+}
+
+.category-select {
+  position: relative;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid var(--color-icon);
+  border-radius: var(--radius-s);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font: inherit;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-default);
+  text-align: left;
+  cursor: pointer;
+
+  &.is-open,
+  &:focus-visible {
+    border-color: var(--color-divider);
+    outline: none;
+  }
+
+  &.input-invalid {
+    border-color: var(--color-priority-urgent);
+  }
+}
+
+.select-arrow {
+  width: 0.5rem;
+  margin-right: var(--spacing-8);
+  transition: transform 100ms ease-in-out;
+}
+
+.is-open .select-arrow {
+  transform: rotate(180deg);
+}
+
+.select-options {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 1.2rem - var(--spacing-8));
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: var(--spacing-4) 0;
+  border-radius: 0 0 var(--radius-s) var(--radius-s);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  list-style: none;
+}
+
+.select-option {
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: unset;
+  background: none;
+  color: var(--color-black);
+  font: inherit;
+  font-size: var(--font-size-s);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.error-message {
+  min-height: 1.2rem;
+  color: var(--color-priority-urgent);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+.date-button {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-16);
+  display: flex;
+  padding: 0;
+  border: unset;
+  background: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.date-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.date-picker {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: unset;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-16);
+}
+
+.required-hint {
+  margin: 0;
+  color: var(--color-black);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+.required-mark {
+  color: var(--color-required);
+}
+
+.submit-error {
+  flex: 1;
+  min-height: 0;
+}
+
+.form-actions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.secondary-button,
+.primary-button {
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+}
+
+.secondary-button {
+  padding-inline: var(--spacing-16);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .form-columns {
+    flex-direction: column;
+    gap: var(--spacing-16);
+  }
+
+  .form-column {
+    flex: none;
+  }
+
+  .column-divider,
+  .required-hint {
+    display: none;
+  }
+
+  .form-actions {
+    gap: var(--spacing-16);
+  }
+
+  .group-label {
+    font-size: var(--font-size-xs);
+  }
+
+  .priority-options {
+    gap: var(--spacing-8);
+  }
+
+  .priority-button {
+    padding: var(--spacing-8) var(--spacing-4);
+    font-size: var(--font-size-xs);
+
+    &.is-selected {
+      font-size: var(--font-size-xs);
+    }
+  }
+
+  .select-trigger,
+  .select-option {
+    padding-block: var(--spacing-8);
+    font-size: var(--font-size-xs);
+  }
+
+  .primary-button {
+    padding: var(--spacing-12) var(--spacing-16);
+  }
+}

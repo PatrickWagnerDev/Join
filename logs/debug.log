@@ -397,3 +397,27 @@
 2026-12-07 - E4.1 step 7: README table structure
 - README.md: documented tables tasks, subtasks and task_contacts, access note for all tables, dummy tasks
 - Documentation only, no code changed
+
+2026-12-07 - Add task route and menu links
+- New page src/app/task/add-task (AddTask) with title "Add Task", route /add-task
+- Sidebar and mobile nav: "Add Task" is a routerLink with active state; mobile label fixed from "Add Tasks" to "Add Task"
+
+2026-12-07 - Task form with title, description and due date
+- New reusable TaskForm (src/app/task/task-form): inputs initialStatus, editedTask, submitLabel, isSaving, saveErrorText; output taskSubmitted (NewTaskData); Clear resets the form
+- Due date as dd/mm/yyyy text field, calendar button opens native date picker via showPicker(), stored as yyyy-mm-dd
+- New task-validators.ts (title, due date, category required; valid date; not in the past) and due-date.ts helpers, both with specs
+- FormField: optional labelText, isRequired, isMultiline (textarea), hasActionButton and ng-content slot
+- _variables.scss: --color-required (#ff8190) for the required asterisk
+- AddTask page renders the form; right column, priority, category and saving follow in the next steps
+
+2026-12-07 - Task form priority and category, Figma alignment
+- TaskForm: priority buttons Urgent / Medium / Low (Medium preselected, selected button filled with priority color and white icon)
+- TaskForm: custom category dropdown (Technical Task, User Story), closes on outside click, Escape or selection; required error in red
+- New icons priority-urgent/medium/low.svg from Figma, used as CSS mask
+- FormField border and placeholder color via --field-border-color (fallback --color-input-border); task form sets it to --color-icon (#686868) like Figma
+- AddTask page top padding 7.75rem like Figma
+
+2026-12-07 - Save task from add task page
+- AddTask loads tasks on start (correct position at the end of the column), saves via Tasks.createTask with the button disabled while saving
+- On failure the red message "Task could not be saved" shows in the form footer
+- On success toast "Task added to board" and navigation to /board (route still missing, Naiba builds the board; until then the wildcard redirects to contacts)

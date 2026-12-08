@@ -1,0 +1,52 @@
+import { TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
+import { form } from '@angular/forms/signals';
+import { toDisplayDate } from '../due-date';
+import { TaskFormModel, taskSchema } from './task-validators';
+
+const VALID_MODEL: TaskFormModel = {
+  title: 'Build add task page',
+  description: '',
+  dueDate: '31/12/2999',
+  priority: 'medium',
+  category: 'user-story',
+  assignedContactIds: [],
+  subtasks: [],
+};
+
+function getErrorKinds(field: 'title' | 'dueDate' | 'category', value: string): string[] {
+  const MODEL_SIGNAL = signal<TaskFormModel>({ ...VALID_MODEL, [field]: value });
+  const TEST_FORM = TestBed.runInInjectionContext(() => form(MODEL_SIGNAL, taskSchema));
+  return TEST_FORM[field]().errors().map((error) => error.kind);
+}
+
+function shiftedDisplayDate(dayOffset: number): string {
+  const SHIFTED_DATE = new Date();
+  SHIFTED_DATE.setDate(SHIFTED_DATE.getDate() + dayOffset);
+  const MONTH = String(SHIFTED_DATE.getMonth() + 1).padStart(2, '0');
+  const DAY = String(SHIFTED_DATE.getDate()).padStart(2, '0');
+  return toDisplayDate(`${SHIFTED_DATE.getFullYear()}-${MONTH}-${DAY}`);
+}
+
+describe('taskSchema', () => {
+  it.each(['title', 'dueDate', 'category'] as const)('requires the %s field', (field) => {
+    expect(getErrorKinds(field, '')).toEqual(['requiredField']);
+    expect(getErrorKinds(field, '   ')).toEqual(['requiredField']);
+  });
+
+  it('accepts a valid model', () => {
+    expect(getErrorKinds('title', VALID_MODEL.title)).toEqual([]);
+  });
+
+  it.each(['32/01/2027', '2027-01-01', '1/1/2027'])('rejects the invalid date %s', (dueDate) => {
+    expect(getErrorKinds('dueDate', dueDate)).toEqual(['invalidDate']);
+  });
+
+  it('rejects a date in the past', () => {
+    expect(getErrorKinds('dueDate', shiftedDisplayDate(-1))).toEqual(['pastDate']);
+  });
+
+  it.each([0, 1])('accepts a date %i days from today', (dayOffset) => {
+    expect(getErrorKinds('dueDate', shiftedDisplayDate(dayOffset))).toEqual([]);
+  });
+});
