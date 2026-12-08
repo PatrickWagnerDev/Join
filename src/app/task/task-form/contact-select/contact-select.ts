@@ -4,7 +4,7 @@ import { Contacts } from '../../../services/contacts';
 import { filterContactsByName, toggleContactId } from '../../../shared/contact-filter';
 import { getContactInitials } from '../../../shared/contact-initials';
 
-const MAX_VISIBLE_AVATARS = 5;
+const MAX_VISIBLE_AVATARS = 3;
 
 @Component({
   selector: 'app-contact-select',

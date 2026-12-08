@@ -36,7 +36,8 @@ export class TaskForm {
   async submitTask(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     await submit(this.taskForm, async () => {
-      this.taskSubmitted.emit(this.buildTask());
+      const CATEGORY = this.taskModel().category;
+      if (CATEGORY) this.taskSubmitted.emit(this.buildTask(CATEGORY));
       return null;
     });
   }
@@ -62,14 +63,14 @@ export class TaskForm {
     DUE_DATE_STATE.markAsTouched();
   }
 
-  private buildTask(): NewTaskData {
+  private buildTask(category: TaskCategory): NewTaskData {
     const TASK_MODEL = this.taskModel();
     return {
       title: TASK_MODEL.title.trim(),
       description: TASK_MODEL.description.trim() || null,
       dueDate: toIsoDate(TASK_MODEL.dueDate) ?? '',
       priority: TASK_MODEL.priority,
-      category: TASK_MODEL.category as TaskCategory,
+      category,
       status: this.editedTask()?.status ?? this.initialStatus(),
       assignedContactIds: [...TASK_MODEL.assignedContactIds],
       subtasks: TASK_MODEL.subtasks.map(({ title, done }) => ({ title, done })),
