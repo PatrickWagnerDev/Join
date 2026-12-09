@@ -7,7 +7,7 @@ const CATEGORY_LABELS: Record<TaskCategory, string> = {
   'technical-task': 'Technical Task',
   'user-story': 'User Story',
 };
-const MAX_VISIBLE_AVATARS = 3;
+const MAX_VISIBLE_AVATARS = 4;
 
 @Component({
   selector: 'app-task-card',
