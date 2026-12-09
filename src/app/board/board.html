@@ -34,6 +34,12 @@
 </section>
 @if (detailTask(); as openedTask) {
   <aside class="task-overlay" (mousedown)="closeOnBackdrop($event)">
-    <app-task-detail [task]="openedTask" (detailClosed)="closeOverlay()" />
+    <app-task-detail [task]="openedTask" (detailClosed)="closeOverlay()" (deleteClicked)="openDeleteTask($event)" />
+  </aside>
+}
+@if (deleteDialogTask(); as deletingTask) {
+  <aside class="task-overlay" (mousedown)="closeDeleteOnBackdrop($event)">
+    <app-task-delete [taskToDelete]="deletingTask" (dialogClosed)="cancelDeleteTask(deletingTask)"
+      (taskDeleted)="finishDeleteTask()" />
   </aside>
 }

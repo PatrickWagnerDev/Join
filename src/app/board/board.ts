@@ -3,8 +3,10 @@ import { Router } from '@angular/router';
 import { Contacts } from '../services/contacts';
 import { OverlayState, Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
+import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
 import { TaskCard } from './task-card/task-card';
+import { TaskDelete } from './task-delete/task-delete';
 import { TaskDetail } from './task-detail/task-detail';
 
 interface BoardColumn {
@@ -22,7 +24,7 @@ const BOARD_COLUMNS: BoardColumn[] = [
 
 @Component({
   host: { class: 'page-scroll' },
-  imports: [TaskCard, TaskDetail],
+  imports: [TaskCard, TaskDelete, TaskDetail],
   selector: 'app-board',
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -32,10 +34,13 @@ export class Board {
   private readonly contactsService = inject(Contacts);
   private readonly router = inject(Router);
   private readonly overlaysService = inject(Overlays);
+  private readonly toastsService = inject(Toasts);
   protected readonly boardColumns = BOARD_COLUMNS;
   protected readonly tasksByStatus = computed(() => this.groupByStatus(this.tasksService.allTasks()));
   protected readonly detailTask = computed(() => this.findDetailTask(this.overlaysService.activeOverlay()));
+  protected readonly deleteDialogTask = computed(() => this.findDeleteTask(this.overlaysService.activeOverlay()));
   private readonly taskDetail = viewChild(TaskDetail);
+  private readonly taskDelete = viewChild(TaskDelete);
 
   constructor() {
     this.tasksService.loadTasks();
@@ -63,6 +68,37 @@ export class Board {
   protected closeOnBackdrop(pointerEvent: MouseEvent): void {
     if (pointerEvent.target !== pointerEvent.currentTarget) return;
     this.taskDetail()?.closeDetail();
+  }
+
+  /**
+   * Replaces the detail overlay with the delete confirmation of the task.
+   * @param taskToDelete - Task the user wants to delete.
+   */
+  protected openDeleteTask(taskToDelete: TaskData): void {
+    this.overlaysService.openOverlay({ kind: 'delete-task', task: taskToDelete });
+  }
+
+  /**
+   * Goes back from the delete confirmation to the detail overlay of the task.
+   * @param keptTask - Task the user did not delete.
+   */
+  protected cancelDeleteTask(keptTask: TaskData): void {
+    this.openTaskDetail(keptTask.id);
+  }
+
+  /** Closes the delete confirmation and shows the success toast. */
+  protected finishDeleteTask(): void {
+    this.overlaysService.closeOverlay();
+    this.toastsService.showToast('Task successfully deleted');
+  }
+
+  /**
+   * Starts closing the delete confirmation when the click hits the backdrop.
+   * @param pointerEvent - Mouse down event of the backdrop.
+   */
+  protected closeDeleteOnBackdrop(pointerEvent: MouseEvent): void {
+    if (pointerEvent.target !== pointerEvent.currentTarget) return;
+    this.taskDelete()?.closeDialog();
   }
 
   /**
@@ -94,5 +130,14 @@ export class Board {
   private findDetailTask(overlayState: OverlayState | null): TaskData | null {
     if (overlayState?.kind !== 'task-detail') return null;
     return this.tasksService.allTasks().find((task) => task.id === overlayState.taskId) ?? null;
+  }
+
+  /**
+   * Gets the task of an open delete confirmation.
+   * @param overlayState - Open overlay or null.
+   * @returns The task to delete, or null if no delete confirmation is open.
+   */
+  private findDeleteTask(overlayState: OverlayState | null): TaskData | null {
+    return overlayState?.kind === 'delete-task' ? overlayState.task : null;
   }
 }

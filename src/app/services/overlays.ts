@@ -1,6 +1,9 @@
 import { Service, signal } from '@angular/core';
+import { TaskData } from '../models/task-data';
 
-export type OverlayState = { kind: 'task-detail'; taskId: number };
+export type OverlayState =
+  | { kind: 'task-detail'; taskId: number }
+  | { kind: 'delete-task'; task: TaskData };
 
 @Service()
 export class Overlays {

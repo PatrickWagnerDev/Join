@@ -518,3 +518,10 @@
 
 2026-12-09 - Merged dev into patrick
 - Merged origin/dev (PR #29 from Naiba: task detail overlay with subtask toggle E4.3)
+
+2026-12-09 - E4.6 delete task
+- overlays.ts: OverlayState extended with kind delete-task (carries the task)
+- task-delete (new): confirmation dialog like contact-delete, styles reused via @use of contact-delete.scss, deletes through Tasks.deleteTask, error text if it fails
+- board.ts/board.html: delete button of the detail opens the dialog, cancel returns to the detail, success closes the overlay and shows toast "Task successfully deleted"
+- task-delete.spec.ts (4 tests) and overlays.spec.ts (1 test) added
+- tsc ok, ng test 105 passing, ng build without warnings; checked live in Chrome with two temporary tasks, both removed again
