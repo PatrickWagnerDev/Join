@@ -501,3 +501,20 @@
 2026-12-09 - Progress bar decision in CLAUDE.md
 - Added decision E8.4 to "Bereits entschieden": progress bar grows left to right proportional to done subtasks, only shown with subtasks, design from Figma
 - Open point 5 replaced by a reference to the decision, number kept
+
+2026-12-09 - Task detail overlay (E4.3), logic with first styles
+- services/overlays.ts: new central overlay service (activeOverlay signal, openOverlay, closeOverlay), decided with Patrick; starts with kind task-detail
+- shared/task-labels.ts: CATEGORY_LABELS and PRIORITY_LABELS, used by task card and task detail
+- board/task-detail: new component, shows category, title, description, due date, priority, assigned contacts and subtasks; subtask checkbox saves via Tasks.toggleSubtask and resets on error; Delete and Edit only emit deleteClicked/editClicked (E4.6/E5.5 by Patrick); slide animation from _overlay-dialog.scss
+- board.ts/html/scss: card click or enter opens the detail via Overlays, click on the backdrop closes it after the animation, overlay closes when leaving the board
+- task-card.ts: CATEGORY_LABELS from shared/task-labels
+- Specs: overlays.spec.ts, task-detail.spec.ts
+- Styling still to be matched with Figma
+
+2026-12-09 - Task detail styled after Figma (E4.3)
+- _variables.scss: new token --shadow-overlay (0 0 4px 16%)
+- task-detail.html: due date and priority as own rows (p.fact-row) instead of dl; Delete/Edit icons as mask spans so they change colour on hover; assigned-title class
+- task-detail.scss: values from Figma (card 525px, radius 30, padding 48/40, gap 24, title 61px bold, texts 20px, badge padding 4/24, rows gap 25, priority padding 4/18, contact rows 56px, subtask rows 32px, Figma checkbox like contact-select, actions 16px with hover #29ABE2); estimated: badge 23px, contact name 19px, initials 16px, subtask text 16px, divider colour; mobile still open
+
+2026-12-09 - Merged dev into patrick
+- Merged origin/dev (PR #29 from Naiba: task detail overlay with subtask toggle E4.3)
