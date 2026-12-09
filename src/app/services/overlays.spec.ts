@@ -1,5 +1,19 @@
 import { TestBed } from '@angular/core/testing';
+import { TaskData } from '../models/task-data';
 import { Overlays } from './overlays';
+
+const DELETED_TASK: TaskData = {
+  id: 3,
+  title: 'Test task',
+  description: null,
+  dueDate: '2026-12-20',
+  priority: 'low',
+  category: 'user-story',
+  status: 'todo',
+  position: 1,
+  assignedContactIds: [],
+  subtasks: [],
+};
 
 describe('Overlays', () => {
   let service: Overlays;
@@ -21,5 +35,11 @@ describe('Overlays', () => {
     service.openOverlay({ kind: 'task-detail', taskId: 3 });
     service.closeOverlay();
     expect(service.activeOverlay()).toBeNull();
+  });
+
+  it('replaces the open overlay with the delete confirmation', () => {
+    service.openOverlay({ kind: 'task-detail', taskId: 3 });
+    service.openOverlay({ kind: 'delete-task', task: DELETED_TASK });
+    expect(service.activeOverlay()).toEqual({ kind: 'delete-task', task: DELETED_TASK });
   });
 });
