@@ -1,14 +1,6 @@
 @use '../../styles/breakpoints' as *;
 @use '../../styles/mixins' as *;
 
-:host {
-  display: flex;
-  align-items: flex-start;
-  height: 100%;
-  overflow-y: auto;
-  background-color: var(--color-background);
-}
-
 .board-page {
   display: flex;
   flex-direction: column;

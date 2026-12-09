@@ -476,3 +476,8 @@
 - add-task.html: section gets page-inner
 - add-task.scss: :host block and width limits of .add-task-page removed
 - Usage for other pages (Board, Summary, task detail): host: { class: 'page-scroll' } in the component, page-inner on the outer template element
+
+2026-12-09 - Board scrollbar at the right window edge (E4.2 review)
+- board.ts: host class page-scroll (global style from _layout.scss), scrollbar sits at the right window edge
+- board.scss: :host block removed, page-scroll handles width, height and scrolling
+- task-card.ts: MAX_VISIBLE_AVATARS 3 -> 4, same as contact-select
