@@ -1,12 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { TaskCategory, TaskData } from '../../models/task-data';
+import { TaskData } from '../../models/task-data';
 import { Contacts } from '../../services/contacts';
 import { getContactInitials } from '../../shared/contact-initials';
+import { CATEGORY_LABELS } from '../../shared/task-labels';
 
-const CATEGORY_LABELS: Record<TaskCategory, string> = {
-  'technical-task': 'Technical Task',
-  'user-story': 'User Story',
-};
 const MAX_VISIBLE_AVATARS = 4;
 
 @Component({
