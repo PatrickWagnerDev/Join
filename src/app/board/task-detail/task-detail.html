@@ -1,0 +1,65 @@
+<article class="task-detail" [class.is-closing]="isClosing()" role="dialog" aria-modal="true"
+  aria-labelledby="detail-title" (animationend)="finishClosing()">
+  <header class="detail-header">
+    <span class="category-label category-{{ task().category }}">{{ categoryLabel() }}</span>
+    <button type="button" class="close-button" aria-label="Close" (click)="closeDetail()">
+      <img src="assets/icons/close-dark.svg" alt="" />
+    </button>
+  </header>
+  <h2 id="detail-title" class="detail-title">{{ task().title }}</h2>
+  @if (task().description) {
+    <p class="detail-description">{{ task().description }}</p>
+  }
+  <p class="fact-row">
+    <span class="fact-label">Due date:</span>
+    <span class="fact-value">{{ displayDate() }}</span>
+  </p>
+  <p class="fact-row">
+    <span class="fact-label">Priority:</span>
+    <span class="priority-value">
+      {{ priorityLabel() }}
+      <span class="priority-icon priority-{{ task().priority }}" aria-hidden="true"></span>
+    </span>
+  </p>
+  <section class="detail-section">
+    <h3 class="section-title assigned-title">Assigned To:</h3>
+    <ul class="assigned-list">
+      @for (contact of assignedContacts(); track contact.id) {
+        <li class="assigned-contact">
+          <span class="contact-avatar" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</span>
+          <span class="contact-name">{{ contact.name }}</span>
+        </li>
+      } @empty {
+        <li class="empty-hint">No contacts assigned</li>
+      }
+    </ul>
+  </section>
+  <section class="detail-section">
+    <h3 class="section-title">Subtasks</h3>
+    <ul class="subtask-list">
+      @for (subtask of task().subtasks; track subtask.id) {
+        <li>
+          <label class="subtask-item">
+            <input #subtaskCheckbox type="checkbox" class="subtask-checkbox" [checked]="subtask.done"
+              [disabled]="isSaving()" (change)="toggleSubtask(subtask, subtaskCheckbox)" />
+            <span class="subtask-title">{{ subtask.title }}</span>
+          </label>
+        </li>
+      } @empty {
+        <li class="empty-hint">No subtasks</li>
+      }
+    </ul>
+    @if (hasToggleError()) {
+      <p class="toggle-error" role="alert">Subtask could not be saved.</p>
+    }
+  </section>
+  <footer class="detail-actions">
+    <button type="button" class="action-button" (click)="deleteClicked.emit(task())">
+      <span class="action-icon delete-icon" aria-hidden="true"></span>Delete
+    </button>
+    <span class="action-divider" aria-hidden="true"></span>
+    <button type="button" class="action-button" (click)="editClicked.emit(task())">
+      <span class="action-icon edit-icon" aria-hidden="true"></span>Edit
+    </button>
+  </footer>
+</article>
