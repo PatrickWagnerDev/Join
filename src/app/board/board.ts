@@ -19,6 +19,7 @@ const BOARD_COLUMNS: BoardColumn[] = [
 ];
 
 @Component({
+  host: { class: 'page-scroll' },
   imports: [TaskCard],
   selector: 'app-board',
   templateUrl: './board.html',

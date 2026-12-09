@@ -489,3 +489,11 @@
 
 2026-12-09 - Merged dev into patrick
 - Merged origin/dev (PR #27 from Stefan: global page scroll style in _layout.scss, used on add task)
+
+2026-12-09 - Board scrollbar at the right window edge (E4.2 review)
+- board.ts: host class page-scroll (global style from _layout.scss), scrollbar sits at the right window edge
+- board.scss: :host block removed, page-scroll handles width, height and scrolling
+- task-card.ts: MAX_VISIBLE_AVATARS 3 -> 4, same as contact-select
+
+2026-12-09 - Merged dev into patrick
+- Merged origin/dev (PR #28 from Naiba: board scrollbar at right window edge via page-scroll, four avatars on task card)
