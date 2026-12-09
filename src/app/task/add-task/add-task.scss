@@ -1,20 +1,8 @@
 @use '../../../styles/breakpoints' as *;
 
-:host {
-  display: flex;
-  align-items: flex-start;
-  max-width: none;
-  height: 100%;
-  overflow-y: auto;
-  background-color: var(--color-background);
-}
-
 .add-task-page {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 90rem;
   padding: 7.75rem var(--spacing-48) var(--spacing-48) 6rem;
 }
 

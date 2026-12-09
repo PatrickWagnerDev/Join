@@ -469,3 +469,10 @@
 
 2026-12-08 - Merged dev into Naiba
 - Conflict only in logs/debug.log (both sides added entries), kept both
+
+2026-12-09 - Global page scroll style
+- _layout.scss: new global classes .page-scroll (host of a page component, full width, scrolls vertically, scrollbar at the right window edge) and .page-inner (content limited to $global-max-width)
+- add-task.ts: host class page-scroll
+- add-task.html: section gets page-inner
+- add-task.scss: :host block and width limits of .add-task-page removed
+- Usage for other pages (Board, Summary, task detail): host: { class: 'page-scroll' } in the component, page-inner on the outer template element
