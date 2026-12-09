@@ -497,3 +497,7 @@
 
 2026-12-09 - Merged dev into patrick
 - Merged origin/dev (PR #28 from Naiba: board scrollbar at right window edge via page-scroll, four avatars on task card)
+
+2026-12-09 - Progress bar decision in CLAUDE.md
+- Added decision E8.4 to "Bereits entschieden": progress bar grows left to right proportional to done subtasks, only shown with subtasks, design from Figma
+- Open point 5 replaced by a reference to the decision, number kept
