@@ -7,6 +7,7 @@ import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../task-form/task-form';
 
 @Component({
+  host: { class: 'page-scroll' },
   imports: [TaskForm],
   selector: 'app-add-task',
   styleUrl: './add-task.scss',
