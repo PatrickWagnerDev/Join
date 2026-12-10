@@ -93,6 +93,40 @@ export class Tasks {
   }
 
   /**
+   * Changes the title of a subtask.
+   * @param subtaskId - Id of the subtask.
+   * @param newTitle - New title.
+   * @returns True if saving succeeded.
+   */
+  async renameSubtask(subtaskId: number, newTitle: string): Promise<boolean> {
+    const { error: RENAME_ERROR } = await this.database.from('subtasks').update({ title: newTitle }).eq('id', subtaskId);
+    if (RENAME_ERROR) return false;
+    this.changeSubtasks((subtasks) =>
+      subtasks.map((subtask) => (subtask.id === subtaskId ? { ...subtask, title: newTitle } : subtask)));
+    return true;
+  }
+
+  /**
+   * Deletes a subtask permanently.
+   * @param subtaskId - Id of the subtask.
+   * @returns True if deleting succeeded.
+   */
+  async deleteSubtask(subtaskId: number): Promise<boolean> {
+    const { error: DELETE_ERROR } = await this.database.from('subtasks').delete().eq('id', subtaskId);
+    if (DELETE_ERROR) return false;
+    this.changeSubtasks((subtasks) => subtasks.filter((subtask) => subtask.id !== subtaskId));
+    return true;
+  }
+
+  /**
+   * Applies a change to the subtasks of all loaded tasks.
+   * @param change - Returns the new subtask list of a task.
+   */
+  private changeSubtasks(change: (subtasks: SubtaskData[]) => SubtaskData[]): void {
+    this.allTasks.update((tasks) => tasks.map((task) => ({ ...task, subtasks: change(task.subtasks) })));
+  }
+
+  /**
    * Returns the position after the last task of a column.
    * @param status - Status of the column.
    * @returns 1 for an empty column, otherwise the highest position plus 1.

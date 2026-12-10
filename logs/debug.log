@@ -569,3 +569,9 @@
 - task-form (Stefan): with editedTask the form is single column (class is-compact) and has no Clear button; add task page unchanged
 - task-edit: dialog width like the task detail, 1 test added
 - tsc ok, ng test 115 passing, ng build without warnings; checked live in Chrome (edit dialog and add task page), temporary task removed again
+
+2026-12-10 - Edit and delete subtasks in the task detail, step 4 of E5.5
+- board/task-detail/subtask-row (new): pencil and trash per subtask (hover, keyboard focus, always visible on mobile), enter saves, escape cancels, empty title deletes, toast and error text
+- task-detail (Naiba): subtask label wrapped in app-subtask-row, long titles wrap
+- tasks.ts: renameSubtask and deleteSubtask
+- 6 tests added, tsc ok, ng test 121 passing, ng build without warnings; checked live in Chrome (desktop and 375px) with a temporary task, task removed again

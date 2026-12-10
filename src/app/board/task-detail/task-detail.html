@@ -39,11 +39,13 @@
     <ul class="subtask-list">
       @for (subtask of task().subtasks; track subtask.id) {
         <li>
-          <label class="subtask-item">
-            <input #subtaskCheckbox type="checkbox" class="subtask-checkbox" [checked]="subtask.done"
-              [disabled]="isSaving()" (change)="toggleSubtask(subtask, subtaskCheckbox)" />
-            <span class="subtask-title">{{ subtask.title }}</span>
-          </label>
+          <app-subtask-row [subtask]="subtask">
+            <label class="subtask-item">
+              <input #subtaskCheckbox type="checkbox" class="subtask-checkbox" [checked]="subtask.done"
+                [disabled]="isSaving()" (change)="toggleSubtask(subtask, subtaskCheckbox)" />
+              <span class="subtask-title">{{ subtask.title }}</span>
+            </label>
+          </app-subtask-row>
         </li>
       } @empty {
         <li class="empty-hint">No subtasks</li>

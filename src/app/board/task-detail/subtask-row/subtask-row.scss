@@ -1,0 +1,81 @@
+@use '../../../../styles/breakpoints' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: var(--radius-s);
+  @include transition(background-color);
+
+  &:hover:not(.is-editing) {
+    background-color: var(--color-option-hover);
+  }
+
+  &.is-editing {
+    border-bottom: 1px solid var(--color-button-hover);
+    border-radius: 0;
+  }
+}
+
+.row-content,
+.edit-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.edit-input {
+  padding: var(--spacing-4) var(--spacing-16);
+  border: unset;
+  font: inherit;
+  font-size: var(--font-size-xs);
+}
+
+.row-actions {
+  display: flex;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0 var(--spacing-4);
+  list-style: none;
+  opacity: 0;
+  @include transition(opacity);
+}
+
+:host:hover .row-actions,
+:host:focus-within .row-actions,
+:host.is-editing .row-actions {
+  opacity: 1;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-4);
+  border: unset;
+  border-radius: var(--radius-round);
+  background: none;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.action-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.row-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-xs);
+}
+
+@media (hover: none), (max-width: $global-mobile-breakpoint) {
+  .row-actions {
+    opacity: 1;
+  }
+}

@@ -146,4 +146,19 @@ describe('Tasks', () => {
     expect(await service.toggleSubtask(5, true)).toBe(true);
     expect(service.allTasks()[0].subtasks[0].done).toBe(true);
   });
+
+  it('renames a subtask', async () => {
+    const { service, calls } = setupService();
+    await service.loadTasks();
+    expect(await service.renameSubtask(5, 'Renamed')).toBe(true);
+    expect(findCalls(calls, 'subtasks', 'update')[0].args[0]).toEqual({ title: 'Renamed' });
+    expect(service.allTasks()[0].subtasks[0].title).toBe('Renamed');
+  });
+
+  it('deletes a subtask', async () => {
+    const { service } = setupService();
+    await service.loadTasks();
+    expect(await service.deleteSubtask(5)).toBe(true);
+    expect(service.allTasks()[0].subtasks).toEqual([]);
+  });
 });
