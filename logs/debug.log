@@ -528,3 +528,7 @@
 
 2026-12-10 - Favicon for light and dark mode
 - index.html: favicon.svg for prefers-color-scheme light, existing join-logo-white.svg for dark
+
+2026-12-10 - Merged dev into patrick
+- PR #30 (E4.6 delete task) and PR #31 (favicon for dark mode), fast-forward
+- tsc ok, ng test 105 passing, ng build without warnings
