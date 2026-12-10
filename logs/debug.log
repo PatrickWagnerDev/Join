@@ -588,3 +588,6 @@
 2026-12-10 - Merged dev into patrick
 - PR #33 (E4.4 task search), conflict in debug.log solved by keeping both entries, board.ts/board.html merged automatically
 - tsc ok, tests and build checked
+
+2026-12-10 - Merged dev into patrick
+- merge commit of PR #34 only, fast-forward without file changes
