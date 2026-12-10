@@ -49,6 +49,20 @@ describe('TaskDelete', () => {
     expect(DELETE_FIXTURE.nativeElement.textContent).toContain('Task could not be deleted');
   });
 
+  it('focuses the close button when it opens', async () => {
+    const { DELETE_FIXTURE } = createDelete();
+    await DELETE_FIXTURE.whenStable();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
+  });
+
+  it('closes on escape without deleting', () => {
+    const { DIALOG, DELETE_FIXTURE, DELETE_SPY } = createDelete();
+    const SECTION_ELEMENT: HTMLElement = DELETE_FIXTURE.nativeElement.querySelector('.delete-dialog');
+    SECTION_ELEMENT.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(DIALOG.isClosing()).toBe(true);
+    expect(DELETE_SPY).not.toHaveBeenCalled();
+  });
+
   it('closes without deleting on cancel', () => {
     const { DIALOG, DELETE_SPY } = createDelete();
     const CLOSED_SPY = vi.fn();

@@ -1,8 +1,12 @@
-import { Component, OutputEmitterRef, inject, input, output, signal } from '@angular/core';
+import {
+  Component, ElementRef, OutputEmitterRef, afterNextRender, inject, input, output, signal, viewChild,
+} from '@angular/core';
 import { NewTaskData, TaskData } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../../task/task-form/task-form';
+
+const OWN_ESCAPE_FIELDS = 'app-category-select, app-contact-select, app-subtask-editor';
 
 @Component({
   imports: [TaskForm],
@@ -19,6 +23,11 @@ export class TaskEdit {
   readonly isSaving = signal(false);
   readonly saveErrorText = signal('');
   private pendingOutput: OutputEmitterRef<void> = this.dialogClosed;
+  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+
+  constructor() {
+    afterNextRender(() => this.closeButton().nativeElement.focus());
+  }
 
   /**
    * Saves the changed task and closes the dialog, or shows an error if saving fails.
@@ -37,6 +46,16 @@ export class TaskEdit {
   /** Starts closing the dialog without saving. */
   closeDialog(): void {
     this.startClosing(this.dialogClosed);
+  }
+
+  /**
+   * Closes the dialog on escape, unless the key belongs to a dropdown or the subtask fields.
+   * @param keyEvent - Escape key event of the dialog.
+   */
+  closeOnEscape(keyEvent: Event): void {
+    const KEY_TARGET = keyEvent.target;
+    if (KEY_TARGET instanceof Element && KEY_TARGET.closest(OWN_ESCAPE_FIELDS)) return;
+    this.closeDialog();
   }
 
   /** Emits the pending output once the closing animation has ended. */

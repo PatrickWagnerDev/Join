@@ -1,4 +1,6 @@
-import { Component, OutputEmitterRef, inject, input, output, signal } from '@angular/core';
+import {
+  Component, ElementRef, OutputEmitterRef, afterNextRender, inject, input, output, signal, viewChild,
+} from '@angular/core';
 import { TaskData } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 
@@ -16,6 +18,11 @@ export class TaskDelete {
   readonly isDeleting = signal(false);
   readonly hasError = signal(false);
   private pendingOutput: OutputEmitterRef<void> = this.dialogClosed;
+  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+
+  constructor() {
+    afterNextRender(() => this.closeButton().nativeElement.focus());
+  }
 
   /** Deletes the task and closes the dialog, or shows an error if deleting fails. */
   async confirmDelete(): Promise<void> {

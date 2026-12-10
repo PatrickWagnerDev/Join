@@ -36,6 +36,10 @@ function submitForm(rootElement: HTMLElement): void {
   rootElement.querySelector('form')?.dispatchEvent(new Event('submit'));
 }
 
+function pressEscape(keyTarget: Element | null): void {
+  keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+}
+
 describe('TaskEdit', () => {
   it('shows the task values and the Ok button', () => {
     const { EDIT_FIXTURE } = createEdit();
@@ -62,6 +66,21 @@ describe('TaskEdit', () => {
     await EDIT_FIXTURE.whenStable();
     expect(DIALOG.isClosing()).toBe(false);
     expect(DIALOG.saveErrorText()).not.toBe('');
+  });
+
+  it('focuses the close button when it opens', async () => {
+    const { EDIT_FIXTURE } = createEdit();
+    await EDIT_FIXTURE.whenStable();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
+  });
+
+  it('closes on escape, but not on escape in the subtask field', () => {
+    const { DIALOG, EDIT_FIXTURE } = createEdit();
+    const ROOT_ELEMENT: HTMLElement = EDIT_FIXTURE.nativeElement;
+    pressEscape(ROOT_ELEMENT.querySelector('.subtask-input'));
+    expect(DIALOG.isClosing()).toBe(false);
+    pressEscape(ROOT_ELEMENT.querySelector('.close-button'));
+    expect(DIALOG.isClosing()).toBe(true);
   });
 
   it('closes without saving', () => {
