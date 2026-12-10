@@ -594,3 +594,7 @@
 - contact.scss: browser default size and border of the dialog removed
 - contact-delete.html: role and name moved to the dialog element, question is linked as description
 - 128 tests passing, build ok; checked in Chrome: focus, Tab, Escape, backdrop click, edit to delete, 320px and 428px
+
+2026-12-10 - Accessibility changes reverted
+- Contact dialogs (commit 50c0a00) back to the previous version: contact.html, contact.ts, contact.scss, contact-delete.html
+- Uncommitted changes to dropdowns and form errors removed, kept in a local git stash

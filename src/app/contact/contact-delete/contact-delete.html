@@ -1,7 +1,8 @@
-<section class="delete-dialog" [class.is-closing]="isClosing()" (animationend)="finishClosing()">
-  <h2 class="dialog-title">Delete contact</h2>
+<section class="delete-dialog" role="alertdialog" aria-labelledby="delete-title"
+  [class.is-closing]="isClosing()" (animationend)="finishClosing()">
+  <h2 id="delete-title" class="dialog-title">Delete contact</h2>
   <span class="dialog-divider"></span>
-  <p id="delete-text" class="dialog-text">Do you really want to delete <strong>{{ contactToDelete().name }}</strong>?</p>
+  <p class="dialog-text">Do you really want to delete <strong>{{ contactToDelete().name }}</strong>?</p>
   <p class="submit-error">{{ hasError() ? 'Contact could not be deleted' : '' }}</p>
   <footer class="form-actions">
     <button type="button" class="secondary-button" (click)="closeDialog()">
