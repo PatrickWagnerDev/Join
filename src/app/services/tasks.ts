@@ -1,7 +1,7 @@
 import { Service, inject, signal } from '@angular/core';
 import { Supabase } from './supabase';
 import { SubtaskData } from '../models/subtask-data';
-import { NewTaskData, TaskData, TaskStatus } from '../models/task-data';
+import { ChangedTaskData, NewTaskData, TaskData, TaskStatus } from '../models/task-data';
 import { TASK_COLUMNS, TaskRow, mapTaskRow, toTaskFields } from '../shared/task-mapper';
 
 @Service()
@@ -41,7 +41,7 @@ export class Tasks {
    * @param changedTask - Task with its id and new values.
    * @returns True if saving succeeded.
    */
-  async updateTask(changedTask: TaskData): Promise<boolean> {
+  async updateTask(changedTask: ChangedTaskData): Promise<boolean> {
     const { error: UPDATE_ERROR } = await this.database
       .from('tasks').update(toTaskFields(changedTask)).eq('id', changedTask.id);
     if (UPDATE_ERROR || !(await this.clearRelations(changedTask.id))) return false;

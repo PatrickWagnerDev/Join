@@ -42,4 +42,10 @@ describe('Overlays', () => {
     service.openOverlay({ kind: 'delete-task', task: DELETED_TASK });
     expect(service.activeOverlay()).toEqual({ kind: 'delete-task', task: DELETED_TASK });
   });
+
+  it('keeps the task of the edit dialog', () => {
+    const OVERLAYS = TestBed.inject(Overlays);
+    OVERLAYS.openOverlay({ kind: 'edit-task', task: DELETED_TASK });
+    expect(OVERLAYS.activeOverlay()).toEqual({ kind: 'edit-task', task: DELETED_TASK });
+  });
 });
