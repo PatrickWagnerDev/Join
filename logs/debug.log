@@ -533,3 +533,12 @@
 - favicon.svg: style block with prefers-color-scheme dark turns the dark parts white, the blue square stays
 - index.html: only one icon link without media attribute, Firefox ignores media on icon links
 - Checked by Stefan in Firefox, Chrome and Edge
+
+2026-12-10 - Task search, filter function (E4.4)
+- New filterTasksByText (src/app/shared/task-filter.ts): finds tasks by title or description, ignores case and outer spaces, empty search returns all tasks
+- task-filter.spec.ts with 7 tests
+
+2026-12-10 - Task search on the board (E4.4)
+- board.html/board.ts: search field "Find Task" next to the add task button, filters all columns while typing; "No results found" replaces the columns if nothing matches
+- board.scss: 312x48px on desktop, full width below the title on mobile (Figma)
+- board.scss: add task button keeps its width (flex-shrink 0), label wrapped just above the mobile breakpoint
