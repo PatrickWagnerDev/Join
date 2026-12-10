@@ -588,3 +588,9 @@
 2026-12-10 - Merged dev into patrick
 - PR #33 (E4.4 task search), conflict in debug.log solved by keeping both entries, board.ts/board.html merged automatically
 - tsc ok, tests and build checked
+
+2026-12-10 - Accessible contact dialogs
+- contact.html/contact.ts: add, edit and delete contact open in a native modal dialog; focus moves into the dialog and back to the opening button, the page behind is blocked, Escape closes with the animation
+- contact.scss: browser default size and border of the dialog removed
+- contact-delete.html: role and name moved to the dialog element, question is linked as description
+- 128 tests passing, build ok; checked in Chrome: focus, Tab, Escape, backdrop click, edit to delete, 320px and 428px
