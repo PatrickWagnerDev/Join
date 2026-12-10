@@ -528,3 +528,8 @@
 
 2026-12-10 - Favicon for light and dark mode
 - index.html: favicon.svg for prefers-color-scheme light, existing join-logo-white.svg for dark
+
+2026-12-10 - Favicon switches in Firefox too (review feedback)
+- favicon.svg: style block with prefers-color-scheme dark turns the dark parts white, the blue square stays
+- index.html: only one icon link without media attribute, Firefox ignores media on icon links
+- Checked by Stefan in Firefox, Chrome and Edge
