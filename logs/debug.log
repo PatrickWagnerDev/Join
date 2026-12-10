@@ -591,3 +591,22 @@
 
 2026-12-10 - Merged dev into patrick
 - merge commit of PR #34 only, fast-forward without file changes
+
+2026-12-10 - Accessible contact dialogs
+- contact.html/contact.ts: add, edit and delete contact open in a native modal dialog; focus moves into the dialog and back to the opening button, the page behind is blocked, Escape closes with the animation
+- contact.scss: browser default size and border of the dialog removed
+- contact-delete.html: role and name moved to the dialog element, question is linked as description
+- 128 tests passing, build ok; checked in Chrome: focus, Tab, Escape, backdrop click, edit to delete, 320px and 428px
+
+2026-12-10 - Accessibility changes reverted
+- Contact dialogs (commit 50c0a00) back to the previous version: contact.html, contact.ts, contact.scss, contact-delete.html
+- Uncommitted changes to dropdowns and form errors removed, kept in a local git stash
+
+2026-12-10 - Review feedback task search (E4.4)
+- board.html: status element for "No results found" stays in the DOM and only its text changes, so screen readers can announce it; search input uses type search
+- board.scss: empty status element takes no space, border color of the search field changes with a transition
+- board.scss: 8px gap between the clear icon of the browser and the divider
+
+2026-12-10 - Merged dev into patrick
+- PR #35 (E4.4 review points: persistent status message, search focus transition, type search), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 128 passing, ng build without warnings

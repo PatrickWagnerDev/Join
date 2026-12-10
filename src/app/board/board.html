@@ -2,7 +2,7 @@
   <header class="board-header">
     <h1 class="page-title">Board</h1>
     <label class="task-search">
-      <input #searchInput type="text" class="search-input" placeholder="Find Task" aria-label="Find task"
+      <input #searchInput type="search" class="search-input" placeholder="Find Task" aria-label="Find task"
         [value]="searchText()" (input)="searchText.set(searchInput.value)" />
       <img class="search-icon" src="assets/icons/search.svg" alt="" />
     </label>
@@ -11,9 +11,8 @@
       <img class="button-icon" src="assets/icons/add-white.svg" alt="" />
     </button>
   </header>
-  @if (hasNoResults()) {
-    <p class="no-results" role="status">No results found</p>
-  } @else {
+  <p class="no-results" role="status">{{ hasNoResults() ? 'No results found' : '' }}</p>
+  @if (!hasNoResults()) {
     <section class="board-columns">
       @for (column of boardColumns; track column.status) {
         <section class="board-column">
