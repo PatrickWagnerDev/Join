@@ -196,6 +196,21 @@
   padding-inline: var(--spacing-16);
 }
 
+.task-form.is-compact {
+  .form-columns {
+    flex-direction: column;
+    gap: var(--spacing-16);
+  }
+
+  .form-column {
+    flex: none;
+  }
+
+  .column-divider {
+    display: none;
+  }
+}
+
 @media (max-width: $global-mobile-breakpoint) {
   .form-columns {
     flex-direction: column;

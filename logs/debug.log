@@ -564,3 +564,8 @@
 2026-12-10 - Fix focus scrolling in task dialogs
 - task-edit and task-delete: focus the close button with preventScroll, on mobile the dialog was scrolled to its end while sliding in
 - tsc ok, ng test 114 passing, ng build without warnings; checked live in Chrome at 375px with a temporary task, task removed again
+
+2026-12-10 - Compact task form in the edit dialog, step 3 of E5.5
+- task-form (Stefan): with editedTask the form is single column (class is-compact) and has no Clear button; add task page unchanged
+- task-edit: dialog width like the task detail, 1 test added
+- tsc ok, ng test 115 passing, ng build without warnings; checked live in Chrome (edit dialog and add task page), temporary task removed again

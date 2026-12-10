@@ -48,6 +48,11 @@ describe('TaskEdit', () => {
     expect(ROOT_ELEMENT.querySelector('button[type="submit"]')?.textContent).toContain('Ok');
   });
 
+  it('has no Clear button', () => {
+    const { EDIT_FIXTURE } = createEdit();
+    expect(EDIT_FIXTURE.nativeElement.querySelector('.form-actions .secondary-button')).toBeNull();
+  });
+
   it('saves with id, position and status and starts closing', async () => {
     const { DIALOG, EDIT_FIXTURE, UPDATE_SPY } = createEdit();
     const UPDATED_SPY = vi.fn();
