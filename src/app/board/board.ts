@@ -8,6 +8,7 @@ import { TaskData, TaskStatus } from '../models/task-data';
 import { TaskCard } from './task-card/task-card';
 import { TaskDelete } from './task-delete/task-delete';
 import { TaskDetail } from './task-detail/task-detail';
+import { TaskEdit } from './task-edit/task-edit';
 
 interface BoardColumn {
   status: TaskStatus;
@@ -24,7 +25,7 @@ const BOARD_COLUMNS: BoardColumn[] = [
 
 @Component({
   host: { class: 'page-scroll' },
-  imports: [TaskCard, TaskDelete, TaskDetail],
+  imports: [TaskCard, TaskDelete, TaskDetail, TaskEdit],
   selector: 'app-board',
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -38,9 +39,13 @@ export class Board {
   protected readonly boardColumns = BOARD_COLUMNS;
   protected readonly tasksByStatus = computed(() => this.groupByStatus(this.tasksService.allTasks()));
   protected readonly detailTask = computed(() => this.findDetailTask(this.overlaysService.activeOverlay()));
-  protected readonly deleteDialogTask = computed(() => this.findDeleteTask(this.overlaysService.activeOverlay()));
+  protected readonly deleteDialogTask = computed(() =>
+    this.findDialogTask(this.overlaysService.activeOverlay(), 'delete-task'));
+  protected readonly editDialogTask = computed(() =>
+    this.findDialogTask(this.overlaysService.activeOverlay(), 'edit-task'));
   private readonly taskDetail = viewChild(TaskDetail);
   private readonly taskDelete = viewChild(TaskDelete);
+  private readonly taskEdit = viewChild(TaskEdit);
 
   constructor() {
     this.tasksService.loadTasks();
@@ -102,6 +107,40 @@ export class Board {
   }
 
   /**
+   * Replaces the detail overlay with the edit dialog of the task.
+   * @param taskToEdit - Task the user wants to change.
+   */
+  protected openEditTask(taskToEdit: TaskData): void {
+    this.overlaysService.openOverlay({ kind: 'edit-task', task: taskToEdit });
+  }
+
+  /**
+   * Goes back from the edit dialog to the detail overlay without saving.
+   * @param keptTask - Task the user did not change.
+   */
+  protected cancelEditTask(keptTask: TaskData): void {
+    this.openTaskDetail(keptTask.id);
+  }
+
+  /**
+   * Goes back to the detail overlay of the saved task and shows the success toast.
+   * @param updatedTask - Task the user changed.
+   */
+  protected finishEditTask(updatedTask: TaskData): void {
+    this.openTaskDetail(updatedTask.id);
+    this.toastsService.showToast('Task successfully updated');
+  }
+
+  /**
+   * Starts closing the edit dialog when the click hits the backdrop.
+   * @param pointerEvent - Mouse down event of the backdrop.
+   */
+  protected closeEditOnBackdrop(pointerEvent: MouseEvent): void {
+    if (pointerEvent.target !== pointerEvent.currentTarget) return;
+    this.taskEdit()?.closeDialog();
+  }
+
+  /**
    * Opens the add task page. Will be replaced by the add task overlay (E5.4).
    * @param status - Status the new task should get.
    */
@@ -133,11 +172,13 @@ export class Board {
   }
 
   /**
-   * Gets the task of an open delete confirmation.
+   * Gets the task of an open delete or edit dialog.
    * @param overlayState - Open overlay or null.
-   * @returns The task to delete, or null if no delete confirmation is open.
+   * @param dialogKind - Dialog the task is wanted for.
+   * @returns The task, or null if this dialog is not open.
    */
-  private findDeleteTask(overlayState: OverlayState | null): TaskData | null {
-    return overlayState?.kind === 'delete-task' ? overlayState.task : null;
+  private findDialogTask(overlayState: OverlayState | null, dialogKind: 'delete-task' | 'edit-task'): TaskData | null {
+    if (!overlayState || !('task' in overlayState)) return null;
+    return overlayState.kind === dialogKind ? overlayState.task : null;
   }
 }

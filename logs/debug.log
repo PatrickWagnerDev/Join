@@ -554,3 +554,9 @@
 - task-edit: escape inside a dropdown or the subtask fields does not close the dialog
 - open: focus trap and returning the focus after closing, to be solved centrally for all overlays
 - 4 tests added, tsc ok, ng test 114 passing, ng build without warnings
+
+2026-12-10 - Task edit dialog on the board, step 2 of E5.5
+- board.ts/board.html: edit button of the detail opens the dialog; escape, close and backdrop go back to the detail; Ok saves, goes back to the detail and shows toast "Task successfully updated"
+- findDialogTask replaces findDeleteTask
+- tsc ok, ng test 114 passing, ng build without warnings; checked live in Chrome with a temporary task (desktop and 375px), task removed again
+- found: on mobile the focus on the close button scrolls the dialog to its end, fix follows
