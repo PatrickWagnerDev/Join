@@ -532,3 +532,12 @@
 2026-12-10 - Merged dev into patrick
 - PR #30 (E4.6 delete task) and PR #31 (favicon for dark mode), fast-forward
 - tsc ok, ng test 105 passing, ng build without warnings
+
+2026-12-10 - Favicon switches in Firefox too (review feedback)
+- favicon.svg: style block with prefers-color-scheme dark turns the dark parts white, the blue square stays
+- index.html: only one icon link without media attribute, Firefox ignores media on icon links
+- Checked by Stefan in Firefox, Chrome and Edge
+
+2026-12-10 - Merged dev into patrick
+- PR #32 (favicon switches inside the svg, works in Firefox), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 105 passing, ng build without warnings
