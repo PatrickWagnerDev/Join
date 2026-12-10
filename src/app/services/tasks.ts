@@ -1,7 +1,7 @@
 import { Service, inject, signal } from '@angular/core';
 import { Supabase } from './supabase';
 import { SubtaskData } from '../models/subtask-data';
-import { NewTaskData, TaskData, TaskStatus } from '../models/task-data';
+import { ChangedTaskData, NewTaskData, TaskData, TaskStatus } from '../models/task-data';
 import { TASK_COLUMNS, TaskRow, mapTaskRow, toTaskFields } from '../shared/task-mapper';
 
 @Service()
@@ -41,7 +41,7 @@ export class Tasks {
    * @param changedTask - Task with its id and new values.
    * @returns True if saving succeeded.
    */
-  async updateTask(changedTask: TaskData): Promise<boolean> {
+  async updateTask(changedTask: ChangedTaskData): Promise<boolean> {
     const { error: UPDATE_ERROR } = await this.database
       .from('tasks').update(toTaskFields(changedTask)).eq('id', changedTask.id);
     if (UPDATE_ERROR || !(await this.clearRelations(changedTask.id))) return false;
@@ -90,6 +90,40 @@ export class Tasks {
     if (TOGGLE_ERROR) return false;
     this.allTasks.update((tasks) => tasks.map((task) => this.withSubtaskDone(task, subtaskId, isDone)));
     return true;
+  }
+
+  /**
+   * Changes the title of a subtask.
+   * @param subtaskId - Id of the subtask.
+   * @param newTitle - New title.
+   * @returns True if saving succeeded.
+   */
+  async renameSubtask(subtaskId: number, newTitle: string): Promise<boolean> {
+    const { error: RENAME_ERROR } = await this.database.from('subtasks').update({ title: newTitle }).eq('id', subtaskId);
+    if (RENAME_ERROR) return false;
+    this.changeSubtasks((subtasks) =>
+      subtasks.map((subtask) => (subtask.id === subtaskId ? { ...subtask, title: newTitle } : subtask)));
+    return true;
+  }
+
+  /**
+   * Deletes a subtask permanently.
+   * @param subtaskId - Id of the subtask.
+   * @returns True if deleting succeeded.
+   */
+  async deleteSubtask(subtaskId: number): Promise<boolean> {
+    const { error: DELETE_ERROR } = await this.database.from('subtasks').delete().eq('id', subtaskId);
+    if (DELETE_ERROR) return false;
+    this.changeSubtasks((subtasks) => subtasks.filter((subtask) => subtask.id !== subtaskId));
+    return true;
+  }
+
+  /**
+   * Applies a change to the subtasks of all loaded tasks.
+   * @param change - Returns the new subtask list of a task.
+   */
+  private changeSubtasks(change: (subtasks: SubtaskData[]) => SubtaskData[]): void {
+    this.allTasks.update((tasks) => tasks.map((task) => ({ ...task, subtasks: change(task.subtasks) })));
   }
 
   /**

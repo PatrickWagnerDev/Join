@@ -1,0 +1,10 @@
+<article class="task-edit" [class.is-closing]="isClosing()" role="dialog" aria-modal="true" aria-label="Edit task"
+  (animationend)="finishClosing()" (keydown.escape)="closeOnEscape($event)">
+  <header class="edit-header">
+    <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
+      <img src="assets/icons/close-dark.svg" alt="" />
+    </button>
+  </header>
+  <app-task-form [editedTask]="taskToEdit()" submitLabel="Ok" [isSaving]="isSaving()"
+    [saveErrorText]="saveErrorText()" (taskSubmitted)="saveTask($event)" />
+</article>

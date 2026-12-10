@@ -6,8 +6,10 @@ import { Tasks } from '../../services/tasks';
 import { getContactInitials } from '../../shared/contact-initials';
 import { toDisplayDate } from '../../shared/due-date';
 import { CATEGORY_LABELS, PRIORITY_LABELS } from '../../shared/task-labels';
+import { SubtaskRow } from './subtask-row/subtask-row';
 
 @Component({
+  imports: [SubtaskRow],
   selector: 'app-task-detail',
   templateUrl: './task-detail.html',
   styleUrl: './task-detail.scss',

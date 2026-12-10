@@ -1,5 +1,5 @@
 <section class="delete-dialog" role="alertdialog" aria-labelledby="delete-title"
-  [class.is-closing]="isClosing()" (animationend)="finishClosing()">
+  [class.is-closing]="isClosing()" (animationend)="finishClosing()" (keydown.escape)="closeDialog()">
   <h2 id="delete-title" class="dialog-title">Delete task</h2>
   <span class="dialog-divider"></span>
   <p class="dialog-text">Do you really want to delete <strong>{{ taskToDelete().title }}</strong>?</p>
@@ -15,7 +15,7 @@
       <img class="button-icon" src="assets/icons/delete-white.svg" alt="" />
     </button>
   </footer>
-  <button type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
+  <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
     <img class="close-icon" src="assets/icons/close-dark.svg" alt="" />
   </button>
 </section>

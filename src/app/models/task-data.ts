@@ -20,3 +20,5 @@ export interface TaskData {
 export type NewTaskData = Omit<TaskData, 'id' | 'position' | 'subtasks'> & {
   subtasks: Omit<SubtaskData, 'id'>[];
 };
+
+export type ChangedTaskData = NewTaskData & Pick<TaskData, 'id' | 'position'>;

@@ -165,8 +165,9 @@
   align-items: center;
   gap: var(--spacing-16);
   box-sizing: border-box;
-  height: 2rem;
+  min-height: 2rem;
   padding: 6px var(--spacing-16);
+  overflow-wrap: anywhere;
   font-size: var(--font-size-xs);
   cursor: pointer;
 }

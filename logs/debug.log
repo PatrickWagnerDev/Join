@@ -529,10 +529,52 @@
 2026-12-10 - Favicon for light and dark mode
 - index.html: favicon.svg for prefers-color-scheme light, existing join-logo-white.svg for dark
 
+2026-12-10 - Merged dev into patrick
+- PR #30 (E4.6 delete task) and PR #31 (favicon for dark mode), fast-forward
+- tsc ok, ng test 105 passing, ng build without warnings
+
 2026-12-10 - Favicon switches in Firefox too (review feedback)
 - favicon.svg: style block with prefers-color-scheme dark turns the dark parts white, the blue square stays
 - index.html: only one icon link without media attribute, Firefox ignores media on icon links
 - Checked by Stefan in Firefox, Chrome and Edge
+
+2026-12-10 - Merged dev into patrick
+- PR #32 (favicon switches inside the svg, works in Firefox), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 105 passing, ng build without warnings
+
+2026-12-10 - Task edit dialog, step 1 of E5.5
+- board/task-edit (new): dialog with the task form and button Ok, saves through Tasks.updateTask, error text if it fails, slides in from the right (desktop) or the bottom (mobile); not wired to the board yet
+- overlays.ts: OverlayState extended with kind edit-task
+- task-data.ts/tasks.ts: new type ChangedTaskData for updateTask (subtasks without id)
+- task-edit.spec.ts (4 tests) and overlays.spec.ts (1 test) added
+- tsc ok, ng test 110 passing, ng build without warnings
+
+2026-12-10 - Accessibility of the task dialogs
+- task-edit and task-delete: focus moves to the close button when the dialog opens, escape closes the dialog
+- task-edit: escape inside a dropdown or the subtask fields does not close the dialog
+- open: focus trap and returning the focus after closing, to be solved centrally for all overlays
+- 4 tests added, tsc ok, ng test 114 passing, ng build without warnings
+
+2026-12-10 - Task edit dialog on the board, step 2 of E5.5
+- board.ts/board.html: edit button of the detail opens the dialog; escape, close and backdrop go back to the detail; Ok saves, goes back to the detail and shows toast "Task successfully updated"
+- findDialogTask replaces findDeleteTask
+- tsc ok, ng test 114 passing, ng build without warnings; checked live in Chrome with a temporary task (desktop and 375px), task removed again
+- found: on mobile the focus on the close button scrolls the dialog to its end, fix follows
+
+2026-12-10 - Fix focus scrolling in task dialogs
+- task-edit and task-delete: focus the close button with preventScroll, on mobile the dialog was scrolled to its end while sliding in
+- tsc ok, ng test 114 passing, ng build without warnings; checked live in Chrome at 375px with a temporary task, task removed again
+
+2026-12-10 - Compact task form in the edit dialog, step 3 of E5.5
+- task-form (Stefan): with editedTask the form is single column (class is-compact) and has no Clear button; add task page unchanged
+- task-edit: dialog width like the task detail, 1 test added
+- tsc ok, ng test 115 passing, ng build without warnings; checked live in Chrome (edit dialog and add task page), temporary task removed again
+
+2026-12-10 - Edit and delete subtasks in the task detail, step 4 of E5.5
+- board/task-detail/subtask-row (new): pencil and trash per subtask (hover, keyboard focus, always visible on mobile), enter saves, escape cancels, empty title deletes, toast and error text
+- task-detail (Naiba): subtask label wrapped in app-subtask-row, long titles wrap
+- tasks.ts: renameSubtask and deleteSubtask
+- 6 tests added, tsc ok, ng test 121 passing, ng build without warnings; checked live in Chrome (desktop and 375px) with a temporary task, task removed again
 
 2026-12-10 - Task search, filter function (E4.4)
 - New filterTasksByText (src/app/shared/task-filter.ts): finds tasks by title or description, ignores case and outer spaces, empty search returns all tasks
@@ -542,3 +584,7 @@
 - board.html/board.ts: search field "Find Task" next to the add task button, filters all columns while typing; "No results found" replaces the columns if nothing matches
 - board.scss: 312x48px on desktop, full width below the title on mobile (Figma)
 - board.scss: add task button keeps its width (flex-shrink 0), label wrapped just above the mobile breakpoint
+
+2026-12-10 - Merged dev into patrick
+- PR #33 (E4.4 task search), conflict in debug.log solved by keeping both entries, board.ts/board.html merged automatically
+- tsc ok, tests and build checked

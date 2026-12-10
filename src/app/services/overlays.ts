@@ -3,7 +3,8 @@ import { TaskData } from '../models/task-data';
 
 export type OverlayState =
   | { kind: 'task-detail'; taskId: number }
-  | { kind: 'delete-task'; task: TaskData };
+  | { kind: 'delete-task'; task: TaskData }
+  | { kind: 'edit-task'; task: TaskData };
 
 @Service()
 export class Overlays {

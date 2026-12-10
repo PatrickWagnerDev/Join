@@ -1,0 +1,100 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { TaskData } from '../../models/task-data';
+import { Contacts } from '../../services/contacts';
+import { Tasks } from '../../services/tasks';
+import { TaskEdit } from './task-edit';
+
+const TEST_TASK: TaskData = {
+  id: 7,
+  title: 'Kochwelt Page',
+  description: null,
+  dueDate: '2099-12-20',
+  priority: 'medium',
+  category: 'user-story',
+  status: 'in-progress',
+  position: 3,
+  assignedContactIds: [],
+  subtasks: [{ id: 4, title: 'Start page', done: true }],
+};
+
+function createEdit(isSaved = true) {
+  const UPDATE_SPY = vi.fn().mockResolvedValue(isSaved);
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: Tasks, useValue: { updateTask: UPDATE_SPY } },
+      { provide: Contacts, useValue: { allContacts: signal([]), loadContacts: vi.fn() } },
+    ],
+  });
+  const EDIT_FIXTURE = TestBed.createComponent(TaskEdit);
+  EDIT_FIXTURE.componentRef.setInput('taskToEdit', TEST_TASK);
+  EDIT_FIXTURE.detectChanges();
+  return { EDIT_FIXTURE, UPDATE_SPY, DIALOG: EDIT_FIXTURE.componentInstance };
+}
+
+function submitForm(rootElement: HTMLElement): void {
+  rootElement.querySelector('form')?.dispatchEvent(new Event('submit'));
+}
+
+function pressEscape(keyTarget: Element | null): void {
+  keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+}
+
+describe('TaskEdit', () => {
+  it('shows the task values and the Ok button', () => {
+    const { EDIT_FIXTURE } = createEdit();
+    const ROOT_ELEMENT: HTMLElement = EDIT_FIXTURE.nativeElement;
+    expect(ROOT_ELEMENT.querySelector('input')?.value).toBe('Kochwelt Page');
+    expect(ROOT_ELEMENT.querySelector('button[type="submit"]')?.textContent).toContain('Ok');
+  });
+
+  it('has no Clear button', () => {
+    const { EDIT_FIXTURE } = createEdit();
+    expect(EDIT_FIXTURE.nativeElement.querySelector('.form-actions .secondary-button')).toBeNull();
+  });
+
+  it('saves with id, position and status and starts closing', async () => {
+    const { DIALOG, EDIT_FIXTURE, UPDATE_SPY } = createEdit();
+    const UPDATED_SPY = vi.fn();
+    DIALOG.taskUpdated.subscribe(UPDATED_SPY);
+    submitForm(EDIT_FIXTURE.nativeElement);
+    await EDIT_FIXTURE.whenStable();
+    DIALOG.finishClosing();
+    expect(UPDATE_SPY).toHaveBeenCalledWith(expect.objectContaining(
+      { id: 7, position: 3, status: 'in-progress', subtasks: [{ title: 'Start page', done: true }] }));
+    expect(UPDATED_SPY).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows an error and stays open if saving fails', async () => {
+    const { DIALOG, EDIT_FIXTURE } = createEdit(false);
+    submitForm(EDIT_FIXTURE.nativeElement);
+    await EDIT_FIXTURE.whenStable();
+    expect(DIALOG.isClosing()).toBe(false);
+    expect(DIALOG.saveErrorText()).not.toBe('');
+  });
+
+  it('focuses the close button when it opens', async () => {
+    const { EDIT_FIXTURE } = createEdit();
+    await EDIT_FIXTURE.whenStable();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
+  });
+
+  it('closes on escape, but not on escape in the subtask field', () => {
+    const { DIALOG, EDIT_FIXTURE } = createEdit();
+    const ROOT_ELEMENT: HTMLElement = EDIT_FIXTURE.nativeElement;
+    pressEscape(ROOT_ELEMENT.querySelector('.subtask-input'));
+    expect(DIALOG.isClosing()).toBe(false);
+    pressEscape(ROOT_ELEMENT.querySelector('.close-button'));
+    expect(DIALOG.isClosing()).toBe(true);
+  });
+
+  it('closes without saving', () => {
+    const { DIALOG, UPDATE_SPY } = createEdit();
+    const CLOSED_SPY = vi.fn();
+    DIALOG.dialogClosed.subscribe(CLOSED_SPY);
+    DIALOG.closeDialog();
+    DIALOG.finishClosing();
+    expect(CLOSED_SPY).toHaveBeenCalledTimes(1);
+    expect(UPDATE_SPY).not.toHaveBeenCalled();
+  });
+});
