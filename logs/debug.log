@@ -610,3 +610,10 @@
 2026-12-10 - Merged dev into patrick
 - PR #35 (E4.4 review points: persistent status message, search focus transition, type search), conflict in debug.log solved by keeping both entries
 - tsc ok, ng test 128 passing, ng build without warnings
+
+2026-12-10 - Priority buttons on small screens
+- task-form.scss: smaller gaps, font size and icon up to 24rem, so the labels no longer overflow the priority buttons at 320px
+
+2026-12-10 - Merged dev into patrick
+- PR #36 (priority buttons no longer overflow on small screens), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 128 passing, ng build checked

@@ -251,3 +251,19 @@
     padding: var(--spacing-12) var(--spacing-16);
   }
 }
+
+@media (max-width: 24rem) {
+  .priority-options {
+    gap: var(--spacing-4);
+  }
+
+  .priority-button,
+  .priority-button.is-selected {
+    gap: var(--spacing-4);
+    font-size: var(--font-size-xxs);
+  }
+
+  .priority-icon {
+    width: 1rem;
+  }
+}
