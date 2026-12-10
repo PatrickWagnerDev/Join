@@ -603,3 +603,6 @@
 - board.html: status element for "No results found" stays in the DOM and only its text changes, so screen readers can announce it; search input uses type search
 - board.scss: empty status element takes no space, border color of the search field changes with a transition
 - board.scss: 8px gap between the clear icon of the browser and the divider
+
+2026-12-10 - Priority buttons on small screens
+- task-form.scss: smaller gaps, font size and icon up to 24rem, so the labels no longer overflow the priority buttons at 320px
