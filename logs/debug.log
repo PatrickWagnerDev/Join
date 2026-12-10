@@ -598,3 +598,8 @@
 2026-12-10 - Accessibility changes reverted
 - Contact dialogs (commit 50c0a00) back to the previous version: contact.html, contact.ts, contact.scss, contact-delete.html
 - Uncommitted changes to dropdowns and form errors removed, kept in a local git stash
+
+2026-12-10 - Review feedback task search (E4.4)
+- board.html: status element for "No results found" stays in the DOM and only its text changes, so screen readers can announce it; search input uses type search
+- board.scss: empty status element takes no space, border color of the search field changes with a transition
+- board.scss: 8px gap between the clear icon of the browser and the divider
