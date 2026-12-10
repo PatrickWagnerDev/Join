@@ -560,3 +560,7 @@
 - findDialogTask replaces findDeleteTask
 - tsc ok, ng test 114 passing, ng build without warnings; checked live in Chrome with a temporary task (desktop and 375px), task removed again
 - found: on mobile the focus on the close button scrolls the dialog to its end, fix follows
+
+2026-12-10 - Fix focus scrolling in task dialogs
+- task-edit and task-delete: focus the close button with preventScroll, on mobile the dialog was scrolled to its end while sliding in
+- tsc ok, ng test 114 passing, ng build without warnings; checked live in Chrome at 375px with a temporary task, task removed again

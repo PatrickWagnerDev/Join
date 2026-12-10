@@ -26,7 +26,7 @@ export class TaskEdit {
   private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
 
   constructor() {
-    afterNextRender(() => this.closeButton().nativeElement.focus());
+    afterNextRender(() => this.closeButton().nativeElement.focus({ preventScroll: true }));
   }
 
   /**

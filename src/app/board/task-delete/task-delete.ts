@@ -21,7 +21,7 @@ export class TaskDelete {
   private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
 
   constructor() {
-    afterNextRender(() => this.closeButton().nativeElement.focus());
+    afterNextRender(() => this.closeButton().nativeElement.focus({ preventScroll: true }));
   }
 
   /** Deletes the task and closes the dialog, or shows an error if deleting fails. */
