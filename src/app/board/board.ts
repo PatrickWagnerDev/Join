@@ -1,10 +1,11 @@
-import { Component, DestroyRef, computed, inject, viewChild } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { Contacts } from '../services/contacts';
 import { OverlayState, Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
 import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
+import { filterTasksByText } from '../shared/task-filter';
 import { TaskCard } from './task-card/task-card';
 import { TaskDelete } from './task-delete/task-delete';
 import { TaskDetail } from './task-detail/task-detail';
@@ -37,7 +38,10 @@ export class Board {
   private readonly overlaysService = inject(Overlays);
   private readonly toastsService = inject(Toasts);
   protected readonly boardColumns = BOARD_COLUMNS;
-  protected readonly tasksByStatus = computed(() => this.groupByStatus(this.tasksService.allTasks()));
+  protected readonly searchText = signal('');
+  private readonly visibleTasks = computed(() => filterTasksByText(this.tasksService.allTasks(), this.searchText()));
+  protected readonly tasksByStatus = computed(() => this.groupByStatus(this.visibleTasks()));
+  protected readonly hasNoResults = computed(() => !!this.searchText().trim() && this.visibleTasks().length === 0);
   protected readonly detailTask = computed(() => this.findDetailTask(this.overlaysService.activeOverlay()));
   protected readonly deleteDialogTask = computed(() =>
     this.findDialogTask(this.overlaysService.activeOverlay(), 'delete-task'));

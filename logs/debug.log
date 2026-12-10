@@ -575,3 +575,16 @@
 - task-detail (Naiba): subtask label wrapped in app-subtask-row, long titles wrap
 - tasks.ts: renameSubtask and deleteSubtask
 - 6 tests added, tsc ok, ng test 121 passing, ng build without warnings; checked live in Chrome (desktop and 375px) with a temporary task, task removed again
+
+2026-12-10 - Task search, filter function (E4.4)
+- New filterTasksByText (src/app/shared/task-filter.ts): finds tasks by title or description, ignores case and outer spaces, empty search returns all tasks
+- task-filter.spec.ts with 7 tests
+
+2026-12-10 - Task search on the board (E4.4)
+- board.html/board.ts: search field "Find Task" next to the add task button, filters all columns while typing; "No results found" replaces the columns if nothing matches
+- board.scss: 312x48px on desktop, full width below the title on mobile (Figma)
+- board.scss: add task button keeps its width (flex-shrink 0), label wrapped just above the mobile breakpoint
+
+2026-12-10 - Merged dev into patrick
+- PR #33 (E4.4 task search), conflict in debug.log solved by keeping both entries, board.ts/board.html merged automatically
+- tsc ok, tests and build checked
