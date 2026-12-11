@@ -23,6 +23,7 @@ export class SubtaskRow {
   private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
   private readonly editButton = viewChild<ElementRef<HTMLButtonElement>>('editButton');
 
+  /** Moves the focus into the edit field when editing starts. */
   constructor() {
     effect(() => this.editInput()?.nativeElement.focus());
   }

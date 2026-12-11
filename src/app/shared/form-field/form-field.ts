@@ -21,16 +21,25 @@ export class FormField {
   hasActionButton = input(false);
   protected readonly errorId = `field-error-${++fieldCount}`;
 
+  /**
+   * Checks whether the error should be shown.
+   * @returns True if the touched field is invalid.
+   */
   hasError(): boolean {
     const FIELD_STATE = this.fieldTree()();
     return FIELD_STATE.invalid() && FIELD_STATE.touched();
   }
 
+  /**
+   * Gets the message of the first error.
+   * @returns The message, or an empty text.
+   */
   errorText(): string {
     if (!this.hasError()) return '';
     return this.fieldTree()().errors()[0]?.message ?? '';
   }
 
+  /** Turns the value into lower case if the field asks for it. */
   convertToLowerCase(): void {
     if (!this.lowerCaseValue()) return;
     const FIELD_VALUE = this.fieldTree()().value;

@@ -29,21 +29,31 @@ export class ContactForm extends Dialog {
   readonly contactForm = form(this.contactModel, contactSchema);
   protected readonly getContactInitials = getContactInitials;
 
+  /**
+   * Validates and saves the contact, then closes the form.
+   * @param submitEvent - Submit event of the form.
+   */
   async saveContact(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     const IS_SAVED = await submit(this.contactForm, () => this.persistContact());
     if (IS_SAVED) this.startClosing(this.contactSaved);
   }
 
+  /** Starts closing the form without saving, unless the contact is being saved. */
   closeDialog(): void {
     if (this.contactForm().submitting()) return;
     this.startClosing(this.formClosed);
   }
 
+  /** Closes the form and asks to delete the contact. */
   requestDelete(): void {
     this.startClosing(this.deleteClicked);
   }
 
+  /**
+   * Checks the email and stores the contact.
+   * @returns Null on success, otherwise the error of the form or the email field.
+   */
   private async persistContact(): Promise<TreeValidationResult> {
     const CONTACT_DATA = this.buildContact();
     if (this.isEmailTaken(CONTACT_DATA.email)) {
@@ -53,27 +63,50 @@ export class ContactForm extends Dialog {
     return IS_STORED ? null : createError('saveFailed');
   }
 
+  /**
+   * Updates the edited contact or creates a new one.
+   * @param contactData - Values to store.
+   * @returns True if saving succeeded.
+   */
   private async storeContact(contactData: Omit<ContactData, 'id'>): Promise<boolean> {
     const EDITED_CONTACT = this.editedContact();
     if (EDITED_CONTACT) return this.contactService.updateContact({ ...contactData, id: EDITED_CONTACT.id });
     return (await this.contactService.createContact(contactData)) !== null;
   }
 
+  /**
+   * Builds the contact from the form values, trimmed and with a color.
+   * @returns Contact without id.
+   */
   private buildContact(): Omit<ContactData, 'id'> {
     const { name: RAW_NAME, email: RAW_EMAIL, phone: RAW_PHONE } = this.contactModel();
     const CONTACT_COLOR = this.editedContact()?.color ?? this.pickColor();
     return { name: RAW_NAME.trim(), email: RAW_EMAIL.trim().toLowerCase(), phone: RAW_PHONE.trim(), color: CONTACT_COLOR };
   }
 
+  /**
+   * Checks whether another contact already uses an email.
+   * @param email - Email in lower case.
+   * @returns True if the email is taken.
+   */
   private isEmailTaken(email: string): boolean {
     const OWN_ID = this.editedContact()?.id;
     return this.contactService.allContacts().some((contact) => contact.email === email && contact.id !== OWN_ID);
   }
 
+  /**
+   * Turns a contact into form values.
+   * @param contact - Edited contact, or null for a new one.
+   * @returns Values of the form.
+   */
   private toFormModel(contact: ContactData | null): ContactFormModel {
     return { name: contact?.name ?? '', email: contact?.email ?? '', phone: contact?.phone ?? '' };
   }
 
+  /**
+   * Picks a random avatar color.
+   * @returns Hex color.
+   */
   private pickColor(): string {
     return AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
   }

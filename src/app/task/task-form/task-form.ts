@@ -35,6 +35,10 @@ export class TaskForm {
   protected readonly todayIso = getTodayIso();
   private readonly subtaskEditor = viewChild(SubtaskEditor);
 
+  /**
+   * Validates the form and emits the new task values.
+   * @param submitEvent - Submit event of the form.
+   */
   async submitTask(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     await submit(this.taskForm, async () => {
@@ -50,20 +54,33 @@ export class TaskForm {
     this.clearForm();
   }
 
+  /** Resets all fields and the subtask editor. */
   clearForm(): void {
     this.taskForm().reset(this.toFormModel(null));
     this.subtaskEditor()?.resetEditor();
   }
 
+  /**
+   * Sets the priority.
+   * @param priority - Chosen priority.
+   */
   selectPriority(priority: TaskPriority): void {
     this.taskForm.priority().value.set(priority);
   }
 
+  /**
+   * Opens the native calendar with the typed date.
+   * @param datePicker - Hidden date input.
+   */
   openDatePicker(datePicker: HTMLInputElement): void {
     datePicker.value = toIsoDate(this.taskModel().dueDate) ?? '';
     datePicker.showPicker();
   }
 
+  /**
+   * Takes over the date picked in the calendar.
+   * @param datePicker - Hidden date input.
+   */
   applyPickedDate(datePicker: HTMLInputElement): void {
     if (!datePicker.value) return;
     const DUE_DATE_STATE = this.taskForm.dueDate();
@@ -71,6 +88,11 @@ export class TaskForm {
     DUE_DATE_STATE.markAsTouched();
   }
 
+  /**
+   * Builds the task from the form values.
+   * @param category - Chosen category.
+   * @returns Task without id and position.
+   */
   private buildTask(category: TaskCategory): NewTaskData {
     const TASK_MODEL = this.taskModel();
     return {
@@ -85,6 +107,11 @@ export class TaskForm {
     };
   }
 
+  /**
+   * Turns a task into form values.
+   * @param task - Edited task, or null for a new one.
+   * @returns Values of the form.
+   */
   private toFormModel(task: TaskData | null): TaskFormModel {
     return {
       title: task?.title ?? '',

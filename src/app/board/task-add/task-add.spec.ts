@@ -18,6 +18,11 @@ const NEW_TASK: NewTaskData = {
   subtasks: [],
 };
 
+/**
+ * Creates the add task overlay with a mocked task service.
+ * @param isSaved - Result of saving the task.
+ * @returns The fixture, the save spy and the component.
+ */
 function createAdd(isSaved = true) {
   const CREATE_SPY = vi.fn().mockResolvedValue(isSaved);
   TestBed.configureTestingModule({
@@ -32,10 +37,19 @@ function createAdd(isSaved = true) {
   return { ADD_FIXTURE, CREATE_SPY, ADD_DIALOG: ADD_FIXTURE.componentInstance };
 }
 
+/**
+ * Dispatches an escape key press.
+ * @param keyTarget - Element that receives the key.
+ */
 function pressEscape(keyTarget: Element | null): void {
   keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
 }
 
+/**
+ * Types a title into the task form.
+ * @param rootElement - Root element of the overlay.
+ * @param draftTitle - Title to type.
+ */
 function typeDraft(rootElement: HTMLElement, draftTitle: string): void {
   const DRAFT_INPUT = rootElement.querySelector<HTMLInputElement>('.subtask-input');
   if (!DRAFT_INPUT) return;

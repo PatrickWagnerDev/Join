@@ -23,6 +23,11 @@ const TEST_CONTACTS = [
   { id: 2, name: 'Eva Fischer', email: 'eva@test.de', phone: '', color: '#9327ff' },
 ];
 
+/**
+ * Creates the task detail with mocked services.
+ * @param isSaved - Result of saving a subtask.
+ * @returns The fixture, the toggle spy and the component.
+ */
 function createDetail(isSaved = true) {
   const TOGGLE_SPY = vi.fn().mockResolvedValue(isSaved);
   TestBed.configureTestingModule({

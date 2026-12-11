@@ -2,6 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { Tasks } from '../../../services/tasks';
 import { SubtaskRow } from './subtask-row';
 
+/**
+ * Creates a subtask row with a mocked task service.
+ * @param isSaved - Result of the service calls.
+ * @returns The fixture, the spies and the component.
+ */
 function createRow(isSaved = true) {
   const RENAME_SPY = vi.fn().mockResolvedValue(isSaved);
   const DELETE_SPY = vi.fn().mockResolvedValue(isSaved);

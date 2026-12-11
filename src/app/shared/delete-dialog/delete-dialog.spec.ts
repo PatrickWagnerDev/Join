@@ -1,6 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { DeleteDialog } from './delete-dialog';
 
+/**
+ * Creates the delete dialog with a mocked delete action.
+ * @param isDeleted - Result of the delete action.
+ * @returns The fixture, the delete spy and the component.
+ */
 function createDialog(isDeleted = true) {
   const DELETE_SPY = vi.fn().mockResolvedValue(isDeleted);
   const DELETE_FIXTURE = TestBed.createComponent(DeleteDialog);

@@ -29,6 +29,13 @@ const NEW_TASK: NewTaskData = {
   subtasks: [{ title: 'Subtask one', done: false }],
 };
 
+/**
+ * Builds a chainable query that records its calls.
+ * @param table - Table of the query.
+ * @param mockCalls - List the calls are added to.
+ * @param failingTable - Table whose queries fail, or null.
+ * @returns The mocked query.
+ */
 function createQuery(table: string, mockCalls: MockCall[], failingTable: string | null) {
   let isSingle = false;
   const QUERY_ERROR = table === failingTable ? { message: 'failed' } : null;
@@ -46,6 +53,11 @@ function createQuery(table: string, mockCalls: MockCall[], failingTable: string 
   return QUERY_MOCK;
 }
 
+/**
+ * Creates the task service with a mocked database.
+ * @param failingTable - Table whose queries fail, or null.
+ * @returns The task service and the recorded calls.
+ */
 function setupService(failingTable: string | null = null) {
   const MOCK_CALLS: MockCall[] = [];
   const CLIENT_MOCK = { from: (table: string) => createQuery(table, MOCK_CALLS, failingTable) };
@@ -53,6 +65,13 @@ function setupService(failingTable: string | null = null) {
   return { TASK_SERVICE: TestBed.inject(Tasks), MOCK_CALLS };
 }
 
+/**
+ * Filters the recorded calls.
+ * @param mockCalls - Recorded calls.
+ * @param table - Table of the calls.
+ * @param method - Query method of the calls.
+ * @returns Matching calls.
+ */
 function findCalls(mockCalls: MockCall[], table: string, method: string): MockCall[] {
   return mockCalls.filter((call) => call.table === table && call.method === method);
 }

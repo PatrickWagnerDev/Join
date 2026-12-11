@@ -22,6 +22,7 @@ export class ContactList {
   readonly addClicked = output<void>();
   private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
 
+  /** Loads the contacts. */
   constructor() {
     this.contactsService.loadContacts();
   }

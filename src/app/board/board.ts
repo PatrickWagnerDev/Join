@@ -75,6 +75,7 @@ export class Board {
   protected readonly detailFocus = computed(() => this.findDetailFocus(this.overlaysService.activeOverlay()));
   private readonly addTaskButton = viewChild.required<ElementRef<HTMLButtonElement>>('addTaskButton');
 
+  /** Loads tasks and contacts and closes any overlay when the board is left. */
   constructor() {
     this.tasksService.loadTasks();
     this.contactsService.loadContacts();

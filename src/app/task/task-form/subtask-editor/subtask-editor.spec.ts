@@ -1,6 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { SubtaskEditor } from './subtask-editor';
 
+/**
+ * Creates the subtask editor.
+ * @returns The component.
+ */
 function createEditor(): SubtaskEditor {
   const EDITOR_FIXTURE = TestBed.createComponent(SubtaskEditor);
   EDITOR_FIXTURE.detectChanges();

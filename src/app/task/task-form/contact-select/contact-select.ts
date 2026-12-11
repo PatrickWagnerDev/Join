@@ -25,6 +25,7 @@ export class ContactSelect extends Dropdown implements FormValueControl<number[]
   readonly hiddenCount = computed(() => Math.max(0, this.selectedContacts().length - MAX_VISIBLE_AVATARS));
   protected readonly getContactInitials = getContactInitials;
 
+  /** Loads the contacts if they are not loaded yet. */
   constructor() {
     super();
     if (this.contactsService.allContacts().length === 0) this.contactsService.loadContacts();
@@ -35,15 +36,28 @@ export class ContactSelect extends Dropdown implements FormValueControl<number[]
     this.searchText.set('');
   }
 
+  /**
+   * Filters the list by the typed name and opens it.
+   * @param searchInput - Search input.
+   */
   updateSearch(searchInput: HTMLInputElement): void {
     this.searchText.set(searchInput.value);
     this.isOpen.set(true);
   }
 
+  /**
+   * Assigns a contact or removes the assignment.
+   * @param contactId - Id of the contact.
+   */
   toggleContact(contactId: number): void {
     this.value.update((contactIds) => toggleContactId(contactIds, contactId));
   }
 
+  /**
+   * Checks whether a contact is assigned.
+   * @param contactId - Id of the contact.
+   * @returns True if the contact is assigned.
+   */
   isSelected(contactId: number): boolean {
     return this.value().includes(contactId);
   }

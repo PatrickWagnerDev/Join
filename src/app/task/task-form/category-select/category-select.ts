@@ -23,11 +23,19 @@ export class CategorySelect extends Dropdown implements FormValueControl<TaskCat
   readonly selectedLabel = computed(() => this.findLabel(this.value()));
   protected readonly categoryOptions = CATEGORY_OPTIONS;
 
+  /**
+   * Sets the category and closes the list.
+   * @param category - Chosen category.
+   */
   selectCategory(category: TaskCategory): void {
     this.value.set(category);
     this.closeList();
   }
 
+  /**
+   * Checks whether the error should be shown.
+   * @returns True if the touched field is invalid.
+   */
   hasError(): boolean {
     return this.invalid() && this.touched();
   }
@@ -37,6 +45,11 @@ export class CategorySelect extends Dropdown implements FormValueControl<TaskCat
     this.touch.emit();
   }
 
+  /**
+   * Gets the text of the dropdown button.
+   * @param category - Chosen category or an empty value.
+   * @returns Label of the category or the placeholder.
+   */
   private findLabel(category: TaskCategory | ''): string {
     const CATEGORY_OPTION = CATEGORY_OPTIONS.find((option) => option.value === category);
     return CATEGORY_OPTION?.label ?? 'Select task category';

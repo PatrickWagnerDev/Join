@@ -29,25 +29,40 @@ export class Contact {
   });
   private readonly contactList = viewChild.required(ContactList);
 
+  /**
+   * Opens a dialog for the selected contact.
+   * @param overlayKind - Dialog to open.
+   */
   openOverlay(overlayKind: OverlayKind): void {
     this.targetContact.set(this.contactsService.selectedContact());
     this.activeOverlay.set(overlayKind);
   }
 
+  /** Removes the open dialog. */
   closeOverlay(): void {
     this.activeOverlay.set(null);
   }
 
+  /**
+   * Starts closing a dialog when the click hits the backdrop, not the dialog itself.
+   * @param pointerEvent - Mouse down event of the backdrop.
+   * @param openDialog - Dialog inside the backdrop.
+   */
   closeOnBackdrop(pointerEvent: MouseEvent, openDialog?: Dialog): void {
     if (pointerEvent.target !== pointerEvent.currentTarget) return;
     openDialog?.closeDialog();
   }
 
+  /** Closes the delete dialog and moves the focus to the add button. */
   finishDelete(): void {
     this.showToast('Contact successfully deleted');
     this.contactList().focusAddButton();
   }
 
+  /**
+   * Closes the dialog and shows a success message.
+   * @param message - Text of the toast.
+   */
   showToast(message: string): void {
     this.closeOverlay();
     this.toastsService.showToast(message);

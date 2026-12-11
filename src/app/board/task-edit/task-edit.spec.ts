@@ -18,6 +18,11 @@ const TEST_TASK: TaskData = {
   subtasks: [{ id: 4, title: 'Start page', done: true }],
 };
 
+/**
+ * Creates the edit dialog with a mocked task service.
+ * @param isSaved - Result of saving the task.
+ * @returns The fixture, the update spy and the component.
+ */
 function createEdit(isSaved = true) {
   const UPDATE_SPY = vi.fn().mockResolvedValue(isSaved);
   TestBed.configureTestingModule({
@@ -32,14 +37,27 @@ function createEdit(isSaved = true) {
   return { EDIT_FIXTURE, UPDATE_SPY, EDIT_DIALOG: EDIT_FIXTURE.componentInstance };
 }
 
+/**
+ * Submits the task form of the dialog.
+ * @param rootElement - Root element of the dialog.
+ */
 function submitForm(rootElement: HTMLElement): void {
   rootElement.querySelector('form')?.dispatchEvent(new Event('submit'));
 }
 
+/**
+ * Dispatches an escape key press.
+ * @param keyTarget - Element that receives the key.
+ */
 function pressEscape(keyTarget: Element | null): void {
   keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
 }
 
+/**
+ * Types a title into the task form.
+ * @param rootElement - Root element of the dialog.
+ * @param draftTitle - Title to type.
+ */
 function typeDraft(rootElement: HTMLElement, draftTitle: string): void {
   const DRAFT_INPUT = rootElement.querySelector<HTMLInputElement>('.subtask-input');
   if (!DRAFT_INPUT) return;

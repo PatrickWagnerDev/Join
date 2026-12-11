@@ -14,10 +14,12 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
   readonly editTitle = signal('');
   private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
 
+  /** Moves the focus into the edit field when editing starts. */
   constructor() {
     effect(() => this.editInput()?.nativeElement.focus());
   }
 
+  /** Adds the typed subtask and clears the input. */
   addSubtask(): void {
     const NEW_TITLE = this.draftTitle().trim();
     if (!NEW_TITLE) return;
@@ -25,6 +27,10 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     this.draftTitle.set('');
   }
 
+  /**
+   * Adds the subtask on enter without submitting the task form.
+   * @param keyEvent - Enter key event.
+   */
   addOnEnter(keyEvent: Event): void {
     keyEvent.preventDefault();
     this.addSubtask();
@@ -49,16 +55,22 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     this.editingIndex.set(null);
   }
 
+  /** Clears the input and ends editing. */
   resetEditor(): void {
     this.draftTitle.set('');
     this.editingIndex.set(null);
   }
 
+  /**
+   * Starts editing a subtask.
+   * @param subtaskIndex - Position in the list.
+   */
   startEdit(subtaskIndex: number): void {
     this.editTitle.set(this.value()[subtaskIndex].title);
     this.editingIndex.set(subtaskIndex);
   }
 
+  /** Saves the edited title, or deletes the subtask if the title is empty. */
   saveEdit(): void {
     const EDIT_INDEX = this.editingIndex();
     if (EDIT_INDEX === null) return;
@@ -69,11 +81,19 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     this.editingIndex.set(null);
   }
 
+  /**
+   * Saves the edit on enter without submitting the task form.
+   * @param keyEvent - Enter key event.
+   */
   saveOnEnter(keyEvent: Event): void {
     keyEvent.preventDefault();
     this.saveEdit();
   }
 
+  /**
+   * Removes a subtask from the list.
+   * @param subtaskIndex - Position in the list.
+   */
   deleteSubtask(subtaskIndex: number): void {
     this.value.update((subtasks) => subtasks.filter((subtask, index) => index !== subtaskIndex));
     this.editingIndex.set(null);

@@ -8,6 +8,11 @@ const TEST_CONTACTS: ContactData[] = [
   { id: 1, name: 'Anton Mayer', email: 'anton.mayer@join-demo.test', phone: '0170111', color: '#6e52ff' },
 ];
 
+/**
+ * Builds a database client that answers every query.
+ * @param error - Error every query returns, or null.
+ * @returns The mocked client.
+ */
 function createMockClient(error: object | null) {
   const QUERY_MOCK = {
     select: () => Promise.resolve({ data: TEST_CONTACTS, error }),
@@ -16,6 +21,11 @@ function createMockClient(error: object | null) {
   return { from: () => QUERY_MOCK };
 }
 
+/**
+ * Creates the contact service with a mocked database.
+ * @param error - Error every query returns, or null.
+ * @returns The contact service.
+ */
 function setupService(error: object | null = null): Contacts {
   TestBed.configureTestingModule({
     providers: [{ provide: Supabase, useValue: { client: createMockClient(error) } }],

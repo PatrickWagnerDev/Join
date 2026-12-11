@@ -22,10 +22,15 @@ export class AddTask {
   readonly isSaving = this.saver.isSaving;
   readonly saveErrorText = this.saver.errorText;
 
+  /** Loads the tasks, which the position of a new task depends on. */
   constructor() {
     this.tasksService.loadTasks();
   }
 
+  /**
+   * Saves the new task and opens the board, or shows an error if saving fails.
+   * @param newTask - Values of the task form.
+   */
   async saveTask(newTask: NewTaskData): Promise<void> {
     const IS_SAVED = await this.saver.runSave(() => this.tasksService.createTask(newTask));
     if (!IS_SAVED) return;
