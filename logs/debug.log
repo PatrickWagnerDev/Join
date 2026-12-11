@@ -758,3 +758,4 @@
 2026-12-11 Final testing: duplicated styles moved into mixins, literal transitions replaced, color aliases
 2026-12-11 Final testing: renamed constants and variables to match the naming rules
 2026-12-11 Final testing: TSDoc added to all functions, unnecessary comments and console output removed
+2026-12-11 Final testing: pixel spacing, radius and max width values changed to rem

@@ -61,7 +61,7 @@
   height: 1rem;
   margin: var(--spacing-4);
   border: 2px solid currentColor;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
 }
 
 .contact-option:not(.is-selected) .check-box {
@@ -71,7 +71,7 @@
 .is-selected .check-box {
   width: 1.125rem;
   height: 1.125rem;
-  margin: 3px;
+  margin: 0.1875rem;
   border: unset;
   border-radius: 0;
   background-color: currentColor;

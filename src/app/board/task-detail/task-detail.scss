@@ -127,7 +127,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-16);
-  padding: 7px var(--spacing-16);
+  padding: 0.4375rem var(--spacing-16);
   font-size: 1.1875rem;
 }
 
@@ -142,7 +142,7 @@
   gap: var(--spacing-16);
   box-sizing: border-box;
   min-height: 2rem;
-  padding: 6px var(--spacing-16);
+  padding: 0.375rem var(--spacing-16);
   overflow-wrap: anywhere;
   font-size: var(--font-size-xs);
   cursor: pointer;
@@ -155,14 +155,14 @@
   height: 1rem;
   margin: var(--spacing-4);
   border: 2px solid var(--color-primary);
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   appearance: none;
   cursor: pointer;
 
   &:checked {
     width: 1.125rem;
     height: 1.125rem;
-    margin: 3px;
+    margin: 0.1875rem;
     border: unset;
     border-radius: 0;
     background-color: var(--color-primary);
