@@ -1,3 +1,4 @@
+@use '../../../styles/mixins' as *;
 @use '../../../styles/breakpoints' as *;
 
 :host {
@@ -72,7 +73,7 @@
     border-radius: inherit;
     background-image: linear-gradient(to bottom, var(--color-hover-gradient-start), var(--color-hover-gradient-end));
     opacity: 0;
-    transition: opacity 100ms ease-in-out;
+    @include transition(opacity);
   }
 
   &:hover:not(.is-selected)::before {
@@ -89,16 +90,8 @@
 }
 
 .contact-avatar {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 2.625rem;
-  height: 2.625rem;
+  @include avatar(2.625rem);
   border: 2px solid var(--color-white);
-  border-radius: var(--radius-round);
-  color: var(--color-white);
   font-size: var(--font-size-xs);
 }
 

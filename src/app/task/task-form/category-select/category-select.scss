@@ -1,3 +1,4 @@
+@use '../../../../styles/mixins' as *;
 @use '../../../../styles/dropdown' as dropdown;
 @use '../../../../styles/breakpoints' as *;
 
@@ -14,7 +15,7 @@
   font-size: var(--font-size-s);
   text-align: left;
   cursor: pointer;
-  transition: background-color 100ms ease-in-out;
+  @include transition(background-color);
 
   &:hover {
     background-color: var(--color-surface-hover);

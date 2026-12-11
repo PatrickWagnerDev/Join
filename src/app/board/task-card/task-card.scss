@@ -110,14 +110,9 @@
 }
 
 .contact-avatar {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
+  @include avatar(2rem);
   margin-right: calc(-1 * var(--spacing-8));
   border: 1px solid var(--color-white);
-  border-radius: var(--radius-round);
-  color: var(--color-white);
   font-size: 0.75rem;
 
   &:last-child {
@@ -130,23 +125,7 @@
 }
 
 .priority-icon {
-  width: 1.0625rem;
-  height: 0.75rem;
-  background-color: var(--priority-color);
-  mask: var(--priority-icon) center / contain no-repeat;
+  @include priority-icon(1.0625rem, 0.75rem);
 }
 
-.priority-urgent {
-  --priority-color: var(--color-priority-urgent);
-  --priority-icon: url('/assets/icons/priority-urgent.svg');
-}
-
-.priority-medium {
-  --priority-color: var(--color-priority-medium);
-  --priority-icon: url('/assets/icons/priority-medium.svg');
-}
-
-.priority-low {
-  --priority-color: var(--color-priority-low);
-  --priority-icon: url('/assets/icons/priority-low.svg');
-}
+@include priority-variants;

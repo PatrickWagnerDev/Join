@@ -1,3 +1,4 @@
+@use '../../../styles/mixins' as *;
 @use '../../../styles/overlay-dialog' as overlay;
 @use '../../../styles/breakpoints' as *;
 
@@ -50,11 +51,8 @@
 }
 
 .group-label {
+  @include field-label;
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-default);
 }
 
 .priority-options {
@@ -87,7 +85,7 @@
   font-size: var(--font-size-s);
   line-height: var(--line-height-default);
   cursor: pointer;
-  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+  @include transition((background-color, box-shadow));
 
   &:hover {
     box-shadow: var(--shadow-hover);
@@ -103,30 +101,15 @@
 }
 
 .priority-icon {
+  @include priority-icon(1.25rem, 0.9375rem);
   flex-shrink: 0;
-  width: 1.25rem;
-  height: 0.9375rem;
-  background-color: var(--priority-color);
-  mask: var(--priority-icon) center / contain no-repeat;
 }
 
 .is-selected .priority-icon {
   background-color: var(--color-white);
 }
 
-.priority-urgent {
-  --priority-color: var(--color-priority-urgent);
-  --priority-icon: url('/assets/icons/priority-urgent.svg');
-}
-
-.priority-medium {
-  --priority-icon: url('/assets/icons/priority-medium.svg');
-}
-
-.priority-low {
-  --priority-color: var(--color-priority-low);
-  --priority-icon: url('/assets/icons/priority-low.svg');
-}
+@include priority-variants;
 
 .date-button {
   position: absolute;
@@ -189,7 +172,7 @@
 .secondary-button,
 .primary-button {
   cursor: pointer;
-  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+  @include transition((background-color, box-shadow));
 }
 
 .secondary-button {

@@ -1,3 +1,4 @@
+@use '../../../../styles/mixins' as *;
 @use '../../../../styles/breakpoints' as *;
 
 :host {
@@ -70,7 +71,7 @@
   border-radius: var(--radius-round);
   background: none;
   cursor: pointer;
-  transition: background-color 100ms ease-in-out;
+  @include transition(background-color);
 
   &:hover {
     background-color: var(--color-surface-hover);
@@ -100,7 +101,7 @@
   border-radius: var(--radius-s);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-default);
-  transition: background-color 100ms ease-in-out;
+  @include transition(background-color);
 
   &:hover:not(.is-editing) {
     background-color: var(--color-option-hover);
@@ -126,7 +127,7 @@
 
 .hover-actions {
   opacity: 0;
-  transition: opacity 100ms ease-in-out;
+  @include transition(opacity);
 }
 
 .subtask-item:hover .hover-actions,

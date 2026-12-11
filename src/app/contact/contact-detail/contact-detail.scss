@@ -1,3 +1,4 @@
+@use '../../../styles/mixins' as *;
 @use '../../../styles/breakpoints' as *;
 
 :host {
@@ -41,16 +42,8 @@
 }
 
 .detail-avatar {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 7.5rem;
-  height: 7.5rem;
+  @include avatar(7.5rem);
   border: 3px solid var(--color-white);
-  border-radius: var(--radius-round);
-  color: var(--color-white);
   font-size: var(--font-size-xxl);
   font-weight: var(--font-weight-medium);
 }
@@ -99,20 +92,7 @@
   }
 }
 
-.action-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  background-color: currentColor;
-  mask: var(--icon-source) center / contain no-repeat;
-}
-
-.edit-icon {
-  --icon-source: url('/assets/icons/edit.svg');
-}
-
-.delete-icon {
-  --icon-source: url('/assets/icons/delete.svg');
-}
+@include action-icons;
 
 .menu-button {
   display: none;

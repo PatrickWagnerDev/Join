@@ -48,15 +48,7 @@
 }
 
 .close-button {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: unset;
-  border-radius: var(--radius-round);
-  background-color: transparent;
-  cursor: pointer;
+  @include close-button;
   @include transition(background-color);
 
   &:hover {
@@ -101,26 +93,10 @@
 }
 
 .priority-icon {
-  width: 1.0625rem;
-  height: 0.75rem;
-  background-color: var(--priority-color);
-  mask: var(--priority-icon) center / contain no-repeat;
+  @include priority-icon(1.0625rem, 0.75rem);
 }
 
-.priority-urgent {
-  --priority-color: var(--color-priority-urgent);
-  --priority-icon: url('/assets/icons/priority-urgent.svg');
-}
-
-.priority-medium {
-  --priority-color: var(--color-priority-medium);
-  --priority-icon: url('/assets/icons/priority-medium.svg');
-}
-
-.priority-low {
-  --priority-color: var(--color-priority-low);
-  --priority-icon: url('/assets/icons/priority-low.svg');
-}
+@include priority-variants;
 
 .detail-section {
   display: flex;
@@ -156,13 +132,7 @@
 }
 
 .contact-avatar {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.625rem;
-  height: 2.625rem;
-  border-radius: var(--radius-round);
-  color: var(--color-white);
+  @include avatar(2.625rem);
   font-size: var(--font-size-xs);
 }
 
@@ -240,20 +210,7 @@
   }
 }
 
-.action-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  background-color: currentColor;
-  mask: var(--icon-source) center / contain no-repeat;
-}
-
-.delete-icon {
-  --icon-source: url('/assets/icons/delete.svg');
-}
-
-.edit-icon {
-  --icon-source: url('/assets/icons/edit.svg');
-}
+@include action-icons;
 
 .action-divider {
   width: 1px;

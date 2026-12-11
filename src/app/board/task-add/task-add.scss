@@ -20,25 +20,15 @@
 }
 
 .add-title {
+  @include page-title;
   margin: 0 0 var(--spacing-48);
-  font-size: var(--font-size-xxxl);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-default);
 }
 
 .close-button {
   position: absolute;
   top: 4rem;
   right: var(--spacing-40);
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: unset;
-  border-radius: var(--radius-round);
-  background-color: transparent;
-  cursor: pointer;
+  @include close-button;
   @include transition(background-color);
 
   &:hover {
