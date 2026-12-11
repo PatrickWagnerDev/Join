@@ -56,11 +56,11 @@
     }
   </section>
   <footer class="detail-actions">
-    <button type="button" class="action-button" (click)="deleteClicked.emit(task())">
+    <button #deleteButton type="button" class="action-button" (click)="deleteClicked.emit(task())">
       <span class="action-icon delete-icon" aria-hidden="true"></span>Delete
     </button>
     <span class="action-divider" aria-hidden="true"></span>
-    <button type="button" class="action-button" (click)="editClicked.emit(task())">
+    <button #editButton type="button" class="action-button" (click)="editClicked.emit(task())">
       <span class="action-icon edit-icon" aria-hidden="true"></span>Edit
     </button>
   </footer>

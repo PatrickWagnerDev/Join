@@ -5,6 +5,7 @@ import {
 import { SubtaskData } from '../../models/subtask-data';
 import { TaskData } from '../../models/task-data';
 import { Contacts } from '../../services/contacts';
+import { DetailFocus } from '../../services/overlays';
 import { Tasks } from '../../services/tasks';
 import { getContactInitials } from '../../shared/contact-initials';
 import { toDisplayDate } from '../../shared/due-date';
@@ -22,6 +23,7 @@ export class TaskDetail {
   private readonly tasksService = inject(Tasks);
   private readonly contactsService = inject(Contacts);
   readonly task = input.required<TaskData>();
+  readonly initialFocus = input<DetailFocus>('close');
   readonly detailClosed = output<void>();
   readonly editClicked = output<TaskData>();
   readonly deleteClicked = output<TaskData>();
@@ -35,9 +37,11 @@ export class TaskDetail {
     .filter((contact) => this.task().assignedContactIds.includes(contact.id)));
   protected readonly getContactInitials = getContactInitials;
   private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+  private readonly editButton = viewChild.required<ElementRef<HTMLButtonElement>>('editButton');
+  private readonly deleteButton = viewChild.required<ElementRef<HTMLButtonElement>>('deleteButton');
 
   constructor() {
-    afterNextRender(() => this.closeButton().nativeElement.focus({ preventScroll: true }));
+    afterNextRender(() => this.focusInitialButton());
   }
 
   /**
@@ -55,6 +59,11 @@ export class TaskDetail {
     this.isSaving.set(false);
     this.hasToggleError.set(!IS_SAVED);
     if (!IS_SAVED) subtaskCheckbox.checked = subtask.done;
+  }
+
+  private focusInitialButton(): void {
+    const TARGET_BUTTONS = { close: this.closeButton(), edit: this.editButton(), delete: this.deleteButton() };
+    TARGET_BUTTONS[this.initialFocus()].nativeElement.focus({ preventScroll: true });
   }
 
   /** Starts the closing animation. */

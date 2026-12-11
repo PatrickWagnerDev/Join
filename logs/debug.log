@@ -741,3 +741,9 @@
 - cdkTrapFocus on detail, edit, delete and add overlay
 - task detail focuses its close button and closes on escape
 - tsc ok, ng test 152 passing, ng build ok
+
+2026-12-11 - E9.6 step 3: focus returns to the element that opened the overlay
+- card, plus and add task button get the focus back after closing, "Add task" after deleting
+- back from edit or delete the detail focuses Edit or Delete
+- checked in Chrome with the keyboard (all four overlays) and with the mouse (detail)
+- tsc ok, ng test 154 passing, ng build ok without warning

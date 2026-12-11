@@ -1,11 +1,13 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  Component, DestroyRef, ElementRef, computed, inject, signal, viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { Contacts } from '../services/contacts';
-import { OverlayState, Overlays } from '../services/overlays';
+import { DetailFocus, OverlayState, Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
 import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
@@ -65,6 +67,8 @@ export class Board {
   protected readonly editDialogTask = computed(() =>
     this.findDialogTask(this.overlaysService.activeOverlay(), 'edit-task'));
   protected readonly addTaskStatus = computed(() => this.findAddTaskStatus(this.overlaysService.activeOverlay()));
+  protected readonly detailFocus = computed(() => this.findDetailFocus(this.overlaysService.activeOverlay()));
+  private readonly addTaskButton = viewChild.required<ElementRef<HTMLButtonElement>>('addTaskButton');
   private readonly taskAdd = viewChild(TaskAdd);
   private readonly taskDetail = viewChild(TaskDetail);
   private readonly taskDelete = viewChild(TaskDelete);
@@ -79,9 +83,10 @@ export class Board {
   /**
    * Opens the detail overlay of a task.
    * @param taskId - Id of the clicked task.
+   * @param focusTarget - Button of the detail that gets the focus.
    */
-  protected openTaskDetail(taskId: number): void {
-    this.overlaysService.openOverlay({ kind: 'task-detail', taskId });
+  protected openTaskDetail(taskId: number, focusTarget: DetailFocus = 'close'): void {
+    this.overlaysService.openOverlay({ kind: 'task-detail', taskId, focusTarget });
   }
 
   /** Removes the overlay after its closing animation. */
@@ -111,12 +116,13 @@ export class Board {
    * @param keptTask - Task the user did not delete.
    */
   protected cancelDeleteTask(keptTask: TaskData): void {
-    this.openTaskDetail(keptTask.id);
+    this.openTaskDetail(keptTask.id, 'delete');
   }
 
   /** Closes the delete confirmation and shows the success toast. */
   protected finishDeleteTask(): void {
     this.overlaysService.closeOverlay();
+    this.addTaskButton().nativeElement.focus({ preventScroll: true });
     this.toastsService.showToast('Task successfully deleted');
   }
 
@@ -142,7 +148,7 @@ export class Board {
    * @param keptTask - Task the user did not change.
    */
   protected cancelEditTask(keptTask: TaskData): void {
-    this.openTaskDetail(keptTask.id);
+    this.openTaskDetail(keptTask.id, 'edit');
   }
 
   /**
@@ -150,7 +156,7 @@ export class Board {
    * @param updatedTask - Task the user changed.
    */
   protected finishEditTask(updatedTask: TaskData): void {
-    this.openTaskDetail(updatedTask.id);
+    this.openTaskDetail(updatedTask.id, 'edit');
     this.toastsService.showToast('Task successfully updated');
   }
 
@@ -224,6 +230,15 @@ export class Board {
   private findDetailTask(overlayState: OverlayState | null): TaskData | null {
     if (overlayState?.kind !== 'task-detail') return null;
     return this.tasksService.allTasks().find((task) => task.id === overlayState.taskId) ?? null;
+  }
+
+  /**
+   * Gets the button the detail overlay should focus.
+   * @param overlayState - Open overlay or null.
+   * @returns The wanted button, the close button by default.
+   */
+  private findDetailFocus(overlayState: OverlayState | null): DetailFocus {
+    return overlayState?.kind === 'task-detail' ? overlayState.focusTarget ?? 'close' : 'close';
   }
 
   /**

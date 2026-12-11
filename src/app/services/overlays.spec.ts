@@ -43,6 +43,17 @@ describe('Overlays', () => {
     expect(service.activeOverlay()).toEqual({ kind: 'delete-task', task: DELETED_TASK });
   });
 
+  it('moves the focus back to the opener after switching overlays', () => {
+    const OPENER_BUTTON = document.body.appendChild(document.createElement('button'));
+    OPENER_BUTTON.focus();
+    service.openOverlay({ kind: 'task-detail', taskId: 3 });
+    OPENER_BUTTON.blur();
+    service.openOverlay({ kind: 'delete-task', task: DELETED_TASK });
+    service.closeOverlay();
+    expect(document.activeElement).toBe(OPENER_BUTTON);
+    OPENER_BUTTON.remove();
+  });
+
   it('keeps the task of the edit dialog', () => {
     const OVERLAYS = TestBed.inject(Overlays);
     OVERLAYS.openOverlay({ kind: 'edit-task', task: DELETED_TASK });
