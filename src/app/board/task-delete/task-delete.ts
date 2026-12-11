@@ -1,3 +1,4 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import {
   Component, ElementRef, OutputEmitterRef, afterNextRender, inject, input, output, signal, viewChild,
 } from '@angular/core';
@@ -6,6 +7,7 @@ import { Tasks } from '../../services/tasks';
 
 @Component({
   host: { '(document:keydown.escape)': 'closeDialog()' },
+  imports: [CdkTrapFocus],
   selector: 'app-task-delete',
   styleUrl: './task-delete.scss',
   templateUrl: './task-delete.html',

@@ -1,3 +1,4 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import {
   Component, ElementRef, OutputEmitterRef, afterNextRender, inject, input, output, signal, viewChild,
 } from '@angular/core';
@@ -8,7 +9,7 @@ import { TaskForm } from '../../task/task-form/task-form';
 
 @Component({
   host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
-  imports: [TaskForm],
+  imports: [CdkTrapFocus, TaskForm],
   selector: 'app-task-add',
   styleUrl: './task-add.scss',
   templateUrl: './task-add.html',

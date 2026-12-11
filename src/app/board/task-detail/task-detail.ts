@@ -1,4 +1,7 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import {
+  Component, ElementRef, afterNextRender, computed, inject, input, output, signal, viewChild,
+} from '@angular/core';
 import { SubtaskData } from '../../models/subtask-data';
 import { TaskData } from '../../models/task-data';
 import { Contacts } from '../../services/contacts';
@@ -9,7 +12,8 @@ import { CATEGORY_LABELS, PRIORITY_LABELS } from '../../shared/task-labels';
 import { SubtaskRow } from './subtask-row/subtask-row';
 
 @Component({
-  imports: [SubtaskRow],
+  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
+  imports: [CdkTrapFocus, SubtaskRow],
   selector: 'app-task-detail',
   templateUrl: './task-detail.html',
   styleUrl: './task-detail.scss',
@@ -30,6 +34,11 @@ export class TaskDetail {
   protected readonly assignedContacts = computed(() => this.contactsService.allContacts()
     .filter((contact) => this.task().assignedContactIds.includes(contact.id)));
   protected readonly getContactInitials = getContactInitials;
+  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+
+  constructor() {
+    afterNextRender(() => this.closeButton().nativeElement.focus({ preventScroll: true }));
+  }
 
   /**
    * Saves the new done state of a subtask and resets the checkbox if saving fails.
@@ -51,6 +60,15 @@ export class TaskDetail {
   /** Starts the closing animation. */
   closeDetail(): void {
     this.isClosing.set(true);
+  }
+
+  /**
+   * Closes the detail on escape, unless a subtask field has already used the key.
+   * @param keyEvent - Escape key event of the document.
+   */
+  closeOnEscape(keyEvent: Event): void {
+    if (keyEvent.defaultPrevented) return;
+    this.closeDetail();
   }
 
   /** Tells the board to remove the overlay once the closing animation has ended. */

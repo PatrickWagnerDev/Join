@@ -38,6 +38,14 @@ function createDetail(isSaved = true) {
 }
 
 describe('TaskDetail', () => {
+  it('focuses the close button and closes on escape', async () => {
+    const { DETAIL, DETAIL_FIXTURE } = createDetail();
+    await DETAIL_FIXTURE.whenStable();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
+    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(DETAIL.isClosing()).toBe(true);
+  });
+
   it('shows all task infos', () => {
     const { DETAIL_FIXTURE } = createDetail();
     const DETAIL_TEXT = DETAIL_FIXTURE.nativeElement.textContent;

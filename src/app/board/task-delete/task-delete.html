@@ -1,4 +1,4 @@
-<section class="delete-dialog" role="alertdialog" aria-labelledby="delete-title"
+<section class="delete-dialog" cdkTrapFocus role="alertdialog" aria-modal="true" aria-labelledby="delete-title"
   [class.is-closing]="isClosing()" (animationend)="finishClosing()">
   <h2 id="delete-title" class="dialog-title">Delete task</h2>
   <span class="dialog-divider"></span>
