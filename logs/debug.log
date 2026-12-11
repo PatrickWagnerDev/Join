@@ -671,3 +671,6 @@
 - overlay centered on desktop and tablet again, click beside it closes it
 - subtask checkbox keeps keyboard focus (aria-disabled instead of disabled while saving)
 - tsc ok, ng test 144 passing, ng build ok, checked in Chrome at 1920/1000/768/500/375/320px
+
+2026-12-11 - Merged dev into patrick
+- merge commit of PR #41 only, no file changes
