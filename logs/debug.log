@@ -727,3 +727,7 @@
 
 2026-12-11 - E5.4: footer button font 16px on mobile, buttons side by side at 375px as in Figma
 - tsc ok, ng test passing, ng build ok
+
+2026-12-11 - Merged dev into patrick
+- PR #47 (task form layout on small screens, E5.4)
+- tsc ok, ng test 151 passing, ng build ok without warning
