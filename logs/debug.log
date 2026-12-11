@@ -651,3 +651,9 @@
 - drop-position.ts: getDropPosition also gets the tasks hidden by the search and places a task right after the shown task above (or right before the first shown task), new helper findFullIndex
 - board.ts: new allTasksByStatus without search filter, moveTask passes both lists
 - drop-position.spec.ts: 6 tests for tasks hidden by the search
+
+2026-12-11 - Task detail overlay mobile (E4.3)
+- task-detail.scss: mobile view from Figma "task overlay mobile": 396px wide, padding 32/24, gap 16, 16px text, category label 16px with padding 4/16, title 36px
+- task-detail.scss: labels "Priority:" and "Subtasks" in #42526E on mobile
+- task-detail.scss/task-detail.html: desktop fix, "Due date:" label in #42526E as in Figma, "Priority:" keeps #2A3647 (new class priority-label)
+- git: Naiba fast-forwarded to dev (PR #37-#39, E4.5 drag and drop), log conflict solved by keeping both entries
