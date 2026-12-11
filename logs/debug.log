@@ -747,3 +747,7 @@
 - back from edit or delete the detail focuses Edit or Delete
 - checked in Chrome with the keyboard (all four overlays) and with the mouse (detail)
 - tsc ok, ng test 154 passing, ng build ok without warning
+
+2026-12-11 - Merged dev into patrick
+- PR #48 (focus handling in the task overlays, E9.6)
+- tsc ok, ng test passing, ng build ok
