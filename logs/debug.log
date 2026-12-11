@@ -672,6 +672,9 @@
 - subtask checkbox keeps keyboard focus (aria-disabled instead of disabled while saving)
 - tsc ok, ng test 144 passing, ng build ok, checked in Chrome at 1920/1000/768/500/375/320px
 
+2026-12-11 - Merged dev into patrick
+- merge commit of PR #41 only, no file changes
+
 2026-12-11 - Progress bar animation (E8.4)
 - task-card.html: native progress element replaced by own bar (track + fill) with role progressbar and aria values, because the browsers cannot animate the progress value
 - task-card.ts: new computed progressPercent (done subtasks in percent)
@@ -680,9 +683,20 @@
 2026-12-11 - Merged dev into Naiba
 - conflict in debug.log for PR #42 (E8.4) solved by keeping both entries
 
+2026-12-11 - Merged dev into patrick
+- PR #42 (progress bar animation, E8.4), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 144 passing, ng build ok without warning
+
+2026-12-11 - E8.4 review: shortened progress bar transition from 300ms to 125ms
+- reviewed in Chrome (growing and shrinking, hidden without subtasks, 375/320px ok)
+- tsc ok, ng test 144 passing, ng build ok
+
 2026-12-11 - Add task overlay on the board (E5.4)
 - services/overlays.ts: new overlay kind add-task with the status of the clicked column
 - board/task-add (new): overlay with title "Add Task", close button and the task form of E5.1 (Stefan's TaskForm, unchanged); initialStatus presets the column, so the new task lands in the column whose "+" was clicked; slide animation, escape and close button close it, focus on the close button when it opens
 - task-add.scss: Figma "Floating add task Backlog v1": 1116px wide, padding 64/74, close button at top 64 right 40, radius 30, title 61px bold; mobile padding 16, title 47px
 - board.ts/board.html: "+" in the columns and "Add task" next to the search open the overlay instead of the add task page; click on the backdrop closes it; toast "Task added to board" after saving; Router removed
 - task-add.spec.ts: 5 tests (status passed to the form, save, error, escape and focus, close without saving)
+
+2026-12-11 - Merged dev into Naiba
+- PR #43 (E8.4 transition 125ms), conflict in debug.log solved by keeping both entries
