@@ -700,3 +700,7 @@
 
 2026-12-11 - Merged dev into Naiba
 - PR #43 (E8.4 transition 125ms), conflict in debug.log solved by keeping both entries
+
+2026-12-11 - Merged dev into patrick
+- PR #44 (add task overlay on the board, E5.4)
+- tsc ok, ng test 149 passing, ng build ok without warning
