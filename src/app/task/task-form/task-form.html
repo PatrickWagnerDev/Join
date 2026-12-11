@@ -41,8 +41,8 @@
     <menu class="form-actions">
       @if (!editedTask()) {
         <li>
-          <button type="button" class="secondary-button" (click)="clearForm()">
-            Clear
+          <button type="button" class="secondary-button" (click)="discardForm()">
+            {{ isCancelable() ? 'Cancel' : 'Clear' }}
             <img class="button-icon icon-default" src="assets/icons/clear-x.svg" alt="" />
             <img class="button-icon icon-hover" src="assets/icons/clear-x-hover.svg" alt="" />
           </button>

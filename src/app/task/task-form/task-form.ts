@@ -26,7 +26,9 @@ export class TaskForm {
   readonly submitLabel = input('Create Task');
   readonly isSaving = input(false);
   readonly saveErrorText = input('');
+  readonly isCancelable = input(false);
   readonly taskSubmitted = output<NewTaskData>();
+  readonly formCancelled = output<void>();
   readonly taskModel = linkedSignal<TaskFormModel>(() => this.toFormModel(this.editedTask()));
   readonly taskForm = form(this.taskModel, taskSchema);
   protected readonly priorityOptions = PRIORITY_OPTIONS;
@@ -40,6 +42,12 @@ export class TaskForm {
       if (CATEGORY) this.taskSubmitted.emit(this.buildTask(CATEGORY));
       return null;
     });
+  }
+
+  /** Cancels a cancelable form, otherwise clears its fields. */
+  protected discardForm(): void {
+    if (this.isCancelable()) return this.formCancelled.emit();
+    this.clearForm();
   }
 
   clearForm(): void {

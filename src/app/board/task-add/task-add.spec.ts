@@ -71,6 +71,15 @@ describe('TaskAdd', () => {
     expect(DIALOG.isClosing()).toBe(true);
   });
 
+  it('shows cancel instead of clear and closes the overlay with it', () => {
+    const { DIALOG, ADD_FIXTURE } = createAdd();
+    const ROOT_ELEMENT: HTMLElement = ADD_FIXTURE.nativeElement;
+    const CANCEL_BUTTON = ROOT_ELEMENT.querySelector<HTMLButtonElement>('.secondary-button');
+    expect(CANCEL_BUTTON?.textContent?.trim()).toBe('Cancel');
+    CANCEL_BUTTON?.click();
+    expect(DIALOG.isClosing()).toBe(true);
+  });
+
   it('closes without saving', () => {
     const { DIALOG, CREATE_SPY } = createAdd();
     const CLOSED_SPY = vi.fn();

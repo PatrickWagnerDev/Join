@@ -5,5 +5,5 @@
     <img src="assets/icons/close-dark.svg" alt="" />
   </button>
   <app-task-form [initialStatus]="initialStatus()" [isSaving]="isSaving()" [saveErrorText]="saveErrorText()"
-    (taskSubmitted)="saveTask($event)" />
+    [isCancelable]="true" (taskSubmitted)="saveTask($event)" (formCancelled)="closeDialog()" />
 </article>
