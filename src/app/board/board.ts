@@ -12,11 +12,11 @@ import { Tasks } from '../services/tasks';
 import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
 import { getDropPosition } from '../shared/drop-position';
+import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import { Dialog } from '../shared/dialog';
 import { filterTasksByText } from '../shared/task-filter';
 import { TaskAdd } from './task-add/task-add';
 import { TaskCard } from './task-card/task-card';
-import { TaskDelete } from './task-delete/task-delete';
 import { TaskDetail } from './task-detail/task-detail';
 import { TaskEdit } from './task-edit/task-edit';
 
@@ -40,7 +40,7 @@ const TABLET_LAYOUT_QUERY = '(max-width: 74.375rem)';
 @Component({
   host: { class: 'page-scroll' },
   hostDirectives: [CdkScrollable],
-  imports: [CdkDrag, CdkDropList, CdkDropListGroup, TaskAdd, TaskCard, TaskDelete, TaskDetail, TaskEdit],
+  imports: [CdkDrag, CdkDropList, CdkDropListGroup, TaskAdd, TaskCard, DeleteDialog, TaskDetail, TaskEdit],
   selector: 'app-board',
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -65,6 +65,10 @@ export class Board {
   protected readonly detailTask = computed(() => this.findDetailTask(this.overlaysService.activeOverlay()));
   protected readonly deleteDialogTask = computed(() =>
     this.findDialogTask(this.overlaysService.activeOverlay(), 'delete-task'));
+  protected readonly deleteOpenTask = computed(() => {
+    const OPEN_TASK = this.deleteDialogTask();
+    return async () => !!OPEN_TASK && this.tasksService.deleteTask(OPEN_TASK.id);
+  });
   protected readonly editDialogTask = computed(() =>
     this.findDialogTask(this.overlaysService.activeOverlay(), 'edit-task'));
   protected readonly addTaskStatus = computed(() => this.findAddTaskStatus(this.overlaysService.activeOverlay()));

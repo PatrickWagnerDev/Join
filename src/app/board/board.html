@@ -48,8 +48,9 @@
 }
 @if (deleteDialogTask(); as deletingTask) {
   <aside class="task-overlay" (mousedown)="closeOnBackdrop($event, openDialog)">
-    <app-task-delete #openDialog [taskToDelete]="deletingTask" (dialogClosed)="cancelDeleteTask(deletingTask)"
-      (taskDeleted)="finishDeleteTask()" />
+    <app-delete-dialog #openDialog dialogTitle="Delete task" [itemName]="deletingTask.title"
+      failureText="Task could not be deleted" [deleteItem]="deleteOpenTask()" (dialogClosed)="cancelDeleteTask(deletingTask)"
+      (itemDeleted)="finishDeleteTask()" />
   </aside>
 }
 @if (editDialogTask(); as editingTask) {

@@ -12,8 +12,9 @@
       }
       @case ('delete') {
         @if (targetContact(); as contact) {
-          <app-contact-delete #openDialog [contactToDelete]="contact" (dialogClosed)="closeOverlay()"
-            (contactDeleted)="finishDelete()" />
+          <app-delete-dialog #openDialog dialogTitle="Delete contact" [itemName]="contact.name"
+            failureText="Contact could not be deleted" [deleteItem]="deleteTargetContact()" (dialogClosed)="closeOverlay()"
+            (itemDeleted)="finishDelete()" />
         }
       }
     }

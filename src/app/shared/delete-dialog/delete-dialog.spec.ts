@@ -1,48 +1,35 @@
 import { TestBed } from '@angular/core/testing';
-import { TaskData } from '../../models/task-data';
-import { Tasks } from '../../services/tasks';
-import { TaskDelete } from './task-delete';
+import { DeleteDialog } from './delete-dialog';
 
-const TEST_TASK: TaskData = {
-  id: 7,
-  title: 'Kochwelt Page',
-  description: null,
-  dueDate: '2026-12-20',
-  priority: 'medium',
-  category: 'user-story',
-  status: 'todo',
-  position: 1,
-  assignedContactIds: [],
-  subtasks: [],
-};
-
-function createDelete(isDeleted = true) {
+function createDialog(isDeleted = true) {
   const DELETE_SPY = vi.fn().mockResolvedValue(isDeleted);
-  TestBed.configureTestingModule({ providers: [{ provide: Tasks, useValue: { deleteTask: DELETE_SPY } }] });
-  const DELETE_FIXTURE = TestBed.createComponent(TaskDelete);
-  DELETE_FIXTURE.componentRef.setInput('taskToDelete', TEST_TASK);
+  const DELETE_FIXTURE = TestBed.createComponent(DeleteDialog);
+  DELETE_FIXTURE.componentRef.setInput('dialogTitle', 'Delete task');
+  DELETE_FIXTURE.componentRef.setInput('itemName', 'Kochwelt Page');
+  DELETE_FIXTURE.componentRef.setInput('failureText', 'Task could not be deleted');
+  DELETE_FIXTURE.componentRef.setInput('deleteItem', DELETE_SPY);
   DELETE_FIXTURE.detectChanges();
   return { DELETE_FIXTURE, DELETE_SPY, DIALOG: DELETE_FIXTURE.componentInstance };
 }
 
-describe('TaskDelete', () => {
-  it('asks for confirmation with the task title', () => {
-    const { DELETE_FIXTURE } = createDelete();
+describe('DeleteDialog', () => {
+  it('asks for confirmation with the item name', () => {
+    const { DELETE_FIXTURE } = createDialog();
     expect(DELETE_FIXTURE.nativeElement.textContent).toContain('Kochwelt Page');
   });
 
-  it('deletes the task and starts closing', async () => {
-    const { DIALOG, DELETE_SPY } = createDelete();
+  it('deletes the item and starts closing', async () => {
+    const { DIALOG, DELETE_SPY } = createDialog();
     const DELETED_SPY = vi.fn();
-    DIALOG.taskDeleted.subscribe(DELETED_SPY);
+    DIALOG.itemDeleted.subscribe(DELETED_SPY);
     await DIALOG.confirmDelete();
     DIALOG.finishClosing();
-    expect(DELETE_SPY).toHaveBeenCalledWith(7);
+    expect(DELETE_SPY).toHaveBeenCalledTimes(1);
     expect(DELETED_SPY).toHaveBeenCalledTimes(1);
   });
 
   it('shows an error and stays open if deleting fails', async () => {
-    const { DIALOG, DELETE_FIXTURE } = createDelete(false);
+    const { DIALOG, DELETE_FIXTURE } = createDialog(false);
     await DIALOG.confirmDelete();
     DELETE_FIXTURE.detectChanges();
     expect(DIALOG.isClosing()).toBe(false);
@@ -50,13 +37,13 @@ describe('TaskDelete', () => {
   });
 
   it('focuses the close button when it opens', async () => {
-    const { DELETE_FIXTURE } = createDelete();
+    const { DELETE_FIXTURE } = createDialog();
     await DELETE_FIXTURE.whenStable();
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
   });
 
   it('closes on escape without deleting', () => {
-    const { DIALOG, DELETE_FIXTURE, DELETE_SPY } = createDelete();
+    const { DIALOG, DELETE_FIXTURE, DELETE_SPY } = createDialog();
     const SECTION_ELEMENT: HTMLElement = DELETE_FIXTURE.nativeElement.querySelector('.delete-dialog');
     SECTION_ELEMENT.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(DIALOG.isClosing()).toBe(true);
@@ -64,7 +51,7 @@ describe('TaskDelete', () => {
   });
 
   it('closes without deleting on cancel', () => {
-    const { DIALOG, DELETE_SPY } = createDelete();
+    const { DIALOG, DELETE_SPY } = createDialog();
     const CLOSED_SPY = vi.fn();
     DIALOG.dialogClosed.subscribe(CLOSED_SPY);
     DIALOG.closeDialog();
