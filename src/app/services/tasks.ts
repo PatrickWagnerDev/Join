@@ -63,19 +63,31 @@ export class Tasks {
   }
 
   /**
-   * Moves a task to a status and position.
+   * Moves a task to a status and position right away and puts it back if saving fails.
    * @param taskId - Id of the task to move.
    * @param newStatus - Status of the target column.
    * @param newPosition - Position inside the target column.
    * @returns True if saving succeeded.
    */
   async changeStatus(taskId: number, newStatus: TaskStatus, newPosition: number): Promise<boolean> {
+    const OLD_TASK = this.allTasks().find((task) => task.id === taskId);
+    if (!OLD_TASK) return false;
+    this.placeTask(taskId, newStatus, newPosition);
     const { error: MOVE_ERROR } = await this.database
       .from('tasks').update({ status: newStatus, position: newPosition }).eq('id', taskId);
-    if (MOVE_ERROR) return false;
+    if (MOVE_ERROR) this.placeTask(taskId, OLD_TASK.status, OLD_TASK.position);
+    return !MOVE_ERROR;
+  }
+
+  /**
+   * Sets the status and position of a task in the local list.
+   * @param taskId - Id of the task.
+   * @param newStatus - Status of the column.
+   * @param newPosition - Position inside the column.
+   */
+  private placeTask(taskId: number, newStatus: TaskStatus, newPosition: number): void {
     this.allTasks.update((tasks) => tasks.map((task) =>
       (task.id === taskId ? { ...task, status: newStatus, position: newPosition } : task)));
-    return true;
   }
 
   /**

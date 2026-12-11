@@ -140,6 +140,26 @@ describe('Tasks', () => {
     expect(service.allTasks().find((task) => task.id === 2)).toMatchObject({ status: 'done', position: 4.5 });
   });
 
+  it('moves a task before saving has finished', async () => {
+    const { service } = setupService();
+    await service.loadTasks();
+    const SAVING = service.changeStatus(2, 'in-progress', 3);
+    expect(service.allTasks().find((task) => task.id === 2)).toMatchObject({ status: 'in-progress', position: 3 });
+    await SAVING;
+  });
+
+  it('puts the task back when moving fails', async () => {
+    const { service } = setupService('tasks');
+    service.allTasks.set([mapTaskRow(TEST_ROWS[1])]);
+    expect(await service.changeStatus(2, 'done', 4.5)).toBe(false);
+    expect(service.allTasks()[0]).toMatchObject({ status: 'todo', position: 2 });
+  });
+
+  it('returns false when the task to move is unknown', async () => {
+    const { service } = setupService();
+    expect(await service.changeStatus(99, 'done', 1)).toBe(false);
+  });
+
   it('checks a subtask', async () => {
     const { service } = setupService();
     await service.loadTasks();
