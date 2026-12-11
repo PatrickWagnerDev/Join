@@ -1,4 +1,5 @@
 @use '../../../styles/mixins' as *;
+@use '../../../styles/breakpoints' as *;
 @use '../../../styles/overlay-dialog' as overlay;
 
 @include overlay.slide-keyframes;
@@ -82,7 +83,11 @@
   gap: 1.5625rem;
 }
 
-.fact-label,
+.fact-label {
+  color: var(--color-column-title);
+}
+
+.priority-label,
 .section-title {
   color: var(--color-primary);
 }
@@ -253,4 +258,31 @@
   width: 1px;
   height: 1.5rem;
   background-color: var(--color-border-light);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .task-detail {
+    width: min(24.75rem, 100%);
+    padding: var(--spacing-32) var(--spacing-24);
+    gap: var(--spacing-16);
+    font-size: var(--font-size-xs);
+  }
+
+  .category-label {
+    padding: var(--spacing-4) var(--spacing-16);
+    font-size: var(--font-size-xs);
+  }
+
+  .detail-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .priority-label,
+  .section-title {
+    color: var(--color-column-title);
+  }
+
+  .assigned-contact {
+    font-size: var(--font-size-xs);
+  }
 }
