@@ -672,6 +672,9 @@
 - subtask checkbox keeps keyboard focus (aria-disabled instead of disabled while saving)
 - tsc ok, ng test 144 passing, ng build ok, checked in Chrome at 1920/1000/768/500/375/320px
 
+2026-12-11 - Merged dev into patrick
+- merge commit of PR #41 only, no file changes
+
 2026-12-11 - Progress bar animation (E8.4)
 - task-card.html: native progress element replaced by own bar (track + fill) with role progressbar and aria values, because the browsers cannot animate the progress value
 - task-card.ts: new computed progressPercent (done subtasks in percent)
@@ -679,3 +682,11 @@
 
 2026-12-11 - Merged dev into Naiba
 - conflict in debug.log for PR #42 (E8.4) solved by keeping both entries
+
+2026-12-11 - Merged dev into patrick
+- PR #42 (progress bar animation, E8.4), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 144 passing, ng build ok without warning
+
+2026-12-11 - E8.4 review: shortened progress bar transition from 300ms to 125ms
+- reviewed in Chrome (growing and shrinking, hidden without subtasks, 375/320px ok)
+- tsc ok, ng test 144 passing, ng build ok
