@@ -253,6 +253,11 @@
     }
   }
 
+  .secondary-button,
+  .primary-button {
+    font-size: var(--font-size-xs);
+  }
+
   .primary-button {
     padding: var(--spacing-12) var(--spacing-16);
   }
