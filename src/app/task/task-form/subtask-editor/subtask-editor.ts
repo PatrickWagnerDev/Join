@@ -30,6 +30,25 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     this.addSubtask();
   }
 
+  /**
+   * Clears a typed draft and marks the escape key as used.
+   * @param keyEvent - Escape key event of the draft input.
+   */
+  protected clearDraftOnEscape(keyEvent: Event): void {
+    if (!this.draftTitle()) return;
+    keyEvent.preventDefault();
+    this.draftTitle.set('');
+  }
+
+  /**
+   * Leaves the edit mode and marks the escape key as used.
+   * @param keyEvent - Escape key event of the edit input.
+   */
+  protected cancelEditOnEscape(keyEvent: Event): void {
+    keyEvent.preventDefault();
+    this.editingIndex.set(null);
+  }
+
   resetEditor(): void {
     this.draftTitle.set('');
     this.editingIndex.set(null);

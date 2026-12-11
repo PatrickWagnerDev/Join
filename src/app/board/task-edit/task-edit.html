@@ -1,5 +1,5 @@
-<article class="task-edit" [class.is-closing]="isClosing()" role="dialog" aria-modal="true" aria-label="Edit task"
-  (animationend)="finishClosing()" (keydown.escape)="closeOnEscape($event)">
+<article class="task-edit" cdkTrapFocus [class.is-closing]="isClosing()" role="dialog" aria-modal="true" aria-label="Edit task"
+  (animationend)="finishClosing()">
   <header class="edit-header">
     <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
       <img src="assets/icons/close-dark.svg" alt="" />

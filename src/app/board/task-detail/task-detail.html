@@ -1,8 +1,8 @@
-<article class="task-detail" [class.is-closing]="isClosing()" role="dialog" aria-modal="true"
+<article class="task-detail" cdkTrapFocus [class.is-closing]="isClosing()" role="dialog" aria-modal="true"
   aria-labelledby="detail-title" (animationend)="finishClosing()">
   <header class="detail-header">
     <span class="category-label category-{{ task().category }}">{{ categoryLabel() }}</span>
-    <button type="button" class="close-button" aria-label="Close" (click)="closeDetail()">
+    <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDetail()">
       <img src="assets/icons/close-dark.svg" alt="" />
     </button>
   </header>
@@ -56,11 +56,11 @@
     }
   </section>
   <footer class="detail-actions">
-    <button type="button" class="action-button" (click)="deleteClicked.emit(task())">
+    <button #deleteButton type="button" class="action-button" (click)="deleteClicked.emit(task())">
       <span class="action-icon delete-icon" aria-hidden="true"></span>Delete
     </button>
     <span class="action-divider" aria-hidden="true"></span>
-    <button type="button" class="action-button" (click)="editClicked.emit(task())">
+    <button #editButton type="button" class="action-button" (click)="editClicked.emit(task())">
       <span class="action-icon edit-icon" aria-hidden="true"></span>Edit
     </button>
   </footer>

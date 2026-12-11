@@ -1,3 +1,4 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import {
   Component, ElementRef, OutputEmitterRef, afterNextRender, inject, input, output, signal, viewChild,
 } from '@angular/core';
@@ -6,10 +7,9 @@ import { Tasks } from '../../services/tasks';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../../task/task-form/task-form';
 
-const OWN_ESCAPE_FIELDS = 'app-category-select, app-contact-select, app-subtask-editor';
-
 @Component({
-  imports: [TaskForm],
+  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
+  imports: [CdkTrapFocus, TaskForm],
   selector: 'app-task-add',
   styleUrl: './task-add.scss',
   templateUrl: './task-add.html',
@@ -49,12 +49,11 @@ export class TaskAdd {
   }
 
   /**
-   * Closes the overlay on escape, unless the key belongs to a dropdown or the subtask fields.
-   * @param keyEvent - Escape key event of the overlay.
+   * Closes the overlay on escape, unless a form field has already used the key.
+   * @param keyEvent - Escape key event of the document.
    */
   closeOnEscape(keyEvent: Event): void {
-    const KEY_TARGET = keyEvent.target;
-    if (KEY_TARGET instanceof Element && KEY_TARGET.closest(OWN_ESCAPE_FIELDS)) return;
+    if (keyEvent.defaultPrevented) return;
     this.closeDialog();
   }
 

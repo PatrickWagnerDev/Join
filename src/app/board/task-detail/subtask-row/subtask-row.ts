@@ -39,6 +39,15 @@ export class SubtaskRow {
     afterNextRender(() => this.editButton()?.nativeElement.focus(), { injector: this.injector });
   }
 
+  /**
+   * Cancels the edit mode and marks the escape key as used.
+   * @param keyEvent - Escape key event of the edit input.
+   */
+  protected cancelEditOnEscape(keyEvent: Event): void {
+    keyEvent.preventDefault();
+    this.cancelEdit();
+  }
+
   /** Saves the new title, an empty title deletes the subtask. */
   async saveEdit(): Promise<void> {
     const CHANGED_TITLE = this.editTitle().trim();

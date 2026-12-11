@@ -727,3 +727,23 @@
 
 2026-12-11 - E5.4: footer button font 16px on mobile, buttons side by side at 375px as in Figma
 - tsc ok, ng test passing, ng build ok
+
+2026-12-11 - Merged dev into patrick
+- PR #47 (task form layout on small screens, E5.4)
+- tsc ok, ng test 151 passing, ng build ok without warning
+
+2026-12-11 - E9.6 step 1: escape closes the task overlays from every field
+- dropdowns and subtask fields mark escape as used only when they close or cancel something
+- edit, delete and add overlay listen for escape on the document
+- tsc ok, ng test 151 passing, ng build ok
+
+2026-12-11 - E9.6 step 2: keep tab inside the task overlays
+- cdkTrapFocus on detail, edit, delete and add overlay
+- task detail focuses its close button and closes on escape
+- tsc ok, ng test 152 passing, ng build ok
+
+2026-12-11 - E9.6 step 3: focus returns to the element that opened the overlay
+- card, plus and add task button get the focus back after closing, "Add task" after deleting
+- back from edit or delete the detail focuses Edit or Delete
+- checked in Chrome with the keyboard (all four overlays) and with the mouse (detail)
+- tsc ok, ng test 154 passing, ng build ok without warning

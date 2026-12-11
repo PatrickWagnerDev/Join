@@ -33,7 +33,14 @@ function createAdd(isSaved = true) {
 }
 
 function pressEscape(keyTarget: Element | null): void {
-  keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+}
+
+function typeDraft(rootElement: HTMLElement, draftTitle: string): void {
+  const DRAFT_INPUT = rootElement.querySelector<HTMLInputElement>('.subtask-input');
+  if (!DRAFT_INPUT) return;
+  DRAFT_INPUT.value = draftTitle;
+  DRAFT_INPUT.dispatchEvent(new Event('input'));
 }
 
 describe('TaskAdd', () => {
@@ -65,6 +72,7 @@ describe('TaskAdd', () => {
     await ADD_FIXTURE.whenStable();
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
     const ROOT_ELEMENT: HTMLElement = ADD_FIXTURE.nativeElement;
+    typeDraft(ROOT_ELEMENT, 'New step');
     pressEscape(ROOT_ELEMENT.querySelector('.subtask-input'));
     expect(DIALOG.isClosing()).toBe(false);
     pressEscape(ROOT_ELEMENT.querySelector('.close-button'));

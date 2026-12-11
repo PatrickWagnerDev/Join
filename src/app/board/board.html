@@ -6,7 +6,7 @@
         [value]="searchText()" (input)="searchText.set(searchInput.value)" />
       <img class="search-icon" src="assets/icons/search.svg" alt="" />
     </label>
-    <button type="button" class="add-task-button" aria-label="Add task" (click)="openAddTask('todo')">
+    <button #addTaskButton type="button" class="add-task-button" aria-label="Add task" (click)="openAddTask('todo')">
       <span class="button-label">Add task</span>
       <img class="button-icon" src="assets/icons/add-white.svg" alt="" />
     </button>
@@ -42,7 +42,7 @@
 </section>
 @if (detailTask(); as openedTask) {
   <aside class="task-overlay" (mousedown)="closeOnBackdrop($event)">
-    <app-task-detail [task]="openedTask" (detailClosed)="closeOverlay()" (deleteClicked)="openDeleteTask($event)"
+    <app-task-detail [task]="openedTask" [initialFocus]="detailFocus()" (detailClosed)="closeOverlay()" (deleteClicked)="openDeleteTask($event)"
       (editClicked)="openEditTask($event)" />
   </aside>
 }
