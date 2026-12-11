@@ -589,6 +589,9 @@
 - PR #33 (E4.4 task search), conflict in debug.log solved by keeping both entries, board.ts/board.html merged automatically
 - tsc ok, tests and build checked
 
+2026-12-10 - Merged dev into patrick
+- merge commit of PR #34 only, fast-forward without file changes
+
 2026-12-10 - Accessible contact dialogs
 - contact.html/contact.ts: add, edit and delete contact open in a native modal dialog; focus moves into the dialog and back to the opening button, the page behind is blocked, Escape closes with the animation
 - contact.scss: browser default size and border of the dialog removed
@@ -604,8 +607,16 @@
 - board.scss: empty status element takes no space, border color of the search field changes with a transition
 - board.scss: 8px gap between the clear icon of the browser and the divider
 
+2026-12-10 - Merged dev into patrick
+- PR #35 (E4.4 review points: persistent status message, search focus transition, type search), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 128 passing, ng build without warnings
+
 2026-12-10 - Priority buttons on small screens
 - task-form.scss: smaller gaps, font size and icon up to 24rem, so the labels no longer overflow the priority buttons at 320px
+
+2026-12-10 - Merged dev into patrick
+- PR #36 (priority buttons no longer overflow on small screens), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 128 passing, ng build checked
 
 2026-12-11 - Drag and drop tasks between columns (E4.5), step 1
 - package.json: @angular/cdk 22.3.3 added (installed by Stefan, agreed with the team)
@@ -624,6 +635,16 @@
 - board.ts, board.html: drop lists sort horizontally up to 74.375rem, where the cards of a column are in one row (BreakpointObserver)
 - tasks.ts: changeStatus moves the task in the local list right away and only puts it back if saving fails; new helper placeTask
 - tasks.spec.ts: 3 tests for moving before saving has finished, putting back on error and unknown task
+
+2026-12-11 - Merged dev into patrick
+- PR #37 (drag and drop, E4.5), conflict in debug.log solved by keeping both entries
+- new dependency @angular/cdk 22.3.3, installed by Patrick
+- tsc ok, ng test 137 passing, ng build ok with budget warning (734 kB of 700 kB)
+
+2026-12-11 - Review E4.5 (drag and drop) in Chrome, raised initial bundle budget
+- moving between and inside columns, saving, rollback on failed save and layout at 1000/375/320px ok
+- open: no auto-scroll while dragging, wrong position when moving during an active search, no keyboard alternative
+- angular.json: initial maximumWarning 700kB -> 800kB, build without warning
 
 2026-12-11 - Review feedback drag and drop (E4.5)
 - board.ts: board host is registered as CdkScrollable, so the page scrolls while a task is dragged near the top or bottom edge
