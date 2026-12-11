@@ -21,5 +21,6 @@ export class TaskCard {
   protected readonly hiddenContactCount = computed(() => this.assignedContacts().length - MAX_VISIBLE_AVATARS);
   protected readonly doneSubtaskCount = computed(() =>
     this.task().subtasks.filter((subtask) => subtask.done).length);
+  protected readonly progressPercent = computed(() => (this.doneSubtaskCount() / this.task().subtasks.length) * 100);
   protected readonly getContactInitials = getContactInitials;
 }
