@@ -606,3 +606,21 @@
 
 2026-12-10 - Priority buttons on small screens
 - task-form.scss: smaller gaps, font size and icon up to 24rem, so the labels no longer overflow the priority buttons at 320px
+
+2026-12-11 - Drag and drop tasks between columns (E4.5), step 1
+- package.json: @angular/cdk 22.3.3 added (installed by Stefan, agreed with the team)
+- drop-position.ts: new function getDropPosition calculates the position of a dropped task from its new neighbours
+- drop-position.spec.ts: 6 tests for empty column, top, bottom, between and moving inside the same column
+- board.html: columns are CDK drop lists, task cards are draggable, placeholder element for the drop spot
+- board.ts: moveTask saves the new status and position, shows a toast if saving fails; touch drag starts after 300ms
+- board.ts: groupByStatus sorts by position, so a task moved inside its column shows at the new place without reload
+- board.scss: task list grows to the bottom of the column, so a task can be dropped anywhere below the column title
+
+2026-12-11 - Drag and drop tasks (E4.5), step 2: drag styles
+- board.html, board.ts: own placeholder template removed, the CDK copy of the card is used as placeholder
+- board.scss: placeholder is a dashed box in card size, dragged card is rotated by 5deg, other cards move smoothly, "No tasks" box is hidden while dragging over an empty column
+
+2026-12-11 - Drag and drop tasks (E4.5), step 3: tablet layout and instant move
+- board.ts, board.html: drop lists sort horizontally up to 74.375rem, where the cards of a column are in one row (BreakpointObserver)
+- tasks.ts: changeStatus moves the task in the local list right away and only puts it back if saving fails; new helper placeTask
+- tasks.spec.ts: 3 tests for moving before saving has finished, putting back on error and unknown task
