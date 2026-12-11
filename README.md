@@ -7,18 +7,20 @@
 
 Join is a Kanban-based task manager built as a group project. Users organize tasks on a shared board, assign them to contacts and keep track of their progress. It is built with Angular and uses Supabase as backend.
 
-**Website:** Not available yet
+## Features
+
+- **Board** – Four columns (To do, In progress, Await feedback, Done) with drag and drop, search and subtask progress.
+- **Tasks** – Create, edit and delete tasks with title, description, due date, priority, category, assigned contacts and subtasks.
+- **Contacts** – Alphabetically grouped contact list with detail view; add, edit and delete contacts.
+- **Form Validation** – Custom validation without the HTML5 default validation.
+- **Accessibility** – Dialogs keep the focus, close with Escape and return the focus; fields have names and linked error messages.
+- **Responsive Design** – Usable from 320 px up to large screens, with vertically arranged board columns on mobile.
 
 ## Planned Features
 
 - **Account** – Sign up with privacy policy consent, log in, guest log in and log out. Protected pages redirect to the login.
 - **Summary** – Task counts per status, the next deadline and a greeting based on the time of day.
-- **Board** – Four columns (To Do, In Progress, Awaiting Feedback, Done) with drag and drop, search and subtask progress.
-- **Tasks** – Create, edit and delete tasks with title, description, due date, priority, category, assigned contacts and subtasks.
-- **Contacts** – Alphabetically grouped contact list with detail view; add, edit and delete contacts, including your own.
-- **Shared Workspace** – All users, including guests, work with the same board, contacts and tasks.
-- **Form Validation** – Custom validation without the HTML5 default validation.
-- **Responsive Design** – Usable from 320 px up to large screens, with vertically arranged board columns on mobile.
+- **Own Contact** – Your own account in the contact list.
 - **Help and Legal Pages** – Help, Legal Notice and Privacy Policy.
 
 ## Technologies
