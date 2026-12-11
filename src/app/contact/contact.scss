@@ -1,3 +1,5 @@
+@use '../../styles/overlay-dialog' as overlay;
+
 :host {
   display: flex;
   height: 100%;
@@ -5,12 +7,5 @@
 }
 
 .contact-overlay {
-  position: fixed;
-  z-index: 2;
-  inset: 0;
-  display: flex;
-  padding: var(--spacing-16);
-  overflow-x: hidden;
-  overflow-y: auto;
-  background-color: var(--color-overlay-backdrop);
+  @include overlay.dialog-backdrop;
 }

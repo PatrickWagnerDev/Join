@@ -23,6 +23,11 @@ const TEST_CONTACTS = [
   { id: 2, name: 'Eva Fischer', email: 'eva@test.de', phone: '', color: '#9327ff' },
 ];
 
+/**
+ * Creates the task detail with mocked services.
+ * @param isSaved - Result of saving a subtask.
+ * @returns The fixture, the toggle spy and the component.
+ */
 function createDetail(isSaved = true) {
   const TOGGLE_SPY = vi.fn().mockResolvedValue(isSaved);
   TestBed.configureTestingModule({
@@ -34,7 +39,7 @@ function createDetail(isSaved = true) {
   const DETAIL_FIXTURE = TestBed.createComponent(TaskDetail);
   DETAIL_FIXTURE.componentRef.setInput('task', TEST_TASK);
   DETAIL_FIXTURE.detectChanges();
-  return { DETAIL_FIXTURE, TOGGLE_SPY, DETAIL: DETAIL_FIXTURE.componentInstance };
+  return { DETAIL_FIXTURE, TOGGLE_SPY, TASK_DETAIL: DETAIL_FIXTURE.componentInstance };
 }
 
 describe('TaskDetail', () => {
@@ -49,11 +54,11 @@ describe('TaskDetail', () => {
   });
 
   it('focuses the close button and closes on escape', async () => {
-    const { DETAIL, DETAIL_FIXTURE } = createDetail();
+    const { TASK_DETAIL, DETAIL_FIXTURE } = createDetail();
     await DETAIL_FIXTURE.whenStable();
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
     document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    expect(DETAIL.isClosing()).toBe(true);
+    expect(TASK_DETAIL.isClosing()).toBe(true);
   });
 
   it('shows all task infos', () => {
@@ -66,39 +71,39 @@ describe('TaskDetail', () => {
   });
 
   it('saves the checked subtask', async () => {
-    const { DETAIL, TOGGLE_SPY } = createDetail();
-    const CHECKBOX = document.createElement('input');
-    await DETAIL.toggleSubtask(TEST_TASK.subtasks[0], CHECKBOX);
+    const { TASK_DETAIL, TOGGLE_SPY } = createDetail();
+    const FIRST_CHECKBOX = document.createElement('input');
+    await TASK_DETAIL.toggleSubtask(TEST_TASK.subtasks[0], FIRST_CHECKBOX);
     expect(TOGGLE_SPY).toHaveBeenCalledWith(11, true);
-    expect(DETAIL.hasToggleError()).toBe(false);
+    expect(TASK_DETAIL.hasToggleError()).toBe(false);
   });
 
   it('resets the checkbox and shows an error if saving fails', async () => {
-    const { DETAIL } = createDetail(false);
-    const CHECKBOX = document.createElement('input');
-    CHECKBOX.checked = true;
-    await DETAIL.toggleSubtask(TEST_TASK.subtasks[0], CHECKBOX);
-    expect(CHECKBOX.checked).toBe(false);
-    expect(DETAIL.hasToggleError()).toBe(true);
+    const { TASK_DETAIL } = createDetail(false);
+    const FIRST_CHECKBOX = document.createElement('input');
+    FIRST_CHECKBOX.checked = true;
+    await TASK_DETAIL.toggleSubtask(TEST_TASK.subtasks[0], FIRST_CHECKBOX);
+    expect(FIRST_CHECKBOX.checked).toBe(false);
+    expect(TASK_DETAIL.hasToggleError()).toBe(true);
   });
 
   it('ignores a second toggle while saving', async () => {
-    const { DETAIL, TOGGLE_SPY } = createDetail();
-    const CHECKBOX = document.createElement('input');
-    CHECKBOX.type = 'checkbox';
-    CHECKBOX.checked = true;
-    DETAIL.isSaving.set(true);
-    await DETAIL.toggleSubtask(TEST_TASK.subtasks[0], CHECKBOX);
+    const { TASK_DETAIL, TOGGLE_SPY } = createDetail();
+    const FIRST_CHECKBOX = document.createElement('input');
+    FIRST_CHECKBOX.type = 'checkbox';
+    FIRST_CHECKBOX.checked = true;
+    TASK_DETAIL.isSaving.set(true);
+    await TASK_DETAIL.toggleSubtask(TEST_TASK.subtasks[0], FIRST_CHECKBOX);
     expect(TOGGLE_SPY).not.toHaveBeenCalled();
-    expect(CHECKBOX.checked).toBe(false);
+    expect(FIRST_CHECKBOX.checked).toBe(false);
   });
 
   it('emits the task on edit and delete', () => {
-    const { DETAIL, DETAIL_FIXTURE } = createDetail();
+    const { TASK_DETAIL, DETAIL_FIXTURE } = createDetail();
     const EDIT_SPY = vi.fn();
     const DELETE_SPY = vi.fn();
-    DETAIL.editClicked.subscribe(EDIT_SPY);
-    DETAIL.deleteClicked.subscribe(DELETE_SPY);
+    TASK_DETAIL.editClicked.subscribe(EDIT_SPY);
+    TASK_DETAIL.deleteClicked.subscribe(DELETE_SPY);
     const ACTION_BUTTONS = DETAIL_FIXTURE.nativeElement.querySelectorAll('.action-button');
     ACTION_BUTTONS[0].click();
     ACTION_BUTTONS[1].click();
@@ -107,13 +112,13 @@ describe('TaskDetail', () => {
   });
 
   it('emits detailClosed only after the closing animation', () => {
-    const { DETAIL } = createDetail();
+    const { TASK_DETAIL } = createDetail();
     const CLOSE_SPY = vi.fn();
-    DETAIL.detailClosed.subscribe(CLOSE_SPY);
-    DETAIL.finishClosing();
+    TASK_DETAIL.detailClosed.subscribe(CLOSE_SPY);
+    TASK_DETAIL.finishClosing();
     expect(CLOSE_SPY).not.toHaveBeenCalled();
-    DETAIL.closeDetail();
-    DETAIL.finishClosing();
+    TASK_DETAIL.closeDialog();
+    TASK_DETAIL.finishClosing();
     expect(CLOSE_SPY).toHaveBeenCalledOnce();
   });
 });

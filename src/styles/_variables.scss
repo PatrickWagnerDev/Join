@@ -1,12 +1,10 @@
-// SCSS Variables
-$global-max-width: 1440px;
+$global-max-width: 90rem;
 
 
-// CSS Root Variables
 :root {
   --color-background: #f6f7f8;
-  --color-text-primary: #000000;
-  --color-text-secondary: #2a3647;
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-primary);
   --color-primary: #2a3647;
   --color-button-hover: #124658;
   --color-button-active: #091931;
@@ -14,7 +12,6 @@ $global-max-width: 1440px;
   --color-divider: #29abe2;
   --mobile-fab-bottom: 7rem;
 
-  // Shared design tokens 
   --color-white: #ffffff;
   --color-black: #000000;
   --color-border-light: #d1d1d1;

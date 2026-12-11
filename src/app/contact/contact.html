@@ -4,16 +4,17 @@
   <aside class="contact-overlay" (mousedown)="closeOnBackdrop($event)">
     @switch (overlayKind) {
       @case ('add') {
-        <app-contact-form (formClosed)="closeOverlay()" (contactSaved)="showToast('Contact successfully created')" />
+        <app-contact-form #openDialog (formClosed)="closeOverlay()" (contactSaved)="showToast('Contact successfully created')" />
       }
       @case ('edit') {
-        <app-contact-form [editedContact]="targetContact()" (formClosed)="closeOverlay()"
+        <app-contact-form #openDialog [editedContact]="targetContact()" (formClosed)="closeOverlay()"
           (contactSaved)="showToast('Contact successfully updated')" (deleteClicked)="openOverlay('delete')" />
       }
       @case ('delete') {
         @if (targetContact(); as contact) {
-          <app-contact-delete [contactToDelete]="contact" (dialogClosed)="closeOverlay()"
-            (contactDeleted)="showToast('Contact successfully deleted')" />
+          <app-delete-dialog #openDialog dialogTitle="Delete contact" [itemName]="contact.name"
+            failureText="Contact could not be deleted" [deleteItem]="deleteTargetContact()" (dialogClosed)="closeOverlay()"
+            (itemDeleted)="finishDelete()" />
         }
       }
     }

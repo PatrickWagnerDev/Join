@@ -8,14 +8,24 @@ const TEST_CONTACTS: ContactData[] = [
   { id: 1, name: 'Anton Mayer', email: 'anton.mayer@join-demo.test', phone: '0170111', color: '#6e52ff' },
 ];
 
+/**
+ * Builds a database client that answers every query.
+ * @param error - Error every query returns, or null.
+ * @returns The mocked client.
+ */
 function createMockClient(error: object | null) {
-  const QUERY = {
+  const QUERY_MOCK = {
     select: () => Promise.resolve({ data: TEST_CONTACTS, error }),
     delete: () => ({ eq: () => Promise.resolve({ error }) }),
   };
-  return { from: () => QUERY };
+  return { from: () => QUERY_MOCK };
 }
 
+/**
+ * Creates the contact service with a mocked database.
+ * @param error - Error every query returns, or null.
+ * @returns The contact service.
+ */
 function setupService(error: object | null = null): Contacts {
   TestBed.configureTestingModule({
     providers: [{ provide: Supabase, useValue: { client: createMockClient(error) } }],
@@ -25,30 +35,30 @@ function setupService(error: object | null = null): Contacts {
 
 describe('Contacts', () => {
   it('loads the contacts sorted by name', async () => {
-    const SERVICE = setupService();
-    expect(await SERVICE.loadContacts()).toBe(true);
-    expect(SERVICE.allContacts().map((contact) => contact.name)).toEqual(['Anton Mayer', 'Zoe Weber']);
+    const CONTACT_SERVICE = setupService();
+    expect(await CONTACT_SERVICE.loadContacts()).toBe(true);
+    expect(CONTACT_SERVICE.allContacts().map((contact) => contact.name)).toEqual(['Anton Mayer', 'Zoe Weber']);
   });
 
   it('returns false and keeps the list empty when loading fails', async () => {
-    const SERVICE = setupService({ message: 'failed' });
-    expect(await SERVICE.loadContacts()).toBe(false);
-    expect(SERVICE.allContacts()).toEqual([]);
+    const CONTACT_SERVICE = setupService({ message: 'failed' });
+    expect(await CONTACT_SERVICE.loadContacts()).toBe(false);
+    expect(CONTACT_SERVICE.allContacts()).toEqual([]);
   });
 
   it('selects a contact and clears the selection', async () => {
-    const SERVICE = setupService();
-    await SERVICE.loadContacts();
-    SERVICE.selectContact(2);
-    expect(SERVICE.selectedContact()?.name).toBe('Zoe Weber');
-    SERVICE.selectContact(null);
-    expect(SERVICE.selectedContact()).toBeNull();
+    const CONTACT_SERVICE = setupService();
+    await CONTACT_SERVICE.loadContacts();
+    CONTACT_SERVICE.selectContact(2);
+    expect(CONTACT_SERVICE.selectedContact()?.name).toBe('Zoe Weber');
+    CONTACT_SERVICE.selectContact(null);
+    expect(CONTACT_SERVICE.selectedContact()).toBeNull();
   });
 
   it('removes a deleted contact from the list', async () => {
-    const SERVICE = setupService();
-    await SERVICE.loadContacts();
-    expect(await SERVICE.deleteContact(1)).toBe(true);
-    expect(SERVICE.allContacts().map((contact) => contact.id)).toEqual([2]);
+    const CONTACT_SERVICE = setupService();
+    await CONTACT_SERVICE.loadContacts();
+    expect(await CONTACT_SERVICE.deleteContact(1)).toBe(true);
+    expect(CONTACT_SERVICE.allContacts().map((contact) => contact.id)).toEqual([2]);
   });
 });

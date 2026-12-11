@@ -22,31 +22,61 @@ export const ERROR_MESSAGES: Record<string, string> = {
   saveFailed: 'Contact could not be saved',
 };
 
+/**
+ * Builds a validation error with its message.
+ * @param errorKind - Key of the error message.
+ * @returns The validation error.
+ */
 export function createError(errorKind: string): ValidationError {
   return { kind: errorKind, message: ERROR_MESSAGES[errorKind] };
 }
 
+/**
+ * Checks that a value is filled in before running a further check.
+ * @param value - Value of the field.
+ * @param checkValue - Check for the trimmed value.
+ * @returns The error, or null if the value is valid.
+ */
 function checkRequired(value: string, checkValue: (trimmedValue: string) => ValidationError | null): ValidationError | null {
   const TRIMMED_VALUE = value.trim();
   if (!TRIMMED_VALUE) return createError('requiredField');
   return checkValue(TRIMMED_VALUE);
 }
 
+/**
+ * Checks for first and last name without digits.
+ * @param trimmedValue - Trimmed name.
+ * @returns The error, or null if the name is valid.
+ */
 function checkName(trimmedValue: string): ValidationError | null {
   if (/\d/.test(trimmedValue)) return createError('nameDigits');
   return NAME_PATTERN.test(trimmedValue) ? null : createError('nameIncomplete');
 }
 
+/**
+ * Checks the format of an email.
+ * @param trimmedValue - Trimmed email.
+ * @returns The error, or null if the email is valid.
+ */
 function checkEmail(trimmedValue: string): ValidationError | null {
   return EMAIL_PATTERN.test(trimmedValue.toLowerCase()) ? null : createError('invalidEmail');
 }
 
+/**
+ * Checks for digits with an optional plus and a minimum length.
+ * @param trimmedValue - Trimmed phone number.
+ * @returns The error, or null if the number is valid.
+ */
 function checkPhone(trimmedValue: string): ValidationError | null {
   if (!PHONE_PATTERN.test(trimmedValue)) return createError('invalidPhone');
   const DIGIT_COUNT = trimmedValue.replace('+', '').length;
   return DIGIT_COUNT < PHONE_MIN_DIGITS ? createError('phoneTooShort') : null;
 }
 
+/**
+ * Registers the validators of the contact form.
+ * @param path - Field tree of the form.
+ */
 export function contactSchema(path: SchemaPathTree<ContactFormModel>): void {
   validate(path.name, ({ value }) => checkRequired(value(), checkName));
   validate(path.email, ({ value }) => checkRequired(value(), checkEmail));

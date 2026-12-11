@@ -1,4 +1,4 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, ElementRef, computed, inject, output, viewChild } from '@angular/core';
 import { Contacts } from '../../services/contacts';
 import { ContactData } from '../../models/contact-data';
 import { getContactInitials } from '../../shared/contact-initials';
@@ -20,9 +20,16 @@ export class ContactList {
     this.groupByLetter(this.contactsService.allContacts()));
   protected readonly getContactInitials = getContactInitials;
   readonly addClicked = output<void>();
+  private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
 
+  /** Loads the contacts. */
   constructor() {
     this.contactsService.loadContacts();
+  }
+
+  /** Moves the focus to the add button. */
+  focusAddButton(): void {
+    this.addButton().nativeElement.focus({ preventScroll: true });
   }
 
   /**

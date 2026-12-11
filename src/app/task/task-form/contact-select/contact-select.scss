@@ -1,3 +1,4 @@
+@use '../../../../styles/mixins' as *;
 @use '../../../../styles/dropdown' as dropdown;
 @use '../../../../styles/breakpoints' as *;
 
@@ -22,7 +23,7 @@
   line-height: var(--line-height-default);
   text-align: left;
   cursor: pointer;
-  transition: background-color 100ms ease-in-out;
+  @include transition(background-color);
 
   &:hover {
     background-color: var(--color-option-hover);
@@ -39,16 +40,8 @@
 }
 
 .contact-avatar {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 2.625rem;
-  height: 2.625rem;
+  @include avatar(2.625rem);
   border: 2px solid var(--color-white);
-  border-radius: var(--radius-round);
-  color: var(--color-white);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-default);
 }
@@ -68,7 +61,7 @@
   height: 1rem;
   margin: var(--spacing-4);
   border: 2px solid currentColor;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
 }
 
 .contact-option:not(.is-selected) .check-box {
@@ -78,7 +71,7 @@
 .is-selected .check-box {
   width: 1.125rem;
   height: 1.125rem;
-  margin: 3px;
+  margin: 0.1875rem;
   border: unset;
   border-radius: 0;
   background-color: currentColor;

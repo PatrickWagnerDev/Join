@@ -1,4 +1,5 @@
 @use 'breakpoints' as *;
+@use 'mixins' as *;
 
 @mixin dropdown-base {
   :host {
@@ -9,11 +10,8 @@
   }
 
   .select-label {
+    @include field-label;
     margin: 0;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-s);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-default);
   }
 
   .required-mark {
@@ -71,7 +69,7 @@
     background: none;
     cursor: pointer;
     transform: translateY(-50%);
-    transition: background-color 100ms ease-in-out;
+    @include transition(background-color);
 
     &:hover {
       background-color: var(--color-surface-hover);
@@ -80,7 +78,7 @@
 
   .select-arrow {
     width: 0.5rem;
-    transition: transform 100ms ease-in-out;
+    @include transition(transform);
   }
 
   .is-open + .arrow-button .select-arrow,
@@ -96,7 +94,7 @@
     left: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 0.125rem;
     max-height: 18.5rem;
     margin: 0;
     padding: var(--spacing-4) 0 var(--spacing-12);
@@ -109,10 +107,7 @@
   }
 
   .error-message {
-    min-height: 1.2rem;
-    color: var(--color-priority-urgent);
-    font-size: var(--font-size-xs);
-    line-height: var(--line-height-default);
+    @include error-text;
   }
 
   @media (max-width: $global-mobile-breakpoint) {

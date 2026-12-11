@@ -1,9 +1,9 @@
-<section class="delete-dialog" cdkTrapFocus role="alertdialog" aria-modal="true" aria-labelledby="delete-title"
-  [class.is-closing]="isClosing()" (animationend)="finishClosing()">
-  <h2 id="delete-title" class="dialog-title">Delete task</h2>
+<section class="delete-dialog" cdkTrapFocus cdkTrapFocusAutoCapture role="alertdialog" aria-modal="true"
+  aria-labelledby="delete-title" [class.is-closing]="isClosing()" (animationend)="finishClosing()">
+  <h2 id="delete-title" class="dialog-title">{{ dialogTitle() }}</h2>
   <span class="dialog-divider"></span>
-  <p class="dialog-text">Do you really want to delete <strong>{{ taskToDelete().title }}</strong>?</p>
-  <p class="submit-error">{{ hasError() ? 'Task could not be deleted' : '' }}</p>
+  <p class="dialog-text">Do you really want to delete <strong>{{ itemName() }}</strong>?</p>
+  <p class="submit-error" role="alert">{{ hasError() ? failureText() : '' }}</p>
   <footer class="form-actions">
     <button type="button" class="secondary-button" (click)="closeDialog()">
       Cancel

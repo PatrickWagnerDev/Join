@@ -2,7 +2,7 @@
   aria-labelledby="detail-title" (animationend)="finishClosing()">
   <header class="detail-header">
     <span class="category-label category-{{ task().category }}">{{ categoryLabel() }}</span>
-    <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDetail()">
+    <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
       <img src="assets/icons/close-dark.svg" alt="" />
     </button>
   </header>

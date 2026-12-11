@@ -13,6 +13,11 @@ const TEST_TASKS: TaskData[] = [
   { ...BASE_TASK, id: 3, title: 'Create task service', description: null },
 ];
 
+/**
+ * Gets the ids of the tasks that match a search text.
+ * @param searchText - Typed search text.
+ * @returns Ids of the matching tasks.
+ */
 function findTaskIds(searchText: string): number[] {
   return filterTasksByText(TEST_TASKS, searchText).map((task) => task.id);
 }
