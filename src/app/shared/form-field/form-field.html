@@ -8,6 +8,10 @@
     @if (isMultiline()) {
       <textarea
         class="form-input form-textarea"
+        [attr.aria-label]="labelText() || placeholderText()"
+        [attr.aria-required]="isRequired() || null"
+        [attr.aria-invalid]="hasError()"
+        [attr.aria-describedby]="hasError() ? errorId : null"
         [placeholder]="placeholderText()"
         [formField]="fieldTree()"
         [class.input-invalid]="hasError()"
@@ -15,6 +19,10 @@
     } @else {
       <input
         class="form-input"
+        [attr.aria-label]="labelText() || placeholderText()"
+        [attr.aria-required]="isRequired() || null"
+        [attr.aria-invalid]="hasError()"
+        [attr.aria-describedby]="hasError() ? errorId : null"
         [class.has-icon]="iconSource() || hasActionButton()"
         [type]="inputType()"
         [placeholder]="placeholderText()"
@@ -28,5 +36,5 @@
     }
     <ng-content />
   </span>
-  <span class="error-message">{{ errorText() }}</span>
+  <span [id]="errorId" class="error-message">{{ errorText() }}</span>
 </label>

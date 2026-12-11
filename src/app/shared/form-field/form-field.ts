@@ -1,6 +1,8 @@
 import { Component, input } from '@angular/core';
 import { FieldTree, FormField as FormFieldDirective } from '@angular/forms/signals';
 
+let fieldCount = 0;
+
 @Component({
   imports: [FormFieldDirective],
   selector: 'app-form-field',
@@ -17,6 +19,7 @@ export class FormField {
   isRequired = input(false);
   isMultiline = input(false);
   hasActionButton = input(false);
+  protected readonly errorId = `field-error-${++fieldCount}`;
 
   hasError(): boolean {
     const FIELD_STATE = this.fieldTree()();

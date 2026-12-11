@@ -10,6 +10,7 @@
         <li>
           <button type="button" class="contact-entry"
             [class.is-selected]="contact.id === contactsService.selectedContactId()"
+            [attr.aria-current]="contact.id === contactsService.selectedContactId() ? 'true' : null"
             (click)="contactsService.selectContact(contact.id)">
             <span class="contact-avatar" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</span>
             <span class="contact-text">
