@@ -42,8 +42,9 @@ export class TaskAdd {
     this.startClosing(this.taskCreated);
   }
 
-  /** Starts closing the overlay without saving. */
+  /** Starts closing the overlay without saving, unless the task is being saved. */
   closeDialog(): void {
+    if (this.isSaving()) return;
     this.startClosing(this.dialogClosed);
   }
 

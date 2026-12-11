@@ -80,6 +80,13 @@ describe('TaskAdd', () => {
     expect(DIALOG.isClosing()).toBe(true);
   });
 
+  it('does not close while the task is being saved', () => {
+    const { DIALOG } = createAdd();
+    DIALOG.isSaving.set(true);
+    DIALOG.closeDialog();
+    expect(DIALOG.isClosing()).toBe(false);
+  });
+
   it('closes without saving', () => {
     const { DIALOG, CREATE_SPY } = createAdd();
     const CLOSED_SPY = vi.fn();
