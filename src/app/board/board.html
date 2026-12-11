@@ -58,3 +58,8 @@
       (taskUpdated)="finishEditTask(editingTask)" />
   </aside>
 }
+@if (addTaskStatus(); as presetStatus) {
+  <aside class="task-overlay" (mousedown)="closeAddOnBackdrop($event)">
+    <app-task-add [initialStatus]="presetStatus" (dialogClosed)="closeOverlay()" (taskCreated)="finishAddTask()" />
+  </aside>
+}

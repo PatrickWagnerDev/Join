@@ -1,0 +1,83 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { NewTaskData } from '../../models/task-data';
+import { Contacts } from '../../services/contacts';
+import { Tasks } from '../../services/tasks';
+import { TaskForm } from '../../task/task-form/task-form';
+import { TaskAdd } from './task-add';
+
+const NEW_TASK: NewTaskData = {
+  title: 'Kochwelt Page',
+  description: null,
+  dueDate: '2099-12-20',
+  priority: 'medium',
+  category: 'user-story',
+  status: 'in-progress',
+  assignedContactIds: [],
+  subtasks: [],
+};
+
+function createAdd(isSaved = true) {
+  const CREATE_SPY = vi.fn().mockResolvedValue(isSaved);
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: Tasks, useValue: { createTask: CREATE_SPY } },
+      { provide: Contacts, useValue: { allContacts: signal([]), loadContacts: vi.fn() } },
+    ],
+  });
+  const ADD_FIXTURE = TestBed.createComponent(TaskAdd);
+  ADD_FIXTURE.componentRef.setInput('initialStatus', 'in-progress');
+  ADD_FIXTURE.detectChanges();
+  return { ADD_FIXTURE, CREATE_SPY, DIALOG: ADD_FIXTURE.componentInstance };
+}
+
+function pressEscape(keyTarget: Element | null): void {
+  keyTarget?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+}
+
+describe('TaskAdd', () => {
+  it('passes the status of the clicked column to the form', () => {
+    const { ADD_FIXTURE } = createAdd();
+    const TASK_FORM: TaskForm = ADD_FIXTURE.debugElement.query(By.directive(TaskForm)).componentInstance;
+    expect(TASK_FORM.initialStatus()).toBe('in-progress');
+  });
+
+  it('saves the task and emits taskCreated after the closing animation', async () => {
+    const { DIALOG, CREATE_SPY } = createAdd();
+    const CREATED_SPY = vi.fn();
+    DIALOG.taskCreated.subscribe(CREATED_SPY);
+    await DIALOG.saveTask(NEW_TASK);
+    DIALOG.finishClosing();
+    expect(CREATE_SPY).toHaveBeenCalledWith(NEW_TASK);
+    expect(CREATED_SPY).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows an error and stays open if saving fails', async () => {
+    const { DIALOG } = createAdd(false);
+    await DIALOG.saveTask(NEW_TASK);
+    expect(DIALOG.isClosing()).toBe(false);
+    expect(DIALOG.saveErrorText()).not.toBe('');
+  });
+
+  it('focuses the close button and closes on escape, but not in the subtask field', async () => {
+    const { DIALOG, ADD_FIXTURE } = createAdd();
+    await ADD_FIXTURE.whenStable();
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
+    const ROOT_ELEMENT: HTMLElement = ADD_FIXTURE.nativeElement;
+    pressEscape(ROOT_ELEMENT.querySelector('.subtask-input'));
+    expect(DIALOG.isClosing()).toBe(false);
+    pressEscape(ROOT_ELEMENT.querySelector('.close-button'));
+    expect(DIALOG.isClosing()).toBe(true);
+  });
+
+  it('closes without saving', () => {
+    const { DIALOG, CREATE_SPY } = createAdd();
+    const CLOSED_SPY = vi.fn();
+    DIALOG.dialogClosed.subscribe(CLOSED_SPY);
+    DIALOG.closeDialog();
+    DIALOG.finishClosing();
+    expect(CLOSED_SPY).toHaveBeenCalledTimes(1);
+    expect(CREATE_SPY).not.toHaveBeenCalled();
+  });
+});

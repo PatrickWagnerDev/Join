@@ -4,7 +4,6 @@ import { CdkScrollable } from '@angular/cdk/scrolling';
 import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { Router } from '@angular/router';
 import { Contacts } from '../services/contacts';
 import { OverlayState, Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
@@ -12,6 +11,7 @@ import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
 import { getDropPosition } from '../shared/drop-position';
 import { filterTasksByText } from '../shared/task-filter';
+import { TaskAdd } from './task-add/task-add';
 import { TaskCard } from './task-card/task-card';
 import { TaskDelete } from './task-delete/task-delete';
 import { TaskDetail } from './task-detail/task-detail';
@@ -37,7 +37,7 @@ const TABLET_LAYOUT_QUERY = '(max-width: 74.375rem)';
 @Component({
   host: { class: 'page-scroll' },
   hostDirectives: [CdkScrollable],
-  imports: [CdkDrag, CdkDropList, CdkDropListGroup, TaskCard, TaskDelete, TaskDetail, TaskEdit],
+  imports: [CdkDrag, CdkDropList, CdkDropListGroup, TaskAdd, TaskCard, TaskDelete, TaskDetail, TaskEdit],
   selector: 'app-board',
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -45,7 +45,6 @@ const TABLET_LAYOUT_QUERY = '(max-width: 74.375rem)';
 export class Board {
   private readonly tasksService = inject(Tasks);
   private readonly contactsService = inject(Contacts);
-  private readonly router = inject(Router);
   private readonly overlaysService = inject(Overlays);
   private readonly toastsService = inject(Toasts);
   protected readonly boardColumns = BOARD_COLUMNS;
@@ -65,6 +64,8 @@ export class Board {
     this.findDialogTask(this.overlaysService.activeOverlay(), 'delete-task'));
   protected readonly editDialogTask = computed(() =>
     this.findDialogTask(this.overlaysService.activeOverlay(), 'edit-task'));
+  protected readonly addTaskStatus = computed(() => this.findAddTaskStatus(this.overlaysService.activeOverlay()));
+  private readonly taskAdd = viewChild(TaskAdd);
   private readonly taskDetail = viewChild(TaskDetail);
   private readonly taskDelete = viewChild(TaskDelete);
   private readonly taskEdit = viewChild(TaskEdit);
@@ -179,11 +180,26 @@ export class Board {
   }
 
   /**
-   * Opens the add task page. Will be replaced by the add task overlay (E5.4).
+   * Opens the add task overlay with the status of the clicked column.
    * @param status - Status the new task should get.
    */
   protected openAddTask(status: TaskStatus): void {
-    this.router.navigate(['/add-task'], { queryParams: { status } });
+    this.overlaysService.openOverlay({ kind: 'add-task', status });
+  }
+
+  /** Closes the add task overlay and shows the success toast. */
+  protected finishAddTask(): void {
+    this.overlaysService.closeOverlay();
+    this.toastsService.showToast('Task added to board');
+  }
+
+  /**
+   * Starts closing the add task overlay when the click hits the backdrop.
+   * @param pointerEvent - Mouse down event of the backdrop.
+   */
+  protected closeAddOnBackdrop(pointerEvent: MouseEvent): void {
+    if (pointerEvent.target !== pointerEvent.currentTarget) return;
+    this.taskAdd()?.closeDialog();
   }
 
   /**
@@ -219,5 +235,14 @@ export class Board {
   private findDialogTask(overlayState: OverlayState | null, dialogKind: 'delete-task' | 'edit-task'): TaskData | null {
     if (!overlayState || !('task' in overlayState)) return null;
     return overlayState.kind === dialogKind ? overlayState.task : null;
+  }
+
+  /**
+   * Gets the preset status of an open add task overlay.
+   * @param overlayState - Open overlay or null.
+   * @returns The status, or null if the add task overlay is not open.
+   */
+  private findAddTaskStatus(overlayState: OverlayState | null): TaskStatus | null {
+    return overlayState?.kind === 'add-task' ? overlayState.status : null;
   }
 }

@@ -690,3 +690,13 @@
 2026-12-11 - E8.4 review: shortened progress bar transition from 300ms to 125ms
 - reviewed in Chrome (growing and shrinking, hidden without subtasks, 375/320px ok)
 - tsc ok, ng test 144 passing, ng build ok
+
+2026-12-11 - Add task overlay on the board (E5.4)
+- services/overlays.ts: new overlay kind add-task with the status of the clicked column
+- board/task-add (new): overlay with title "Add Task", close button and the task form of E5.1 (Stefan's TaskForm, unchanged); initialStatus presets the column, so the new task lands in the column whose "+" was clicked; slide animation, escape and close button close it, focus on the close button when it opens
+- task-add.scss: Figma "Floating add task Backlog v1": 1116px wide, padding 64/74, close button at top 64 right 40, radius 30, title 61px bold; mobile padding 16, title 47px
+- board.ts/board.html: "+" in the columns and "Add task" next to the search open the overlay instead of the add task page; click on the backdrop closes it; toast "Task added to board" after saving; Router removed
+- task-add.spec.ts: 5 tests (status passed to the form, save, error, escape and focus, close without saving)
+
+2026-12-11 - Merged dev into Naiba
+- PR #43 (E8.4 transition 125ms), conflict in debug.log solved by keeping both entries
