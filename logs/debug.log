@@ -709,3 +709,9 @@
 - add task overlay shows "Cancel" instead of "Clear" and closes with it (Figma), add task page unchanged
 - tsc ok, ng test 150 passing, ng build ok without warning
 - open for Naiba: 320px layout of the overlay (buttons, title and close button)
+
+2026-12-11 - Review fixes E5.4 (Patrick's review)
+- task-add.scss: heading keeps 40px space on the right on mobile, so the close button no longer overlaps it
+- task-add.ts: closeDialog does nothing while the task is being saved, so saving always ends with the toast
+- task-add.spec.ts: new test "does not close while the task is being saved"
+- open for Stefan's TaskForm: "Create Task" sticks out at 320px, priority buttons 14px below 24rem, required hint hidden on mobile (Figma shows it)
