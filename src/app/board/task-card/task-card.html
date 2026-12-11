@@ -8,7 +8,10 @@
   </header>
   @if (task().subtasks.length > 0) {
     <p class="subtask-progress" [title]="doneSubtaskCount() + ' of ' + task().subtasks.length + ' subtasks done'">
-      <progress class="progress-bar" [value]="doneSubtaskCount()" [max]="task().subtasks.length"></progress>
+      <span class="progress-bar" role="progressbar" aria-label="Subtask progress"
+        [attr.aria-valuenow]="doneSubtaskCount()" aria-valuemin="0" [attr.aria-valuemax]="task().subtasks.length">
+        <span class="progress-fill" [style.width.%]="progressPercent()"></span>
+      </span>
       <span class="progress-text">{{ doneSubtaskCount() }}/{{ task().subtasks.length }} Subtasks</span>
     </p>
   }

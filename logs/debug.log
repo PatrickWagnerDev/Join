@@ -671,3 +671,11 @@
 - overlay centered on desktop and tablet again, click beside it closes it
 - subtask checkbox keeps keyboard focus (aria-disabled instead of disabled while saving)
 - tsc ok, ng test 144 passing, ng build ok, checked in Chrome at 1920/1000/768/500/375/320px
+
+2026-12-11 - Progress bar animation (E8.4)
+- task-card.html: native progress element replaced by own bar (track + fill) with role progressbar and aria values, because the browsers cannot animate the progress value
+- task-card.ts: new computed progressPercent (done subtasks in percent)
+- task-card.scss: fill width grows from left to right with a 300ms transition; size, colors and radius unchanged (Figma)
+
+2026-12-11 - Merged dev into Naiba
+- conflict in debug.log for PR #42 (E8.4) solved by keeping both entries
