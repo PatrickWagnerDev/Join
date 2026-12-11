@@ -1,0 +1,9 @@
+<article class="task-add" [class.is-closing]="isClosing()" role="dialog" aria-modal="true"
+  aria-labelledby="add-task-title" (animationend)="finishClosing()" (keydown.escape)="closeOnEscape($event)">
+  <h2 id="add-task-title" class="add-title">Add Task</h2>
+  <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
+    <img src="assets/icons/close-dark.svg" alt="" />
+  </button>
+  <app-task-form [initialStatus]="initialStatus()" [isSaving]="isSaving()" [saveErrorText]="saveErrorText()"
+    (taskSubmitted)="saveTask($event)" />
+</article>

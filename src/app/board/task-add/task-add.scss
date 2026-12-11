@@ -1,0 +1,63 @@
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
+@use '../../../styles/overlay-dialog' as overlay;
+
+@include overlay.slide-keyframes;
+
+:host {
+  display: block;
+  width: min(69.75rem, 100%);
+  margin: auto;
+}
+
+.task-add {
+  @include overlay.slide-animation;
+  position: relative;
+  padding: 4rem 4.625rem;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-overlay);
+}
+
+.add-title {
+  margin: 0 0 var(--spacing-48);
+  font-size: var(--font-size-xxxl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-default);
+}
+
+.close-button {
+  position: absolute;
+  top: 4rem;
+  right: var(--spacing-40);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: unset;
+  border-radius: var(--radius-round);
+  background-color: transparent;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-option-hover);
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .task-add {
+    padding: var(--spacing-16);
+  }
+
+  .add-title {
+    margin-bottom: var(--spacing-24);
+    font-size: var(--font-size-xxl);
+  }
+
+  .close-button {
+    top: var(--spacing-16);
+    right: var(--spacing-16);
+  }
+}
