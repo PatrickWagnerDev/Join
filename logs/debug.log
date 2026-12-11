@@ -751,3 +751,4 @@
 2026-12-11 - Merged dev into patrick
 - PR #48 (focus handling in the task overlays, E9.6)
 - tsc ok, ng test passing, ng build ok
+2026-12-11 Final testing: shared Dialog base class; contact dialogs got role, focus trap, escape and focus return; one backdrop method for board and contacts

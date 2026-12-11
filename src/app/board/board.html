@@ -41,25 +41,25 @@
   }
 </section>
 @if (detailTask(); as openedTask) {
-  <aside class="task-overlay" (mousedown)="closeOnBackdrop($event)">
-    <app-task-detail [task]="openedTask" [initialFocus]="detailFocus()" (detailClosed)="closeOverlay()" (deleteClicked)="openDeleteTask($event)"
+  <aside class="task-overlay" (mousedown)="closeOnBackdrop($event, openDialog)">
+    <app-task-detail #openDialog [task]="openedTask" [initialFocus]="detailFocus()" (detailClosed)="closeOverlay()" (deleteClicked)="openDeleteTask($event)"
       (editClicked)="openEditTask($event)" />
   </aside>
 }
 @if (deleteDialogTask(); as deletingTask) {
-  <aside class="task-overlay" (mousedown)="closeDeleteOnBackdrop($event)">
-    <app-task-delete [taskToDelete]="deletingTask" (dialogClosed)="cancelDeleteTask(deletingTask)"
+  <aside class="task-overlay" (mousedown)="closeOnBackdrop($event, openDialog)">
+    <app-task-delete #openDialog [taskToDelete]="deletingTask" (dialogClosed)="cancelDeleteTask(deletingTask)"
       (taskDeleted)="finishDeleteTask()" />
   </aside>
 }
 @if (editDialogTask(); as editingTask) {
-  <aside class="task-overlay" (mousedown)="closeEditOnBackdrop($event)">
-    <app-task-edit [taskToEdit]="editingTask" (dialogClosed)="cancelEditTask(editingTask)"
+  <aside class="task-overlay" (mousedown)="closeOnBackdrop($event, openDialog)">
+    <app-task-edit #openDialog [taskToEdit]="editingTask" (dialogClosed)="cancelEditTask(editingTask)"
       (taskUpdated)="finishEditTask(editingTask)" />
   </aside>
 }
 @if (addTaskStatus(); as presetStatus) {
-  <aside class="task-overlay" (mousedown)="closeAddOnBackdrop($event)">
-    <app-task-add [initialStatus]="presetStatus" (dialogClosed)="closeOverlay()" (taskCreated)="finishAddTask()" />
+  <aside class="task-overlay" (mousedown)="closeOnBackdrop($event, openDialog)">
+    <app-task-add #openDialog [initialStatus]="presetStatus" (dialogClosed)="closeOverlay()" (taskCreated)="finishAddTask()" />
   </aside>
 }

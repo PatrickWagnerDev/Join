@@ -12,6 +12,7 @@ import { Tasks } from '../services/tasks';
 import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
 import { getDropPosition } from '../shared/drop-position';
+import { Dialog } from '../shared/dialog';
 import { filterTasksByText } from '../shared/task-filter';
 import { TaskAdd } from './task-add/task-add';
 import { TaskCard } from './task-card/task-card';
@@ -69,10 +70,6 @@ export class Board {
   protected readonly addTaskStatus = computed(() => this.findAddTaskStatus(this.overlaysService.activeOverlay()));
   protected readonly detailFocus = computed(() => this.findDetailFocus(this.overlaysService.activeOverlay()));
   private readonly addTaskButton = viewChild.required<ElementRef<HTMLButtonElement>>('addTaskButton');
-  private readonly taskAdd = viewChild(TaskAdd);
-  private readonly taskDetail = viewChild(TaskDetail);
-  private readonly taskDelete = viewChild(TaskDelete);
-  private readonly taskEdit = viewChild(TaskEdit);
 
   constructor() {
     this.tasksService.loadTasks();
@@ -95,12 +92,13 @@ export class Board {
   }
 
   /**
-   * Starts closing the detail when the click hits the backdrop, not the overlay itself.
+   * Starts closing a dialog when the click hits the backdrop, not the dialog itself.
    * @param pointerEvent - Mouse down event of the backdrop.
+   * @param openDialog - Dialog inside the backdrop.
    */
-  protected closeOnBackdrop(pointerEvent: MouseEvent): void {
+  protected closeOnBackdrop(pointerEvent: MouseEvent, openDialog: Dialog): void {
     if (pointerEvent.target !== pointerEvent.currentTarget) return;
-    this.taskDetail()?.closeDetail();
+    openDialog.closeDialog();
   }
 
   /**
@@ -127,15 +125,6 @@ export class Board {
   }
 
   /**
-   * Starts closing the delete confirmation when the click hits the backdrop.
-   * @param pointerEvent - Mouse down event of the backdrop.
-   */
-  protected closeDeleteOnBackdrop(pointerEvent: MouseEvent): void {
-    if (pointerEvent.target !== pointerEvent.currentTarget) return;
-    this.taskDelete()?.closeDialog();
-  }
-
-  /**
    * Replaces the detail overlay with the edit dialog of the task.
    * @param taskToEdit - Task the user wants to change.
    */
@@ -158,15 +147,6 @@ export class Board {
   protected finishEditTask(updatedTask: TaskData): void {
     this.openTaskDetail(updatedTask.id, 'edit');
     this.toastsService.showToast('Task successfully updated');
-  }
-
-  /**
-   * Starts closing the edit dialog when the click hits the backdrop.
-   * @param pointerEvent - Mouse down event of the backdrop.
-   */
-  protected closeEditOnBackdrop(pointerEvent: MouseEvent): void {
-    if (pointerEvent.target !== pointerEvent.currentTarget) return;
-    this.taskEdit()?.closeDialog();
   }
 
   /**
@@ -197,15 +177,6 @@ export class Board {
   protected finishAddTask(): void {
     this.overlaysService.closeOverlay();
     this.toastsService.showToast('Task added to board');
-  }
-
-  /**
-   * Starts closing the add task overlay when the click hits the backdrop.
-   * @param pointerEvent - Mouse down event of the backdrop.
-   */
-  protected closeAddOnBackdrop(pointerEvent: MouseEvent): void {
-    if (pointerEvent.target !== pointerEvent.currentTarget) return;
-    this.taskAdd()?.closeDialog();
   }
 
   /**

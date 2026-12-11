@@ -112,7 +112,7 @@ describe('TaskDetail', () => {
     DETAIL.detailClosed.subscribe(CLOSE_SPY);
     DETAIL.finishClosing();
     expect(CLOSE_SPY).not.toHaveBeenCalled();
-    DETAIL.closeDetail();
+    DETAIL.closeDialog();
     DETAIL.finishClosing();
     expect(CLOSE_SPY).toHaveBeenCalledOnce();
   });

@@ -1,8 +1,10 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { Component, OutputEmitterRef, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { TreeValidationResult, form, submit } from '@angular/forms/signals';
 import { ContactData } from '../../models/contact-data';
 import { Contacts } from '../../services/contacts';
 import { getContactInitials } from '../../shared/contact-initials';
+import { Dialog } from '../../shared/dialog';
 import { FormField } from '../../shared/form-field/form-field';
 import { ContactFormModel, contactSchema, createError } from '../../shared/validators/contact-validators';
 
@@ -10,12 +12,13 @@ const AVATAR_COLORS = ['#FF7A00', '#FF5EB3', '#6E52FF', '#9327FF', '#00BEE8', '#
   '#FF745E', '#FFA35E', '#FC71FF', '#FFC701', '#0038FF', '#FF4646'];
 
 @Component({
-  imports: [FormField],
+  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
+  imports: [CdkTrapFocus, FormField],
   selector: 'app-contact-form',
   styleUrl: './contact-form.scss',
   templateUrl: './contact-form.html',
 })
-export class ContactForm {
+export class ContactForm extends Dialog {
   private readonly contactService = inject(Contacts);
   readonly editedContact = input<ContactData | null>(null);
   readonly formClosed = output<void>();
@@ -24,9 +27,7 @@ export class ContactForm {
   readonly isEditMode = computed(() => this.editedContact() !== null);
   readonly contactModel = linkedSignal<ContactFormModel>(() => this.toFormModel(this.editedContact()));
   readonly contactForm = form(this.contactModel, contactSchema);
-  readonly isClosing = signal(false);
   protected readonly getContactInitials = getContactInitials;
-  private pendingOutput: OutputEmitterRef<void> = this.formClosed;
 
   async saveContact(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
@@ -34,21 +35,13 @@ export class ContactForm {
     if (IS_SAVED) this.startClosing(this.contactSaved);
   }
 
-  closeForm(): void {
+  closeDialog(): void {
+    if (this.contactForm().submitting()) return;
     this.startClosing(this.formClosed);
   }
 
   requestDelete(): void {
     this.startClosing(this.deleteClicked);
-  }
-
-  finishClosing(): void {
-    if (this.isClosing()) this.pendingOutput.emit();
-  }
-
-  private startClosing(closeOutput: OutputEmitterRef<void>): void {
-    this.pendingOutput = closeOutput;
-    this.isClosing.set(true);
   }
 
   private async persistContact(): Promise<TreeValidationResult> {

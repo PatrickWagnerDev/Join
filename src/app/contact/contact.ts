@@ -2,6 +2,7 @@ import { Component, inject, signal, viewChild } from '@angular/core';
 import { Contacts } from '../services/contacts';
 import { Toasts } from '../services/toasts';
 import { ContactData } from '../models/contact-data';
+import { Dialog } from '../shared/dialog';
 import { ContactList } from './contact-list/contact-list';
 import { ContactDetail } from './contact-detail/contact-detail';
 import { ContactForm } from './contact-form/contact-form';
@@ -20,8 +21,7 @@ export class Contact {
   private readonly toastsService = inject(Toasts);
   readonly activeOverlay = signal<OverlayKind | null>(null);
   readonly targetContact = signal<ContactData | null>(null);
-  private readonly contactForm = viewChild(ContactForm);
-  private readonly contactDelete = viewChild(ContactDelete);
+  private readonly contactList = viewChild.required(ContactList);
 
   openOverlay(overlayKind: OverlayKind): void {
     this.targetContact.set(this.contactsService.selectedContact());
@@ -32,10 +32,14 @@ export class Contact {
     this.activeOverlay.set(null);
   }
 
-  closeOnBackdrop(pointerEvent: MouseEvent): void {
+  closeOnBackdrop(pointerEvent: MouseEvent, openDialog?: Dialog): void {
     if (pointerEvent.target !== pointerEvent.currentTarget) return;
-    this.contactForm()?.closeForm();
-    this.contactDelete()?.closeDialog();
+    openDialog?.closeDialog();
+  }
+
+  finishDelete(): void {
+    this.showToast('Contact successfully deleted');
+    this.contactList().focusAddButton();
   }
 
   showToast(message: string): void {
