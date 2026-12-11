@@ -700,3 +700,12 @@
 
 2026-12-11 - Merged dev into Naiba
 - PR #43 (E8.4 transition 125ms), conflict in debug.log solved by keeping both entries
+
+2026-12-11 - Merged dev into patrick
+- PR #44 (add task overlay on the board, E5.4)
+- tsc ok, ng test 149 passing, ng build ok without warning
+
+2026-12-11 - E5.4 review and fix
+- add task overlay shows "Cancel" instead of "Clear" and closes with it (Figma), add task page unchanged
+- tsc ok, ng test 150 passing, ng build ok without warning
+- open for Naiba: 320px layout of the overlay (buttons, title and close button)
