@@ -640,3 +640,8 @@
 - PR #37 (drag and drop, E4.5), conflict in debug.log solved by keeping both entries
 - new dependency @angular/cdk 22.3.3, installed by Patrick
 - tsc ok, ng test 137 passing, ng build ok with budget warning (734 kB of 700 kB)
+
+2026-12-11 - Review E4.5 (drag and drop) in Chrome, raised initial bundle budget
+- moving between and inside columns, saving, rollback on failed save and layout at 1000/375/320px ok
+- open: no auto-scroll while dragging, wrong position when moving during an active search, no keyboard alternative
+- angular.json: initial maximumWarning 700kB -> 800kB, build without warning
