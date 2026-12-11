@@ -657,3 +657,8 @@
 - task-detail.scss: labels "Priority:" and "Subtasks" in #42526E on mobile
 - task-detail.scss/task-detail.html: desktop fix, "Due date:" label in #42526E as in Figma, "Priority:" keeps #2A3647 (new class priority-label)
 - git: Naiba fast-forwarded to dev (PR #37-#39, E4.5 drag and drop), log conflict solved by keeping both entries
+
+2026-12-11 - Progress bar animation (E8.4)
+- task-card.html: native progress element replaced by own bar (track + fill) with role progressbar and aria values, because the browsers cannot animate the progress value
+- task-card.ts: new computed progressPercent (done subtasks in percent)
+- task-card.scss: fill width grows from left to right with a 300ms transition; size, colors and radius unchanged (Figma)
