@@ -221,12 +221,18 @@
     flex: none;
   }
 
-  .column-divider,
-  .required-hint {
+  .column-divider {
     display: none;
   }
 
+  .form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .form-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: var(--spacing-16);
   }
 
@@ -247,6 +253,11 @@
     }
   }
 
+  .secondary-button,
+  .primary-button {
+    font-size: var(--font-size-xs);
+  }
+
   .primary-button {
     padding: var(--spacing-12) var(--spacing-16);
   }
@@ -254,13 +265,17 @@
 
 @media (max-width: 24rem) {
   .priority-options {
+    flex-wrap: wrap;
     gap: var(--spacing-4);
+  }
+
+  .priority-item {
+    flex: 1 0 auto;
   }
 
   .priority-button,
   .priority-button.is-selected {
     gap: var(--spacing-4);
-    font-size: var(--font-size-xxs);
   }
 
   .priority-icon {

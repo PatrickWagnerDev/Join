@@ -715,3 +715,15 @@
 - task-add.ts: closeDialog does nothing while the task is being saved, so saving always ends with the toast
 - task-add.spec.ts: new test "does not close while the task is being saved"
 - open for Stefan's TaskForm: "Create Task" sticks out at 320px, priority buttons 14px below 24rem, required hint hidden on mobile (Figma shows it)
+
+2026-12-11 - Merged dev into patrick
+- PR #46 (add task overlay heading spacing, no closing while saving, E5.4)
+- tsc ok, ng test 151 passing, ng build ok without warning
+
+2026-12-11 - E5.4: task form layout on small screens
+- buttons wrap instead of overflowing, priority buttons 16px, required hint visible on mobile
+- checked in Chrome at 320, 375, 768 and 1280px (add task overlay and page), edit dialog at 375px
+- tsc ok, ng test 151 passing, ng build ok without warning
+
+2026-12-11 - E5.4: footer button font 16px on mobile, buttons side by side at 375px as in Figma
+- tsc ok, ng test passing, ng build ok
