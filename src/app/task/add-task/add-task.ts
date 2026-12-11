@@ -1,8 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { NewTaskData } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 import { Toasts } from '../../services/toasts';
+import { Saver } from '../../shared/saver';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../task-form/task-form';
 
@@ -17,22 +18,17 @@ export class AddTask {
   private readonly tasksService = inject(Tasks);
   private readonly toastsService = inject(Toasts);
   private readonly router = inject(Router);
-  readonly isSaving = signal(false);
-  readonly saveErrorText = signal('');
+  private readonly saver = new Saver(TASK_ERROR_MESSAGES['saveFailed']);
+  readonly isSaving = this.saver.isSaving;
+  readonly saveErrorText = this.saver.errorText;
 
   constructor() {
     this.tasksService.loadTasks();
   }
 
   async saveTask(newTask: NewTaskData): Promise<void> {
-    this.isSaving.set(true);
-    this.saveErrorText.set('');
-    const IS_SAVED = await this.tasksService.createTask(newTask);
-    this.isSaving.set(false);
-    if (!IS_SAVED) {
-      this.saveErrorText.set(TASK_ERROR_MESSAGES['saveFailed']);
-      return;
-    }
+    const IS_SAVED = await this.saver.runSave(() => this.tasksService.createTask(newTask));
+    if (!IS_SAVED) return;
     this.toastsService.showToast('Task added to board');
     this.router.navigate(['/board']);
   }

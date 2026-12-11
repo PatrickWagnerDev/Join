@@ -754,3 +754,4 @@
 2026-12-11 Final testing: shared Dialog base class; contact dialogs got role, focus trap, escape and focus return; one backdrop method for board and contacts
 2026-12-11 Final testing: field labels, aria-invalid and error links for form fields and category; selected contact exposed with aria-current
 2026-12-11 Final testing: task and contact delete dialog merged into shared/delete-dialog
+2026-12-11 Final testing: shared Saver for form saving state and Dropdown base for both selects

@@ -1,10 +1,11 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { NewTaskData, TaskStatus } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../../task/task-form/task-form';
 import { Dialog } from '../../shared/dialog';
+import { Saver } from '../../shared/saver';
 
 @Component({
   host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
@@ -18,20 +19,17 @@ export class TaskAdd extends Dialog {
   readonly initialStatus = input.required<TaskStatus>();
   readonly dialogClosed = output<void>();
   readonly taskCreated = output<void>();
-  readonly isSaving = signal(false);
-  readonly saveErrorText = signal('');
+  private readonly saver = new Saver(TASK_ERROR_MESSAGES['saveFailed']);
+  readonly isSaving = this.saver.isSaving;
+  readonly saveErrorText = this.saver.errorText;
 
   /**
    * Saves the new task and closes the overlay, or shows an error if saving fails.
    * @param newTask - Values of the task form, including the preset status.
    */
   async saveTask(newTask: NewTaskData): Promise<void> {
-    this.isSaving.set(true);
-    this.saveErrorText.set('');
-    const IS_SAVED = await this.tasksService.createTask(newTask);
-    this.isSaving.set(false);
-    if (!IS_SAVED) return this.saveErrorText.set(TASK_ERROR_MESSAGES['saveFailed']);
-    this.startClosing(this.taskCreated);
+    const IS_SAVED = await this.saver.runSave(() => this.tasksService.createTask(newTask));
+    if (IS_SAVED) this.startClosing(this.taskCreated);
   }
 
   /** Starts closing the overlay without saving, unless the task is being saved. */
