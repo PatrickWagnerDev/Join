@@ -64,6 +64,17 @@ describe('TaskDetail', () => {
     expect(DETAIL.hasToggleError()).toBe(true);
   });
 
+  it('ignores a second toggle while saving', async () => {
+    const { DETAIL, TOGGLE_SPY } = createDetail();
+    const CHECKBOX = document.createElement('input');
+    CHECKBOX.type = 'checkbox';
+    CHECKBOX.checked = true;
+    DETAIL.isSaving.set(true);
+    await DETAIL.toggleSubtask(TEST_TASK.subtasks[0], CHECKBOX);
+    expect(TOGGLE_SPY).not.toHaveBeenCalled();
+    expect(CHECKBOX.checked).toBe(false);
+  });
+
   it('emits the task on edit and delete', () => {
     const { DETAIL, DETAIL_FIXTURE } = createDetail();
     const EDIT_SPY = vi.fn();

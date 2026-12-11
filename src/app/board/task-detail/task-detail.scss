@@ -6,6 +6,7 @@
 
 :host {
   display: block;
+  width: min(32.8125rem, 100%);
   margin: auto;
 }
 
@@ -15,7 +16,7 @@
   flex-direction: column;
   gap: var(--spacing-24);
   box-sizing: border-box;
-  width: min(32.8125rem, 100%);
+  width: 100%;
   padding: var(--spacing-48) var(--spacing-40);
   border-radius: var(--radius-l);
   background-color: var(--color-white);
@@ -198,7 +199,7 @@
     mask: url('/assets/icons/checkbox-checked.svg') center / contain no-repeat;
   }
 
-  &:disabled {
+  &[aria-disabled='true'] {
     cursor: wait;
   }
 }
@@ -261,8 +262,11 @@
 }
 
 @media (max-width: $global-mobile-breakpoint) {
-  .task-detail {
+  :host {
     width: min(24.75rem, 100%);
+  }
+
+  .task-detail {
     padding: var(--spacing-32) var(--spacing-24);
     gap: var(--spacing-16);
     font-size: var(--font-size-xs);
