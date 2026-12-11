@@ -1,10 +1,15 @@
+import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { Router } from '@angular/router';
 import { Contacts } from '../services/contacts';
 import { OverlayState, Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
 import { Toasts } from '../services/toasts';
 import { TaskData, TaskStatus } from '../models/task-data';
+import { getDropPosition } from '../shared/drop-position';
 import { filterTasksByText } from '../shared/task-filter';
 import { TaskCard } from './task-card/task-card';
 import { TaskDelete } from './task-delete/task-delete';
@@ -24,9 +29,13 @@ const BOARD_COLUMNS: BoardColumn[] = [
   { status: 'done', title: 'Done', hasAddButton: false },
 ];
 
+const DRAG_START_DELAYS = { touch: 300, mouse: 0 };
+
+const TABLET_LAYOUT_QUERY = '(max-width: 74.375rem)';
+
 @Component({
   host: { class: 'page-scroll' },
-  imports: [TaskCard, TaskDelete, TaskDetail, TaskEdit],
+  imports: [CdkDrag, CdkDropList,CdkDropListGroup, TaskCard, TaskDelete, TaskDetail, TaskEdit],
   selector: 'app-board',
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -38,6 +47,12 @@ export class Board {
   private readonly overlaysService = inject(Overlays);
   private readonly toastsService = inject(Toasts);
   protected readonly boardColumns = BOARD_COLUMNS;
+  protected readonly dragStartDelays = DRAG_START_DELAYS;
+  protected readonly listOrientation = toSignal(
+    inject(BreakpointObserver).observe(TABLET_LAYOUT_QUERY)
+      .pipe(map((breakpointState) => (breakpointState.matches ? 'horizontal' : 'vertical'))),
+    { initialValue: 'vertical' as const },
+  );
   protected readonly searchText = signal('');
   private readonly visibleTasks = computed(() => filterTasksByText(this.tasksService.allTasks(), this.searchText()));
   protected readonly tasksByStatus = computed(() => this.groupByStatus(this.visibleTasks()));
@@ -145,6 +160,21 @@ export class Board {
   }
 
   /**
+   * Saves the new column and position of a dropped task.
+   * @param dropEvent - Drop event of the target column.
+   */
+  protected async moveTask(dropEvent: CdkDragDrop<TaskStatus, TaskStatus, TaskData>): Promise<void> {
+    const MOVED_TASK = dropEvent.item.data;
+    const NEW_STATUS = dropEvent.container.data;
+    const IS_SAME_PLACE = dropEvent.previousContainer === dropEvent.container
+      && dropEvent.previousIndex === dropEvent.currentIndex;
+    if (IS_SAME_PLACE) return;
+    const NEW_POSITION = getDropPosition(this.tasksByStatus()[NEW_STATUS], MOVED_TASK.id, dropEvent.currentIndex);
+    const IS_SAVED = await this.tasksService.changeStatus(MOVED_TASK.id, NEW_STATUS, NEW_POSITION);
+    if (!IS_SAVED) this.toastsService.showToast('Task could not be moved');
+  }
+
+  /**
    * Opens the add task page. Will be replaced by the add task overlay (E5.4).
    * @param status - Status the new task should get.
    */
@@ -153,15 +183,16 @@ export class Board {
   }
 
   /**
-   * Sorts tasks into one list per status, keeping their position order.
-   * @param tasks - All tasks sorted by position.
+   * Sorts tasks into one list per status, ordered by position.
+   * @param tasks - All tasks in any order.
    * @returns One task list per status.
    */
   private groupByStatus(tasks: TaskData[]): Record<TaskStatus, TaskData[]> {
     const GROUPED_TASKS: Record<TaskStatus, TaskData[]> = {
       'todo': [], 'in-progress': [], 'await-feedback': [], 'done': [],
     };
-    for (const CURRENT_TASK of tasks) GROUPED_TASKS[CURRENT_TASK.status].push(CURRENT_TASK);
+    const SORTED_TASKS = [...tasks].sort((firstTask, secondTask) => firstTask.position - secondTask.position);
+    for (const CURRENT_TASK of SORTED_TASKS) GROUPED_TASKS[CURRENT_TASK.status].push(CURRENT_TASK);
     return GROUPED_TASKS;
   }
 

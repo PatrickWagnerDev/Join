@@ -145,10 +145,43 @@
 .column-tasks {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   gap: var(--spacing-16);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.column-task {
+  &.cdk-drag-placeholder {
+    border-radius: var(--radius-card);
+    outline: 1px dashed var(--color-icon);
+    outline-offset: -1px;
+    background-color: var(--color-icon-light);
+    box-shadow: var(--shadow-empty-column);
+
+    app-task-card {
+      visibility: hidden;
+    }
+  }
+
+  &.cdk-drag-preview app-task-card {
+    transform: rotate(5deg);
+  }
+
+  &.cdk-drag-animating {
+    @include transition(transform);
+  }
+}
+
+.cdk-drop-list-dragging {
+  .column-task:not(.cdk-drag-placeholder) {
+    @include transition(transform);
+  }
+
+  .empty-column {
+    display: none;
+  }
 }
 
 .empty-column {
