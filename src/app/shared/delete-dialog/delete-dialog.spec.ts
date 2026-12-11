@@ -9,7 +9,7 @@ function createDialog(isDeleted = true) {
   DELETE_FIXTURE.componentRef.setInput('failureText', 'Task could not be deleted');
   DELETE_FIXTURE.componentRef.setInput('deleteItem', DELETE_SPY);
   DELETE_FIXTURE.detectChanges();
-  return { DELETE_FIXTURE, DELETE_SPY, DIALOG: DELETE_FIXTURE.componentInstance };
+  return { DELETE_FIXTURE, DELETE_SPY, DELETE_DIALOG: DELETE_FIXTURE.componentInstance };
 }
 
 describe('DeleteDialog', () => {
@@ -19,20 +19,20 @@ describe('DeleteDialog', () => {
   });
 
   it('deletes the item and starts closing', async () => {
-    const { DIALOG, DELETE_SPY } = createDialog();
+    const { DELETE_DIALOG, DELETE_SPY } = createDialog();
     const DELETED_SPY = vi.fn();
-    DIALOG.itemDeleted.subscribe(DELETED_SPY);
-    await DIALOG.confirmDelete();
-    DIALOG.finishClosing();
+    DELETE_DIALOG.itemDeleted.subscribe(DELETED_SPY);
+    await DELETE_DIALOG.confirmDelete();
+    DELETE_DIALOG.finishClosing();
     expect(DELETE_SPY).toHaveBeenCalledTimes(1);
     expect(DELETED_SPY).toHaveBeenCalledTimes(1);
   });
 
   it('shows an error and stays open if deleting fails', async () => {
-    const { DIALOG, DELETE_FIXTURE } = createDialog(false);
-    await DIALOG.confirmDelete();
+    const { DELETE_DIALOG, DELETE_FIXTURE } = createDialog(false);
+    await DELETE_DIALOG.confirmDelete();
     DELETE_FIXTURE.detectChanges();
-    expect(DIALOG.isClosing()).toBe(false);
+    expect(DELETE_DIALOG.isClosing()).toBe(false);
     expect(DELETE_FIXTURE.nativeElement.textContent).toContain('Task could not be deleted');
   });
 
@@ -43,19 +43,19 @@ describe('DeleteDialog', () => {
   });
 
   it('closes on escape without deleting', () => {
-    const { DIALOG, DELETE_FIXTURE, DELETE_SPY } = createDialog();
+    const { DELETE_DIALOG, DELETE_FIXTURE, DELETE_SPY } = createDialog();
     const SECTION_ELEMENT: HTMLElement = DELETE_FIXTURE.nativeElement.querySelector('.delete-dialog');
     SECTION_ELEMENT.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    expect(DIALOG.isClosing()).toBe(true);
+    expect(DELETE_DIALOG.isClosing()).toBe(true);
     expect(DELETE_SPY).not.toHaveBeenCalled();
   });
 
   it('closes without deleting on cancel', () => {
-    const { DIALOG, DELETE_SPY } = createDialog();
+    const { DELETE_DIALOG, DELETE_SPY } = createDialog();
     const CLOSED_SPY = vi.fn();
-    DIALOG.dialogClosed.subscribe(CLOSED_SPY);
-    DIALOG.closeDialog();
-    DIALOG.finishClosing();
+    DELETE_DIALOG.dialogClosed.subscribe(CLOSED_SPY);
+    DELETE_DIALOG.closeDialog();
+    DELETE_DIALOG.finishClosing();
     expect(CLOSED_SPY).toHaveBeenCalledTimes(1);
     expect(DELETE_SPY).not.toHaveBeenCalled();
   });

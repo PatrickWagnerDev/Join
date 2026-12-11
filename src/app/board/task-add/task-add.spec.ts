@@ -29,7 +29,7 @@ function createAdd(isSaved = true) {
   const ADD_FIXTURE = TestBed.createComponent(TaskAdd);
   ADD_FIXTURE.componentRef.setInput('initialStatus', 'in-progress');
   ADD_FIXTURE.detectChanges();
-  return { ADD_FIXTURE, CREATE_SPY, DIALOG: ADD_FIXTURE.componentInstance };
+  return { ADD_FIXTURE, CREATE_SPY, ADD_DIALOG: ADD_FIXTURE.componentInstance };
 }
 
 function pressEscape(keyTarget: Element | null): void {
@@ -51,56 +51,56 @@ describe('TaskAdd', () => {
   });
 
   it('saves the task and emits taskCreated after the closing animation', async () => {
-    const { DIALOG, CREATE_SPY } = createAdd();
+    const { ADD_DIALOG, CREATE_SPY } = createAdd();
     const CREATED_SPY = vi.fn();
-    DIALOG.taskCreated.subscribe(CREATED_SPY);
-    await DIALOG.saveTask(NEW_TASK);
-    DIALOG.finishClosing();
+    ADD_DIALOG.taskCreated.subscribe(CREATED_SPY);
+    await ADD_DIALOG.saveTask(NEW_TASK);
+    ADD_DIALOG.finishClosing();
     expect(CREATE_SPY).toHaveBeenCalledWith(NEW_TASK);
     expect(CREATED_SPY).toHaveBeenCalledTimes(1);
   });
 
   it('shows an error and stays open if saving fails', async () => {
-    const { DIALOG } = createAdd(false);
-    await DIALOG.saveTask(NEW_TASK);
-    expect(DIALOG.isClosing()).toBe(false);
-    expect(DIALOG.saveErrorText()).not.toBe('');
+    const { ADD_DIALOG } = createAdd(false);
+    await ADD_DIALOG.saveTask(NEW_TASK);
+    expect(ADD_DIALOG.isClosing()).toBe(false);
+    expect(ADD_DIALOG.saveErrorText()).not.toBe('');
   });
 
   it('focuses the close button and closes on escape, but not in the subtask field', async () => {
-    const { DIALOG, ADD_FIXTURE } = createAdd();
+    const { ADD_DIALOG, ADD_FIXTURE } = createAdd();
     await ADD_FIXTURE.whenStable();
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Close');
     const ROOT_ELEMENT: HTMLElement = ADD_FIXTURE.nativeElement;
     typeDraft(ROOT_ELEMENT, 'New step');
     pressEscape(ROOT_ELEMENT.querySelector('.subtask-input'));
-    expect(DIALOG.isClosing()).toBe(false);
+    expect(ADD_DIALOG.isClosing()).toBe(false);
     pressEscape(ROOT_ELEMENT.querySelector('.close-button'));
-    expect(DIALOG.isClosing()).toBe(true);
+    expect(ADD_DIALOG.isClosing()).toBe(true);
   });
 
   it('shows cancel instead of clear and closes the overlay with it', () => {
-    const { DIALOG, ADD_FIXTURE } = createAdd();
+    const { ADD_DIALOG, ADD_FIXTURE } = createAdd();
     const ROOT_ELEMENT: HTMLElement = ADD_FIXTURE.nativeElement;
     const CANCEL_BUTTON = ROOT_ELEMENT.querySelector<HTMLButtonElement>('.secondary-button');
     expect(CANCEL_BUTTON?.textContent?.trim()).toBe('Cancel');
     CANCEL_BUTTON?.click();
-    expect(DIALOG.isClosing()).toBe(true);
+    expect(ADD_DIALOG.isClosing()).toBe(true);
   });
 
   it('does not close while the task is being saved', () => {
-    const { DIALOG } = createAdd();
-    DIALOG.isSaving.set(true);
-    DIALOG.closeDialog();
-    expect(DIALOG.isClosing()).toBe(false);
+    const { ADD_DIALOG } = createAdd();
+    ADD_DIALOG.isSaving.set(true);
+    ADD_DIALOG.closeDialog();
+    expect(ADD_DIALOG.isClosing()).toBe(false);
   });
 
   it('closes without saving', () => {
-    const { DIALOG, CREATE_SPY } = createAdd();
+    const { ADD_DIALOG, CREATE_SPY } = createAdd();
     const CLOSED_SPY = vi.fn();
-    DIALOG.dialogClosed.subscribe(CLOSED_SPY);
-    DIALOG.closeDialog();
-    DIALOG.finishClosing();
+    ADD_DIALOG.dialogClosed.subscribe(CLOSED_SPY);
+    ADD_DIALOG.closeDialog();
+    ADD_DIALOG.finishClosing();
     expect(CLOSED_SPY).toHaveBeenCalledTimes(1);
     expect(CREATE_SPY).not.toHaveBeenCalled();
   });

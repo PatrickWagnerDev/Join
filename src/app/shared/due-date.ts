@@ -3,21 +3,21 @@ const DISPLAY_DATE_PATTERN = /^(\d{2})\/(\d{2})\/(\d{4})$/;
 export function toIsoDate(displayDate: string): string | null {
   const DATE_PARTS = DISPLAY_DATE_PATTERN.exec(displayDate.trim());
   if (!DATE_PARTS) return null;
-  const [, DAY, MONTH, YEAR] = DATE_PARTS;
-  const ISO_DATE = `${YEAR}-${MONTH}-${DAY}`;
+  const [, DAY_PART, MONTH_PART, YEAR_PART] = DATE_PARTS;
+  const ISO_DATE = `${YEAR_PART}-${MONTH_PART}-${DAY_PART}`;
   return isRealDate(ISO_DATE) ? ISO_DATE : null;
 }
 
 export function toDisplayDate(isoDate: string): string {
-  const [YEAR, MONTH, DAY] = isoDate.split('-');
-  return `${DAY}/${MONTH}/${YEAR}`;
+  const [YEAR_PART, MONTH_PART, DAY_PART] = isoDate.split('-');
+  return `${DAY_PART}/${MONTH_PART}/${YEAR_PART}`;
 }
 
 export function getTodayIso(): string {
-  const TODAY = new Date();
-  const MONTH = String(TODAY.getMonth() + 1).padStart(2, '0');
-  const DAY = String(TODAY.getDate()).padStart(2, '0');
-  return `${TODAY.getFullYear()}-${MONTH}-${DAY}`;
+  const TODAY_DATE = new Date();
+  const MONTH_PART = String(TODAY_DATE.getMonth() + 1).padStart(2, '0');
+  const DAY_PART = String(TODAY_DATE.getDate()).padStart(2, '0');
+  return `${TODAY_DATE.getFullYear()}-${MONTH_PART}-${DAY_PART}`;
 }
 
 function isRealDate(isoDate: string): boolean {

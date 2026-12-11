@@ -144,9 +144,9 @@ export class Tasks {
    * @returns 1 for an empty column, otherwise the highest position plus 1.
    */
   private nextPosition(status: TaskStatus): number {
-    const POSITIONS = this.allTasks()
+    const COLUMN_POSITIONS = this.allTasks()
       .filter((task) => task.status === status).map((task) => task.position);
-    return POSITIONS.length === 0 ? 1 : Math.max(...POSITIONS) + 1;
+    return COLUMN_POSITIONS.length === 0 ? 1 : Math.max(...COLUMN_POSITIONS) + 1;
   }
 
   /**

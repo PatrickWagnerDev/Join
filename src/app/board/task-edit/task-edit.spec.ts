@@ -29,7 +29,7 @@ function createEdit(isSaved = true) {
   const EDIT_FIXTURE = TestBed.createComponent(TaskEdit);
   EDIT_FIXTURE.componentRef.setInput('taskToEdit', TEST_TASK);
   EDIT_FIXTURE.detectChanges();
-  return { EDIT_FIXTURE, UPDATE_SPY, DIALOG: EDIT_FIXTURE.componentInstance };
+  return { EDIT_FIXTURE, UPDATE_SPY, EDIT_DIALOG: EDIT_FIXTURE.componentInstance };
 }
 
 function submitForm(rootElement: HTMLElement): void {
@@ -61,23 +61,23 @@ describe('TaskEdit', () => {
   });
 
   it('saves with id, position and status and starts closing', async () => {
-    const { DIALOG, EDIT_FIXTURE, UPDATE_SPY } = createEdit();
+    const { EDIT_DIALOG, EDIT_FIXTURE, UPDATE_SPY } = createEdit();
     const UPDATED_SPY = vi.fn();
-    DIALOG.taskUpdated.subscribe(UPDATED_SPY);
+    EDIT_DIALOG.taskUpdated.subscribe(UPDATED_SPY);
     submitForm(EDIT_FIXTURE.nativeElement);
     await EDIT_FIXTURE.whenStable();
-    DIALOG.finishClosing();
+    EDIT_DIALOG.finishClosing();
     expect(UPDATE_SPY).toHaveBeenCalledWith(expect.objectContaining(
       { id: 7, position: 3, status: 'in-progress', subtasks: [{ title: 'Start page', done: true }] }));
     expect(UPDATED_SPY).toHaveBeenCalledTimes(1);
   });
 
   it('shows an error and stays open if saving fails', async () => {
-    const { DIALOG, EDIT_FIXTURE } = createEdit(false);
+    const { EDIT_DIALOG, EDIT_FIXTURE } = createEdit(false);
     submitForm(EDIT_FIXTURE.nativeElement);
     await EDIT_FIXTURE.whenStable();
-    expect(DIALOG.isClosing()).toBe(false);
-    expect(DIALOG.saveErrorText()).not.toBe('');
+    expect(EDIT_DIALOG.isClosing()).toBe(false);
+    expect(EDIT_DIALOG.saveErrorText()).not.toBe('');
   });
 
   it('focuses the close button when it opens', async () => {
@@ -87,21 +87,21 @@ describe('TaskEdit', () => {
   });
 
   it('closes on escape, but not while a typed subtask is cleared', () => {
-    const { DIALOG, EDIT_FIXTURE } = createEdit();
+    const { EDIT_DIALOG, EDIT_FIXTURE } = createEdit();
     const ROOT_ELEMENT: HTMLElement = EDIT_FIXTURE.nativeElement;
     typeDraft(ROOT_ELEMENT, 'New step');
     pressEscape(ROOT_ELEMENT.querySelector('.subtask-input'));
-    expect(DIALOG.isClosing()).toBe(false);
+    expect(EDIT_DIALOG.isClosing()).toBe(false);
     pressEscape(ROOT_ELEMENT.querySelector('.close-button'));
-    expect(DIALOG.isClosing()).toBe(true);
+    expect(EDIT_DIALOG.isClosing()).toBe(true);
   });
 
   it('closes without saving', () => {
-    const { DIALOG, UPDATE_SPY } = createEdit();
+    const { EDIT_DIALOG, UPDATE_SPY } = createEdit();
     const CLOSED_SPY = vi.fn();
-    DIALOG.dialogClosed.subscribe(CLOSED_SPY);
-    DIALOG.closeDialog();
-    DIALOG.finishClosing();
+    EDIT_DIALOG.dialogClosed.subscribe(CLOSED_SPY);
+    EDIT_DIALOG.closeDialog();
+    EDIT_DIALOG.finishClosing();
     expect(CLOSED_SPY).toHaveBeenCalledTimes(1);
     expect(UPDATE_SPY).not.toHaveBeenCalled();
   });

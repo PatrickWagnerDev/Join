@@ -60,9 +60,9 @@ export class ContactForm extends Dialog {
   }
 
   private buildContact(): Omit<ContactData, 'id'> {
-    const { name: NAME, email: EMAIL, phone: PHONE } = this.contactModel();
+    const { name: RAW_NAME, email: RAW_EMAIL, phone: RAW_PHONE } = this.contactModel();
     const CONTACT_COLOR = this.editedContact()?.color ?? this.pickColor();
-    return { name: NAME.trim(), email: EMAIL.trim().toLowerCase(), phone: PHONE.trim(), color: CONTACT_COLOR };
+    return { name: RAW_NAME.trim(), email: RAW_EMAIL.trim().toLowerCase(), phone: RAW_PHONE.trim(), color: CONTACT_COLOR };
   }
 
   private isEmailTaken(email: string): boolean {

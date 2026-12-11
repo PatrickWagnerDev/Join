@@ -18,9 +18,9 @@ const TASK_ROW: TaskRow = {
 
 describe('mapTaskRow', () => {
   it('maps column names to task properties', () => {
-    const TASK = mapTaskRow(TASK_ROW);
-    expect(TASK).toMatchObject({ id: 7, dueDate: '2026-12-22', description: null, position: 2.5 });
-    expect(TASK).toMatchObject({ priority: 'urgent', category: 'technical-task', status: 'in-progress' });
+    const MAPPED_TASK = mapTaskRow(TASK_ROW);
+    expect(MAPPED_TASK).toMatchObject({ id: 7, dueDate: '2026-12-22', description: null, position: 2.5 });
+    expect(MAPPED_TASK).toMatchObject({ priority: 'urgent', category: 'technical-task', status: 'in-progress' });
   });
 
   it('maps contact links to contact ids', () => {
@@ -33,15 +33,15 @@ describe('mapTaskRow', () => {
   });
 
   it('handles a task without subtasks and contacts', () => {
-    const TASK = mapTaskRow({ ...TASK_ROW, subtasks: [], task_contacts: [] });
-    expect(TASK.subtasks).toEqual([]);
-    expect(TASK.assignedContactIds).toEqual([]);
+    const MAPPED_TASK = mapTaskRow({ ...TASK_ROW, subtasks: [], task_contacts: [] });
+    expect(MAPPED_TASK.subtasks).toEqual([]);
+    expect(MAPPED_TASK.assignedContactIds).toEqual([]);
   });
 });
 
 describe('toTaskFields', () => {
   it('maps task properties to column names', () => {
-    const FIELDS: TaskFields = {
+    const TASK_FIELDS: TaskFields = {
       title: 'Write tests',
       description: 'Cover the mapper',
       dueDate: '2026-12-22',
@@ -50,7 +50,7 @@ describe('toTaskFields', () => {
       status: 'todo',
       position: 1,
     };
-    expect(toTaskFields(FIELDS)).toEqual({
+    expect(toTaskFields(TASK_FIELDS)).toEqual({
       title: 'Write tests',
       description: 'Cover the mapper',
       due_date: '2026-12-22',

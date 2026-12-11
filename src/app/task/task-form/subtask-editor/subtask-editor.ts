@@ -75,7 +75,7 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
   }
 
   deleteSubtask(subtaskIndex: number): void {
-    this.value.update((subtasks) => subtasks.filter((_, index) => index !== subtaskIndex));
+    this.value.update((subtasks) => subtasks.filter((subtask, index) => index !== subtaskIndex));
     this.editingIndex.set(null);
   }
 }

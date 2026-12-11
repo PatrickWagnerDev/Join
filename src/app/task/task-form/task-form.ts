@@ -38,8 +38,8 @@ export class TaskForm {
   async submitTask(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     await submit(this.taskForm, async () => {
-      const CATEGORY = this.taskModel().category;
-      if (CATEGORY) this.taskSubmitted.emit(this.buildTask(CATEGORY));
+      const CHOSEN_CATEGORY = this.taskModel().category;
+      if (CHOSEN_CATEGORY) this.taskSubmitted.emit(this.buildTask(CHOSEN_CATEGORY));
       return null;
     });
   }

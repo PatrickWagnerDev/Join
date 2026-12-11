@@ -23,9 +23,9 @@ function getErrorKinds(field: 'title' | 'dueDate' | 'category', value: string): 
 function shiftedDisplayDate(dayOffset: number): string {
   const SHIFTED_DATE = new Date();
   SHIFTED_DATE.setDate(SHIFTED_DATE.getDate() + dayOffset);
-  const MONTH = String(SHIFTED_DATE.getMonth() + 1).padStart(2, '0');
-  const DAY = String(SHIFTED_DATE.getDate()).padStart(2, '0');
-  return toDisplayDate(`${SHIFTED_DATE.getFullYear()}-${MONTH}-${DAY}`);
+  const MONTH_PART = String(SHIFTED_DATE.getMonth() + 1).padStart(2, '0');
+  const DAY_PART = String(SHIFTED_DATE.getDate()).padStart(2, '0');
+  return toDisplayDate(`${SHIFTED_DATE.getFullYear()}-${MONTH_PART}-${DAY_PART}`);
 }
 
 describe('taskSchema', () => {
