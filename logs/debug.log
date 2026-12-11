@@ -759,3 +759,4 @@
 2026-12-11 Final testing: renamed constants and variables to match the naming rules
 2026-12-11 Final testing: TSDoc added to all functions, unnecessary comments and console output removed
 2026-12-11 Final testing: pixel spacing, radius and max width values changed to rem
+2026-12-11 Final testing: added specs for all components, services and shared classes without tests (190 tests)
