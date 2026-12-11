@@ -1,5 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { Component, DestroyRef, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -35,7 +36,8 @@ const TABLET_LAYOUT_QUERY = '(max-width: 74.375rem)';
 
 @Component({
   host: { class: 'page-scroll' },
-  imports: [CdkDrag, CdkDropList,CdkDropListGroup, TaskCard, TaskDelete, TaskDetail, TaskEdit],
+  hostDirectives: [CdkScrollable],
+  imports: [CdkDrag, CdkDropList, CdkDropListGroup, TaskCard, TaskDelete, TaskDetail, TaskEdit],
   selector: 'app-board',
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -56,6 +58,7 @@ export class Board {
   protected readonly searchText = signal('');
   private readonly visibleTasks = computed(() => filterTasksByText(this.tasksService.allTasks(), this.searchText()));
   protected readonly tasksByStatus = computed(() => this.groupByStatus(this.visibleTasks()));
+  private readonly allTasksByStatus = computed(() => this.groupByStatus(this.tasksService.allTasks()));
   protected readonly hasNoResults = computed(() => !!this.searchText().trim() && this.visibleTasks().length === 0);
   protected readonly detailTask = computed(() => this.findDetailTask(this.overlaysService.activeOverlay()));
   protected readonly deleteDialogTask = computed(() =>
@@ -169,7 +172,8 @@ export class Board {
     const IS_SAME_PLACE = dropEvent.previousContainer === dropEvent.container
       && dropEvent.previousIndex === dropEvent.currentIndex;
     if (IS_SAME_PLACE) return;
-    const NEW_POSITION = getDropPosition(this.tasksByStatus()[NEW_STATUS], MOVED_TASK.id, dropEvent.currentIndex);
+    const NEW_POSITION = getDropPosition(this.allTasksByStatus()[NEW_STATUS], this.tasksByStatus()[NEW_STATUS],
+      MOVED_TASK.id, dropEvent.currentIndex);
     const IS_SAVED = await this.tasksService.changeStatus(MOVED_TASK.id, NEW_STATUS, NEW_POSITION);
     if (!IS_SAVED) this.toastsService.showToast('Task could not be moved');
   }

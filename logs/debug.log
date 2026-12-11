@@ -645,3 +645,9 @@
 - moving between and inside columns, saving, rollback on failed save and layout at 1000/375/320px ok
 - open: no auto-scroll while dragging, wrong position when moving during an active search, no keyboard alternative
 - angular.json: initial maximumWarning 700kB -> 800kB, build without warning
+
+2026-12-11 - Review feedback drag and drop (E4.5)
+- board.ts: board host is registered as CdkScrollable, so the page scrolls while a task is dragged near the top or bottom edge
+- drop-position.ts: getDropPosition also gets the tasks hidden by the search and places a task right after the shown task above (or right before the first shown task), new helper findFullIndex
+- board.ts: new allTasksByStatus without search filter, moveTask passes both lists
+- drop-position.spec.ts: 6 tests for tasks hidden by the search
