@@ -42,7 +42,7 @@
           <app-subtask-row [subtask]="subtask">
             <label class="subtask-item">
               <input #subtaskCheckbox type="checkbox" class="subtask-checkbox" [checked]="subtask.done"
-                [disabled]="isSaving()" (change)="toggleSubtask(subtask, subtaskCheckbox)" />
+                [attr.aria-disabled]="isSaving()" (change)="toggleSubtask(subtask, subtaskCheckbox)" />
               <span class="subtask-title">{{ subtask.title }}</span>
             </label>
           </app-subtask-row>

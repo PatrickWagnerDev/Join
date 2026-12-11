@@ -652,13 +652,30 @@
 - board.ts: new allTasksByStatus without search filter, moveTask passes both lists
 - drop-position.spec.ts: 6 tests for tasks hidden by the search
 
+2026-12-11 - Merged dev into patrick and rechecked E4.5 fixes (PR #39)
+- tsc ok, ng test 143 passing, ng build ok without warning
+- Chrome: page scrolls while dragging at 375px, drop during active search keeps hidden tasks in place
+- open: keyboard alternative for moving tasks, touch test on a real device, Firefox/Edge/Safari
+
 2026-12-11 - Task detail overlay mobile (E4.3)
 - task-detail.scss: mobile view from Figma "task overlay mobile": 396px wide, padding 32/24, gap 16, 16px text, category label 16px with padding 4/16, title 36px
 - task-detail.scss: labels "Priority:" and "Subtasks" in #42526E on mobile
 - task-detail.scss/task-detail.html: desktop fix, "Due date:" label in #42526E as in Figma, "Priority:" keeps #2A3647 (new class priority-label)
 - git: Naiba fast-forwarded to dev (PR #37-#39, E4.5 drag and drop), log conflict solved by keeping both entries
 
+2026-12-11 - Merged dev into patrick
+- PR #40 (task detail mobile view, E4.3), conflict in debug.log solved by keeping both entries
+- tsc ok, ng test 143 passing, ng build ok without warning
+
+2026-12-11 - Review E4.3 and fixes for the task detail overlay
+- overlay centered on desktop and tablet again, click beside it closes it
+- subtask checkbox keeps keyboard focus (aria-disabled instead of disabled while saving)
+- tsc ok, ng test 144 passing, ng build ok, checked in Chrome at 1920/1000/768/500/375/320px
+
 2026-12-11 - Progress bar animation (E8.4)
 - task-card.html: native progress element replaced by own bar (track + fill) with role progressbar and aria values, because the browsers cannot animate the progress value
 - task-card.ts: new computed progressPercent (done subtasks in percent)
 - task-card.scss: fill width grows from left to right with a 300ms transition; size, colors and radius unchanged (Figma)
+
+2026-12-11 - Merged dev into Naiba
+- conflict in debug.log for PR #42 (E8.4) solved by keeping both entries

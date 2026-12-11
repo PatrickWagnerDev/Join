@@ -37,6 +37,10 @@ export class TaskDetail {
    * @param subtaskCheckbox - Checkbox of the subtask.
    */
   async toggleSubtask(subtask: SubtaskData, subtaskCheckbox: HTMLInputElement): Promise<void> {
+    if (this.isSaving()) {
+      subtaskCheckbox.checked = subtask.done;
+      return;
+    }
     this.isSaving.set(true);
     const IS_SAVED = await this.tasksService.toggleSubtask(subtask.id, !subtask.done);
     this.isSaving.set(false);
