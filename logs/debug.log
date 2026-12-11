@@ -666,3 +666,8 @@
 2026-12-11 - Merged dev into patrick
 - PR #40 (task detail mobile view, E4.3), conflict in debug.log solved by keeping both entries
 - tsc ok, ng test 143 passing, ng build ok without warning
+
+2026-12-11 - Review E4.3 and fixes for the task detail overlay
+- overlay centered on desktop and tablet again, click beside it closes it
+- subtask checkbox keeps keyboard focus (aria-disabled instead of disabled while saving)
+- tsc ok, ng test 144 passing, ng build ok, checked in Chrome at 1920/1000/768/500/375/320px
