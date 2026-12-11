@@ -2,7 +2,7 @@
 <section class="subtask-field" [class.is-active]="draftTitle()">
   <input id="subtask-input" class="subtask-input" type="text" placeholder="Add new subtask" autocomplete="off"
     [value]="draftTitle()" (input)="draftTitle.set(draftInput.value)" (keydown.enter)="addOnEnter($event)"
-    (keydown.escape)="draftTitle.set('')" #draftInput />
+    (keydown.escape)="clearDraftOnEscape($event)" #draftInput />
   @if (draftTitle()) {
     <menu class="action-icons">
       <li>
@@ -25,7 +25,7 @@
         @if (editingIndex() === $index) {
           <input class="edit-input" type="text" aria-label="Edit subtask" [value]="editTitle()"
             (input)="editTitle.set(editInput.value)" (keydown.enter)="saveOnEnter($event)"
-            (keydown.escape)="editingIndex.set(null)" #editInput />
+            (keydown.escape)="cancelEditOnEscape($event)" #editInput />
           <menu class="action-icons">
             <li>
               <button type="button" class="icon-button" aria-label="Delete subtask" (click)="deleteSubtask($index)">

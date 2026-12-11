@@ -11,7 +11,7 @@ const CATEGORY_OPTIONS: { value: TaskCategory; label: string }[] = [
   selector: 'app-category-select',
   styleUrl: './category-select.scss',
   templateUrl: './category-select.html',
-  host: { '(document:click)': 'closeOnOutsideClick($event)', '(keydown.escape)': 'closeList()' },
+  host: { '(document:click)': 'closeOnOutsideClick($event)', '(keydown.escape)': 'closeListOnEscape($event)' },
 })
 export class CategorySelect implements FormValueControl<TaskCategory | ''> {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -38,6 +38,16 @@ export class CategorySelect implements FormValueControl<TaskCategory | ''> {
     if (!this.isOpen()) return;
     this.isOpen.set(false);
     this.touch.emit();
+  }
+
+  /**
+   * Closes the open list and marks the escape key as used.
+   * @param keyEvent - Escape key event of the dropdown.
+   */
+  protected closeListOnEscape(keyEvent: Event): void {
+    if (!this.isOpen()) return;
+    keyEvent.preventDefault();
+    this.closeList();
   }
 
   closeOnOutsideClick(clickEvent: MouseEvent): void {

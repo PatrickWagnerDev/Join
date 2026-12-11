@@ -731,3 +731,8 @@
 2026-12-11 - Merged dev into patrick
 - PR #47 (task form layout on small screens, E5.4)
 - tsc ok, ng test 151 passing, ng build ok without warning
+
+2026-12-11 - E9.6 step 1: escape closes the task overlays from every field
+- dropdowns and subtask fields mark escape as used only when they close or cancel something
+- edit, delete and add overlay listen for escape on the document
+- tsc ok, ng test 151 passing, ng build ok

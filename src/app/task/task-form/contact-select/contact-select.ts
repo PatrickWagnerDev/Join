@@ -10,7 +10,7 @@ const MAX_VISIBLE_AVATARS = 4;
   selector: 'app-contact-select',
   styleUrl: './contact-select.scss',
   templateUrl: './contact-select.html',
-  host: { '(document:click)': 'closeOnOutsideClick($event)', '(keydown.escape)': 'closeList()' },
+  host: { '(document:click)': 'closeOnOutsideClick($event)', '(keydown.escape)': 'closeListOnEscape($event)' },
 })
 export class ContactSelect implements FormValueControl<number[]> {
   private readonly contactsService = inject(Contacts);
@@ -55,6 +55,16 @@ export class ContactSelect implements FormValueControl<number[]> {
 
   isSelected(contactId: number): boolean {
     return this.value().includes(contactId);
+  }
+
+  /**
+   * Closes the open list and marks the escape key as used.
+   * @param keyEvent - Escape key event of the dropdown.
+   */
+  protected closeListOnEscape(keyEvent: Event): void {
+    if (!this.isOpen()) return;
+    keyEvent.preventDefault();
+    this.closeList();
   }
 
   closeOnOutsideClick(clickEvent: MouseEvent): void {

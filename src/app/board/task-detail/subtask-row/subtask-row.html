@@ -1,7 +1,7 @@
 @if (isEditing()) {
   <input #editInput class="edit-input" type="text" [attr.aria-label]="'New title for ' + subtask().title"
     [value]="editTitle()" (input)="editTitle.set(editInput.value)" (keydown.enter)="saveEdit()"
-    (keydown.escape)="cancelEdit()" />
+    (keydown.escape)="cancelEditOnEscape($event)" />
 } @else {
   <span class="row-content"><ng-content /></span>
 }

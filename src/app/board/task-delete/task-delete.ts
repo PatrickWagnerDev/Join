@@ -5,6 +5,7 @@ import { TaskData } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 
 @Component({
+  host: { '(document:keydown.escape)': 'closeDialog()' },
   selector: 'app-task-delete',
   styleUrl: './task-delete.scss',
   templateUrl: './task-delete.html',

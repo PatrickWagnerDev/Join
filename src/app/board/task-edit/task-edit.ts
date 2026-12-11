@@ -6,9 +6,8 @@ import { Tasks } from '../../services/tasks';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../../task/task-form/task-form';
 
-const OWN_ESCAPE_FIELDS = 'app-category-select, app-contact-select, app-subtask-editor';
-
 @Component({
+  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
   imports: [TaskForm],
   selector: 'app-task-edit',
   styleUrl: './task-edit.scss',
@@ -49,12 +48,11 @@ export class TaskEdit {
   }
 
   /**
-   * Closes the dialog on escape, unless the key belongs to a dropdown or the subtask fields.
-   * @param keyEvent - Escape key event of the dialog.
+   * Closes the dialog on escape, unless a form field has already used the key.
+   * @param keyEvent - Escape key event of the document.
    */
   closeOnEscape(keyEvent: Event): void {
-    const KEY_TARGET = keyEvent.target;
-    if (KEY_TARGET instanceof Element && KEY_TARGET.closest(OWN_ESCAPE_FIELDS)) return;
+    if (keyEvent.defaultPrevented) return;
     this.closeDialog();
   }
 
