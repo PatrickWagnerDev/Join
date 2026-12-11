@@ -1,0 +1,104 @@
+@use '../../../../styles/mixins' as *;
+@use '../../../../styles/dropdown' as dropdown;
+@use '../../../../styles/breakpoints' as *;
+
+@include dropdown.dropdown-base;
+
+.select-trigger {
+  cursor: text;
+}
+
+.contact-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 100%;
+  padding: 0.4375rem var(--spacing-16);
+  border: unset;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--color-black);
+  font: inherit;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-default);
+  text-align: left;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-option-hover);
+  }
+
+  &.is-selected {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    &:hover {
+      background-color: var(--color-button-active);
+    }
+  }
+}
+
+.contact-avatar {
+  @include avatar(2.625rem);
+  border: 2px solid var(--color-white);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+.contact-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check-box {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  margin: var(--spacing-4);
+  border: 2px solid currentColor;
+  border-radius: 0.1875rem;
+}
+
+.contact-option:not(.is-selected) .check-box {
+  border-color: var(--color-primary);
+}
+
+.is-selected .check-box {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.1875rem;
+  border: unset;
+  border-radius: 0;
+  background-color: currentColor;
+  mask: url('/assets/icons/checkbox-checked.svg') center / contain no-repeat;
+}
+
+.empty-hint {
+  padding: var(--spacing-12) var(--spacing-16);
+  color: var(--color-icon);
+  font-size: var(--font-size-xs);
+}
+
+.assigned-avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-avatars {
+  background-color: var(--color-icon-muted);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .contact-option {
+    font-size: var(--font-size-xs);
+  }
+}

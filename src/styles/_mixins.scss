@@ -5,3 +5,86 @@ $transition-duration: 100ms;
   transition-duration: $transition-duration;
   transition-timing-function: ease-in-out;
 }
+
+@mixin page-title {
+  font-size: var(--font-size-xxxl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-default);
+}
+
+@mixin field-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-default);
+}
+
+@mixin error-text {
+  min-height: 1.2rem;
+  color: var(--color-priority-urgent);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+@mixin avatar($size) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: $size;
+  height: $size;
+  border-radius: var(--radius-round);
+  color: var(--color-white);
+}
+
+@mixin close-button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: var(--radius-round);
+  background-color: transparent;
+}
+
+@mixin action-icons {
+  .action-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: currentColor;
+    mask: var(--icon-source) center / contain no-repeat;
+  }
+
+  .edit-icon {
+    --icon-source: url('/assets/icons/edit.svg');
+  }
+
+  .delete-icon {
+    --icon-source: url('/assets/icons/delete.svg');
+  }
+}
+
+@mixin priority-icon($width, $height) {
+  width: $width;
+  height: $height;
+  background-color: var(--priority-color);
+  mask: var(--priority-icon) center / contain no-repeat;
+}
+
+@mixin priority-variants {
+  .priority-urgent {
+    --priority-color: var(--color-priority-urgent);
+    --priority-icon: url('/assets/icons/priority-urgent.svg');
+  }
+
+  .priority-medium {
+    --priority-color: var(--color-priority-medium);
+    --priority-icon: url('/assets/icons/priority-medium.svg');
+  }
+
+  .priority-low {
+    --priority-color: var(--color-priority-low);
+    --priority-icon: url('/assets/icons/priority-low.svg');
+  }
+}

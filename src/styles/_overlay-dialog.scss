@@ -1,4 +1,5 @@
 @use 'breakpoints' as *;
+@use 'mixins' as *;
 
 $slide-duration: 125ms;
 
@@ -122,11 +123,8 @@ $slide-duration: 125ms;
   }
 
   .submit-error {
-    min-height: 1.2rem;
+    @include error-text;
     margin: 0;
-    font-size: var(--font-size-xs);
-    line-height: var(--line-height-default);
-    color: var(--color-priority-urgent);
   }
 
   .form-actions {
@@ -134,4 +132,15 @@ $slide-duration: 125ms;
     gap: var(--spacing-24);
     margin-top: var(--spacing-16);
   }
+}
+
+@mixin dialog-backdrop {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  padding: var(--spacing-16);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--color-overlay-backdrop);
 }

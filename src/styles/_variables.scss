@@ -1,12 +1,10 @@
-// SCSS Variables
-$global-max-width: 1440px;
+$global-max-width: 90rem;
 
 
-// CSS Root Variables
 :root {
   --color-background: #f6f7f8;
-  --color-text-primary: #000000;
-  --color-text-secondary: #2a3647;
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-primary);
   --color-primary: #2a3647;
   --color-button-hover: #124658;
   --color-button-active: #091931;
@@ -14,7 +12,6 @@ $global-max-width: 1440px;
   --color-divider: #29abe2;
   --mobile-fab-bottom: 7rem;
 
-  // Shared design tokens 
   --color-white: #ffffff;
   --color-black: #000000;
   --color-border-light: #d1d1d1;
@@ -29,11 +26,18 @@ $global-max-width: 1440px;
   --color-input-border: rgba(107, 107, 107, 0.71);
   --color-overlay-backdrop: rgba(0, 0, 0, 0.3);
   --color-error: #fd5b4f;
+  --color-required: #ff8190;
+  --color-option-hover: #eeeeee;
   --color-icon: #686868;
   --color-icon-light: #e7e7e7;
   --color-border-grey: #d9d9d9;
   --color-border-medium: #cdcdcd;
   --color-nav-hover: #2a3d59;
+  --color-column-title: #42526e;
+  --color-user-story: #0038ff;
+  --color-technical-task: #1fd7c1;
+  --color-progress: #4589ff;
+  --color-progress-track: #f4f4f4;
 
   --font-size-xxs: 0.875rem;
   --font-size-xs: 1rem;
@@ -60,9 +64,11 @@ $global-max-width: 1440px;
   --spacing-40: 2.5rem;
   --spacing-48: 3rem;
 
+  --radius-xs: 0.5rem;
   --radius-s: 0.625rem;
   --radius-m: 1.25rem;
   --radius-l: 1.875rem;
+  --radius-card: 1.5rem;
   --radius-round: 50%;
 
   --shadow-soft: 0 4px 4px rgba(0, 0, 0, 0.1);
@@ -71,4 +77,7 @@ $global-max-width: 1440px;
   --shadow-subtle: 0 0 5px 3px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
   --shadow-icon: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+  --shadow-board-card: 0 0 10px 3px rgba(0, 0, 0, 0.08);
+  --shadow-empty-column: 0 0 4px rgba(0, 0, 0, 0.16);
+  --shadow-overlay: 0 0 4px rgba(0, 0, 0, 0.16);
 }

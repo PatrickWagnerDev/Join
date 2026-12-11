@@ -1,0 +1,21 @@
+<h2 id="category-heading" class="select-label">Category<span class="required-mark">*</span></h2>
+<section class="select-field">
+  <button type="button" class="select-trigger" [class.is-open]="isOpen()" [class.input-invalid]="hasError()"
+    aria-haspopup="listbox" [attr.aria-expanded]="isOpen()" aria-labelledby="category-heading category-value"
+    [attr.aria-invalid]="hasError()" [attr.aria-describedby]="hasError() ? 'category-error' : null" (click)="toggleList()">
+    <span id="category-value">{{ selectedLabel() }}</span>
+  </button>
+  <button type="button" class="arrow-button" tabindex="-1" aria-hidden="true" (click)="toggleList()">
+    <img class="select-arrow" src="assets/icons/arrow-dropdown.svg" alt="" />
+  </button>
+  @if (isOpen()) {
+    <ul class="select-panel" role="listbox">
+      @for (option of categoryOptions; track option.value) {
+        <li role="option" [attr.aria-selected]="value() === option.value">
+          <button type="button" class="select-option" (click)="selectCategory(option.value)">{{ option.label }}</button>
+        </li>
+      }
+    </ul>
+  }
+</section>
+<span id="category-error" class="error-message">{{ hasError() ? errors()[0]?.message : '' }}</span>

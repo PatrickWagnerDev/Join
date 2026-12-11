@@ -9,6 +9,12 @@ const VALID_MODEL: ContactFormModel = {
   phone: '+49170123456',
 };
 
+/**
+ * Validates one field of the contact form.
+ * @param field - Field to check.
+ * @param value - Value of the field.
+ * @returns Kinds of the errors.
+ */
 function getErrorKinds(field: keyof ContactFormModel, value: string): string[] {
   const MODEL_SIGNAL = signal({ ...VALID_MODEL, [field]: value });
   const TEST_FORM = TestBed.runInInjectionContext(() => form(MODEL_SIGNAL, contactSchema));

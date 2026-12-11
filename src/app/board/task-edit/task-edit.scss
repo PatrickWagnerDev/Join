@@ -1,0 +1,39 @@
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
+@use '../../../styles/overlay-dialog' as overlay;
+
+@include overlay.slide-keyframes;
+
+:host {
+  display: block;
+  width: min(32.8125rem, 100%);
+  margin: auto;
+}
+
+.task-edit {
+  @include overlay.slide-animation;
+  padding: var(--spacing-40);
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-overlay);
+}
+
+.edit-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-button {
+  @include close-button;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-option-hover);
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .task-edit {
+    padding: var(--spacing-16);
+  }
+}

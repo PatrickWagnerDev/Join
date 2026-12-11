@@ -1,0 +1,54 @@
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
+@use '../../../styles/overlay-dialog' as overlay;
+
+@include overlay.slide-keyframes;
+
+:host {
+  display: block;
+  width: min(69.75rem, 100%);
+  margin: auto;
+}
+
+.task-add {
+  @include overlay.slide-animation;
+  position: relative;
+  padding: 4rem 4.625rem;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-overlay);
+}
+
+.add-title {
+  @include page-title;
+  margin: 0 0 var(--spacing-48);
+}
+
+.close-button {
+  position: absolute;
+  top: 4rem;
+  right: var(--spacing-40);
+  @include close-button;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-option-hover);
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .task-add {
+    padding: var(--spacing-16);
+  }
+
+  .add-title {
+    margin-bottom: var(--spacing-24);
+    padding-right: var(--spacing-40);
+    font-size: var(--font-size-xxl);
+  }
+
+  .close-button {
+    top: var(--spacing-16);
+    right: var(--spacing-16);
+  }
+}

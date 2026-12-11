@@ -1,17 +1,40 @@
 <label class="form-field">
+  @if (labelText()) {
+    <span class="field-label">
+      {{ labelText() }}@if (isRequired()) {<span class="required-mark">*</span>}
+    </span>
+  }
   <span class="input-wrapper">
-    <input
-      class="form-input"
-      [class.has-icon]="iconSource()"
-      [type]="inputType()"
-      [placeholder]="placeholderText()"
-      [formField]="fieldTree()"
-      [class.input-invalid]="hasError()"
-      (blur)="convertToLowerCase()"
-    />
+    @if (isMultiline()) {
+      <textarea
+        class="form-input form-textarea"
+        [attr.aria-label]="labelText() || placeholderText()"
+        [attr.aria-required]="isRequired() || null"
+        [attr.aria-invalid]="hasError()"
+        [attr.aria-describedby]="hasError() ? errorId : null"
+        [placeholder]="placeholderText()"
+        [formField]="fieldTree()"
+        [class.input-invalid]="hasError()"
+      ></textarea>
+    } @else {
+      <input
+        class="form-input"
+        [attr.aria-label]="labelText() || placeholderText()"
+        [attr.aria-required]="isRequired() || null"
+        [attr.aria-invalid]="hasError()"
+        [attr.aria-describedby]="hasError() ? errorId : null"
+        [class.has-icon]="iconSource() || hasActionButton()"
+        [type]="inputType()"
+        [placeholder]="placeholderText()"
+        [formField]="fieldTree()"
+        [class.input-invalid]="hasError()"
+        (blur)="convertToLowerCase()"
+      />
+    }
     @if (iconSource()) {
       <img class="input-icon" [src]="iconSource()" alt="" />
     }
+    <ng-content />
   </span>
-  <span class="error-message">{{ errorText() }}</span>
+  <span [id]="errorId" class="error-message">{{ errorText() }}</span>
 </label>

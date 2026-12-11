@@ -1,0 +1,59 @@
+<label class="subtask-label" for="subtask-input">Subtasks</label>
+<section class="subtask-field" [class.is-active]="draftTitle()">
+  <input id="subtask-input" class="subtask-input" type="text" placeholder="Add new subtask" autocomplete="off"
+    [value]="draftTitle()" (input)="draftTitle.set(draftInput.value)" (keydown.enter)="addOnEnter($event)"
+    (keydown.escape)="clearDraftOnEscape($event)" #draftInput />
+  @if (draftTitle()) {
+    <menu class="action-icons">
+      <li>
+        <button type="button" class="icon-button" aria-label="Clear subtask input" (click)="draftTitle.set('')">
+          <img class="action-icon" src="assets/icons/clear-x.svg" alt="" />
+        </button>
+      </li>
+      <li class="divided-action">
+        <button type="button" class="icon-button" aria-label="Add subtask" (click)="addSubtask()">
+          <img class="action-icon" src="assets/icons/subtask-check.svg" alt="" />
+        </button>
+      </li>
+    </menu>
+  }
+</section>
+@if (value().length > 0) {
+  <ul class="subtask-list">
+    @for (subtask of value(); track $index) {
+      <li class="subtask-item" [class.is-editing]="editingIndex() === $index">
+        @if (editingIndex() === $index) {
+          <input class="edit-input" type="text" aria-label="Edit subtask" [value]="editTitle()"
+            (input)="editTitle.set(editInput.value)" (keydown.enter)="saveOnEnter($event)"
+            (keydown.escape)="cancelEditOnEscape($event)" #editInput />
+          <menu class="action-icons">
+            <li>
+              <button type="button" class="icon-button" aria-label="Delete subtask" (click)="deleteSubtask($index)">
+                <img class="action-icon" src="assets/icons/subtask-delete.svg" alt="" />
+              </button>
+            </li>
+            <li class="divided-action">
+              <button type="button" class="icon-button" aria-label="Save subtask" (click)="saveEdit()">
+                <img class="action-icon" src="assets/icons/subtask-check.svg" alt="" />
+              </button>
+            </li>
+          </menu>
+        } @else {
+          <span class="subtask-title" (dblclick)="startEdit($index)">{{ subtask.title }}</span>
+          <menu class="action-icons hover-actions">
+            <li>
+              <button type="button" class="icon-button" aria-label="Edit subtask" (click)="startEdit($index)">
+                <img class="action-icon" src="assets/icons/subtask-edit.svg" alt="" />
+              </button>
+            </li>
+            <li class="divided-action">
+              <button type="button" class="icon-button" aria-label="Delete subtask" (click)="deleteSubtask($index)">
+                <img class="action-icon" src="assets/icons/subtask-delete.svg" alt="" />
+              </button>
+            </li>
+          </menu>
+        }
+      </li>
+    }
+  </ul>
+}

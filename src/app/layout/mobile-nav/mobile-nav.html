@@ -1,7 +1,11 @@
 <nav class="mobile-nav">
   <span class="nav-tab"><span class="tab-icon summary-icon"></span>Summary</span>
-  <span class="nav-tab"><span class="tab-icon add-task-icon"></span>Add Tasks</span>
-  <span class="nav-tab"><span class="tab-icon board-icon"></span>Board</span>
+  <a class="nav-tab" routerLink="/add-task" routerLinkActive="is-active">
+    <span class="tab-icon add-task-icon"></span>Add Task
+  </a>
+  <a class="nav-tab" routerLink="/board" routerLinkActive="is-active">
+    <span class="tab-icon board-icon"></span>Board
+  </a>
   <a class="nav-tab" routerLink="/contacts" routerLinkActive="is-active">
     <span class="tab-icon contacts-icon"></span>Contacts
   </a>

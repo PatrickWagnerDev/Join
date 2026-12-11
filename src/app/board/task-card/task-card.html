@@ -1,0 +1,30 @@
+<article class="task-card">
+  <span class="category-label category-{{ task().category }}">{{ categoryLabel() }}</span>
+  <header class="task-text">
+    <h3 class="task-title">{{ task().title }}</h3>
+    @if (task().description) {
+      <p class="task-description">{{ task().description }}</p>
+    }
+  </header>
+  @if (task().subtasks.length > 0) {
+    <p class="subtask-progress" [title]="doneSubtaskCount() + ' of ' + task().subtasks.length + ' subtasks done'">
+      <span class="progress-bar" role="progressbar" aria-label="Subtask progress"
+        [attr.aria-valuenow]="doneSubtaskCount()" aria-valuemin="0" [attr.aria-valuemax]="task().subtasks.length">
+        <span class="progress-fill" [style.width.%]="progressPercent()"></span>
+      </span>
+      <span class="progress-text">{{ doneSubtaskCount() }}/{{ task().subtasks.length }} Subtasks</span>
+    </p>
+  }
+  <footer class="card-footer">
+    <ul class="assigned-avatars">
+      @for (contact of visibleContacts(); track contact.id) {
+        <li class="contact-avatar" [style.background-color]="contact.color">{{ getContactInitials(contact.name) }}</li>
+      }
+      @if (hiddenContactCount() > 0) {
+        <li class="contact-avatar more-contacts">+{{ hiddenContactCount() }}</li>
+      }
+    </ul>
+    <span class="priority-icon priority-{{ task().priority }}" role="img"
+      [attr.aria-label]="task().priority + ' priority'"></span>
+  </footer>
+</article>

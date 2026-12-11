@@ -1,9 +1,9 @@
-<section class="delete-dialog" role="alertdialog" aria-labelledby="delete-title"
-  [class.is-closing]="isClosing()" (animationend)="finishClosing()">
-  <h2 id="delete-title" class="dialog-title">Delete contact</h2>
+<section class="delete-dialog" cdkTrapFocus cdkTrapFocusAutoCapture role="alertdialog" aria-modal="true"
+  aria-labelledby="delete-title" [class.is-closing]="isClosing()" (animationend)="finishClosing()">
+  <h2 id="delete-title" class="dialog-title">{{ dialogTitle() }}</h2>
   <span class="dialog-divider"></span>
-  <p class="dialog-text">Do you really want to delete <strong>{{ contactToDelete().name }}</strong>?</p>
-  <p class="submit-error">{{ hasError() ? 'Contact could not be deleted' : '' }}</p>
+  <p class="dialog-text">Do you really want to delete <strong>{{ itemName() }}</strong>?</p>
+  <p class="submit-error" role="alert">{{ hasError() ? failureText() : '' }}</p>
   <footer class="form-actions">
     <button type="button" class="secondary-button" (click)="closeDialog()">
       Cancel
@@ -15,7 +15,7 @@
       <img class="button-icon" src="assets/icons/delete-white.svg" alt="" />
     </button>
   </footer>
-  <button type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
+  <button #closeButton type="button" class="close-button" aria-label="Close" (click)="closeDialog()">
     <img class="close-icon" src="assets/icons/close-dark.svg" alt="" />
   </button>
 </section>

@@ -1,0 +1,33 @@
+@if (isEditing()) {
+  <input #editInput class="edit-input" type="text" [attr.aria-label]="'New title for ' + subtask().title"
+    [value]="editTitle()" (input)="editTitle.set(editInput.value)" (keydown.enter)="saveEdit()"
+    (keydown.escape)="cancelEditOnEscape($event)" />
+} @else {
+  <span class="row-content"><ng-content /></span>
+}
+<menu class="row-actions">
+  @if (!isEditing()) {
+    <li>
+      <button #editButton type="button" class="icon-button" [attr.aria-label]="'Edit subtask ' + subtask().title"
+        (click)="startEdit()">
+        <img class="action-icon" src="assets/icons/subtask-edit.svg" alt="" />
+      </button>
+    </li>
+  }
+  <li>
+    <button type="button" class="icon-button" [attr.aria-label]="'Delete subtask ' + subtask().title"
+      [disabled]="isSaving()" (click)="deleteSubtask()">
+      <img class="action-icon" src="assets/icons/subtask-delete.svg" alt="" />
+    </button>
+  </li>
+  @if (isEditing()) {
+    <li>
+      <button type="button" class="icon-button" aria-label="Save subtask" [disabled]="isSaving()" (click)="saveEdit()">
+        <img class="action-icon" src="assets/icons/subtask-check.svg" alt="" />
+      </button>
+    </li>
+  }
+</menu>
+@if (saveErrorText()) {
+  <p class="row-error" role="alert">{{ saveErrorText() }}</p>
+}

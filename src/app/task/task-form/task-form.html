@@ -1,0 +1,59 @@
+<form class="task-form" [class.is-compact]="editedTask()" novalidate (submit)="submitTask($event)">
+  <section class="form-columns">
+    <fieldset class="form-column">
+      <app-form-field [fieldTree]="taskForm.title" labelText="Title" [isRequired]="true" placeholderText="Enter a title" />
+      <app-form-field [fieldTree]="taskForm.description" labelText="Description" placeholderText="Enter a Description"
+        [isMultiline]="true" />
+      <app-form-field [fieldTree]="taskForm.dueDate" labelText="Due date" [isRequired]="true" placeholderText="dd/mm/yyyy"
+        [hasActionButton]="true">
+        <button type="button" class="date-button" aria-label="Open calendar" (click)="openDatePicker(datePicker)">
+          <img class="date-icon" src="assets/icons/addtask-date.svg" alt="" />
+        </button>
+        <input #datePicker type="date" class="date-picker" tabindex="-1" aria-hidden="true" [min]="todayIso"
+          (change)="applyPickedDate(datePicker)" />
+      </app-form-field>
+    </fieldset>
+    <span class="column-divider"></span>
+    <fieldset class="form-column">
+      <section class="field-group">
+        <h2 class="group-label">Priority</h2>
+        <menu class="priority-options">
+          @for (option of priorityOptions; track option.value) {
+            <li class="priority-item">
+              <button type="button" class="priority-button priority-{{ option.value }}"
+                [class.is-selected]="taskModel().priority === option.value"
+                [attr.aria-pressed]="taskModel().priority === option.value" (click)="selectPriority(option.value)">
+                {{ option.label }}
+                <span class="priority-icon"></span>
+              </button>
+            </li>
+          }
+        </menu>
+      </section>
+      <app-contact-select [formField]="taskForm.assignedContactIds" />
+      <app-category-select [formField]="taskForm.category" />
+      <app-subtask-editor [formField]="taskForm.subtasks" />
+    </fieldset>
+  </section>
+  <footer class="form-footer">
+    <p class="required-hint"><span class="required-mark">*</span>This field is required</p>
+    <p class="submit-error">{{ saveErrorText() }}</p>
+    <menu class="form-actions">
+      @if (!editedTask()) {
+        <li>
+          <button type="button" class="secondary-button" (click)="discardForm()">
+            {{ isCancelable() ? 'Cancel' : 'Clear' }}
+            <img class="button-icon icon-default" src="assets/icons/clear-x.svg" alt="" />
+            <img class="button-icon icon-hover" src="assets/icons/clear-x-hover.svg" alt="" />
+          </button>
+        </li>
+      }
+      <li>
+        <button type="submit" class="primary-button" [disabled]="isSaving() || taskForm().submitting()">
+          {{ submitLabel() }}
+          <img class="button-icon" src="assets/icons/check-create-white.svg" alt="" />
+        </button>
+      </li>
+    </menu>
+  </footer>
+</form>
