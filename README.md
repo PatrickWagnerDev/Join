@@ -130,7 +130,7 @@ Row Level Security is enabled on all tables. Since Join is a demo project, all u
 
 The database contains 12 dummy contacts. Their email addresses use the reserved domain `join-demo.test` and their phone numbers are intentionally invalid, so no real person can be contacted.
 
-It also contains 8 dummy tasks, two per status, with 18 subtasks and assigned contacts.
+It also contains 7 dummy tasks across all four statuses, with 15 subtasks and assigned contacts.
 
 ## About
 
