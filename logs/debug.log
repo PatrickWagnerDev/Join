@@ -624,3 +624,9 @@
 - board.ts, board.html: drop lists sort horizontally up to 74.375rem, where the cards of a column are in one row (BreakpointObserver)
 - tasks.ts: changeStatus moves the task in the local list right away and only puts it back if saving fails; new helper placeTask
 - tasks.spec.ts: 3 tests for moving before saving has finished, putting back on error and unknown task
+
+2026-12-11 - Review feedback drag and drop (E4.5)
+- board.ts: board host is registered as CdkScrollable, so the page scrolls while a task is dragged near the top or bottom edge
+- drop-position.ts: getDropPosition also gets the tasks hidden by the search and places a task right after the shown task above (or right before the first shown task), new helper findFullIndex
+- board.ts: new allTasksByStatus without search filter, moveTask passes both lists
+- drop-position.spec.ts: 6 tests for tasks hidden by the search
