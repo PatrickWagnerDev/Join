@@ -19,7 +19,7 @@
   }
 </section>
 @if (value().length > 0) {
-  <ul class="subtask-list">
+  <ul class="subtask-list" #subtaskList>
     @for (subtask of value(); track $index) {
       <li class="subtask-item" [class.is-editing]="editingIndex() === $index">
         @if (editingIndex() === $index) {
