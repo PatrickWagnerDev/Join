@@ -90,6 +90,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  @include scroll-list(2rem, 0.125rem);
 }
 
 .subtask-item {

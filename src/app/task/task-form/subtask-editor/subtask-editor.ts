@@ -1,4 +1,4 @@
-import { Component, ElementRef, effect, model, signal, viewChild } from '@angular/core';
+import { afterNextRender, Component, ElementRef, effect, inject, Injector, model, signal, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { SubtaskDraft } from '../../../shared/validators/task-validators';
 
@@ -13,6 +13,8 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
   readonly editingIndex = signal<number | null>(null);
   readonly editTitle = signal('');
   private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
+  private readonly subtaskList = viewChild<ElementRef<HTMLUListElement>>('subtaskList');
+  private readonly injector = inject(Injector);
 
   /** Moves the focus into the edit field when editing starts. */
   constructor() {
@@ -25,6 +27,12 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     if (!NEW_TITLE) return;
     this.value.update((subtasks) => [...subtasks, { title: NEW_TITLE, done: false }]);
     this.draftTitle.set('');
+    afterNextRender(() => this.scrollListToEnd(), { injector: this.injector });
+  }
+
+  private scrollListToEnd(): void {
+    const LIST_ELEMENT = this.subtaskList()?.nativeElement;
+    if (LIST_ELEMENT) LIST_ELEMENT.scrollTop = LIST_ELEMENT.scrollHeight;
   }
 
   /**
