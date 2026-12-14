@@ -124,11 +124,11 @@
 }
 
 .assigned-list {
-  @include scroll-list(3.5rem, var(--spacing-4));
+  @include scroll-list(3.5rem, var(--spacing-4), 3.5);
 }
 
 .subtask-list {
-  @include scroll-list(2rem, var(--spacing-4));
+  @include scroll-list(2.25rem, var(--spacing-4));
 }
 
 .assigned-contact {
