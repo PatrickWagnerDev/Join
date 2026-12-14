@@ -1,0 +1,85 @@
+@use '../../../styles/mixins' as *;
+@use '../../../styles/breakpoints' as *;
+
+:host {
+  position: relative;
+  display: none;
+}
+
+.move-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: unset;
+  border-radius: var(--radius-round);
+  background: none;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-option-hover);
+  }
+}
+
+.move-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.move-panel {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--spacing-4));
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 10rem;
+  padding: var(--spacing-8);
+  border-radius: var(--radius-s) 0 var(--radius-s) var(--radius-s);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-hover);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+.move-heading {
+  margin: 0;
+  padding: var(--spacing-4) var(--spacing-8);
+  color: var(--color-icon-muted);
+}
+
+.move-options {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.move-option {
+  width: 100%;
+  padding: var(--spacing-8);
+  border: unset;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-nav-hover);
+  }
+}
+
+@media (max-width: $global-tablet-breakpoint) {
+  :host {
+    display: block;
+  }
+}

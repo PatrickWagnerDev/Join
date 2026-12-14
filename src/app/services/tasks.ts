@@ -79,6 +79,10 @@ export class Tasks {
     return !MOVE_ERROR;
   }
 
+  async moveToColumnEnd(taskId: number, newStatus: TaskStatus): Promise<boolean> {
+    return this.changeStatus(taskId, newStatus, this.nextPosition(newStatus));
+  }
+
   /**
    * Sets the status and position of a task in the local list.
    * @param taskId - Id of the task.

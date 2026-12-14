@@ -1,0 +1,16 @@
+<button type="button" class="move-button" aria-label="Move task" aria-haspopup="menu"
+  [attr.aria-expanded]="isOpen()" (click)="toggleList()">
+  <img class="move-icon" src="assets/icons/move-task.svg" alt="" />
+</button>
+@if (isOpen()) {
+  <section class="move-panel">
+    <p class="move-heading">Move to</p>
+    <menu class="move-options">
+      @for (status of targetStatuses(); track status) {
+        <li>
+          <button type="button" class="move-option" (click)="selectStatus(status)">{{ statusLabels[status] }}</button>
+        </li>
+      }
+    </menu>
+  </section>
+}
