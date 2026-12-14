@@ -72,7 +72,7 @@ describe('Board', () => {
     const BOARD_ELEMENT: HTMLElement = createBoard(true).nativeElement;
     const NAVIGATE_SPY = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     BOARD_ELEMENT.querySelectorAll<HTMLButtonElement>('.column-add-button')[1].click();
-    expect(NAVIGATE_SPY).toHaveBeenCalledWith(['/add-task']);
+    expect(NAVIGATE_SPY).toHaveBeenCalledWith(['/add-task'], { queryParams: { status: 'in-progress' } });
     expect(TestBed.inject(Overlays).activeOverlay()).toBeNull();
   });
 });
