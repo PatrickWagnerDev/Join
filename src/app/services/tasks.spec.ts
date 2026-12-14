@@ -174,6 +174,14 @@ describe('Tasks', () => {
     expect(TASK_SERVICE.allTasks()[0]).toMatchObject({ status: 'todo', position: 2 });
   });
 
+  it('moves a task to the end of another column', async () => {
+    const { TASK_SERVICE } = setupService();
+    await TASK_SERVICE.loadTasks();
+    await TASK_SERVICE.changeStatus(2, 'done', 4);
+    expect(await TASK_SERVICE.moveToColumnEnd(1, 'done')).toBe(true);
+    expect(TASK_SERVICE.allTasks().find((task) => task.id === 1)).toMatchObject({ status: 'done', position: 5 });
+  });
+
   it('returns false when the task to move is unknown', async () => {
     const { TASK_SERVICE } = setupService();
     expect(await TASK_SERVICE.changeStatus(99, 'done', 1)).toBe(false);

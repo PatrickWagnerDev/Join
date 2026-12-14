@@ -30,7 +30,8 @@
             @for (task of tasksByStatus()[column.status]; track task.id) {
               <li class="column-task" cdkDrag [cdkDragData]="task" [cdkDragStartDelay]="dragStartDelays">
                 <app-task-card [task]="task" role="button" tabindex="0" [attr.aria-label]="'Open task ' + task.title"
-                  (click)="openTaskDetail(task.id)" (keydown.enter)="openTaskDetail(task.id)" />              </li>
+                  (click)="openTaskDetail(task.id)" (keydown.enter)="openTaskDetail(task.id)"
+                  (moveRequested)="moveTaskTo(task.id, $event)" />              </li>
             } @empty {
               <li class="empty-column">No tasks {{ column.title }}</li>
             }

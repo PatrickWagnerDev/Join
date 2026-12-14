@@ -170,6 +170,11 @@ export class Board {
     if (!IS_SAVED) this.toastsService.showToast('Task could not be moved');
   }
 
+  protected async moveTaskTo(taskId: number, newStatus: TaskStatus): Promise<void> {
+    const IS_SAVED = await this.tasksService.moveToColumnEnd(taskId, newStatus);
+    if (!IS_SAVED) this.toastsService.showToast('Task could not be moved');
+  }
+
   /**
    * Opens the add task overlay with the status of the clicked column.
    * @param status - Status the new task should get.
