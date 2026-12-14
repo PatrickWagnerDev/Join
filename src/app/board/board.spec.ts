@@ -1,7 +1,11 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { of } from 'rxjs';
 import { TaskData } from '../models/task-data';
 import { Contacts } from '../services/contacts';
+import { Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
 import { Board } from './board';
 
@@ -20,13 +24,18 @@ const TEST_TASK: TaskData = {
 
 /**
  * Creates the board with one task and mocked services.
+ * @param isMobile - Whether the screen counts as mobile.
  * @returns The fixture.
  */
-function createBoard() {
+function createBoard(isMobile = false) {
   TestBed.configureTestingModule({
     providers: [
       { provide: Tasks, useValue: { allTasks: signal([TEST_TASK]), loadTasks: vi.fn() } },
       { provide: Contacts, useValue: { allContacts: signal([]), loadContacts: vi.fn() } },
+      {
+        provide: BreakpointObserver,
+        useValue: { observe: () => of({ matches: false, breakpoints: {} }), isMatched: () => isMobile },
+      },
     ],
   });
   const BOARD_FIXTURE = TestBed.createComponent(Board);
@@ -49,5 +58,21 @@ describe('Board', () => {
     SEARCH_INPUT.dispatchEvent(new Event('input'));
     BOARD_FIXTURE.detectChanges();
     expect(BOARD_FIXTURE.nativeElement.textContent).toContain('No results found');
+  });
+
+  it('opens the add task overlay on larger screens', () => {
+    const BOARD_ELEMENT: HTMLElement = createBoard().nativeElement;
+    const NAVIGATE_SPY = vi.spyOn(TestBed.inject(Router), 'navigate');
+    BOARD_ELEMENT.querySelectorAll<HTMLButtonElement>('.column-add-button')[1].click();
+    expect(TestBed.inject(Overlays).activeOverlay()).toEqual({ kind: 'add-task', status: 'in-progress' });
+    expect(NAVIGATE_SPY).not.toHaveBeenCalled();
+  });
+
+  it('links to the add task page on mobile', () => {
+    const BOARD_ELEMENT: HTMLElement = createBoard(true).nativeElement;
+    const NAVIGATE_SPY = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    BOARD_ELEMENT.querySelectorAll<HTMLButtonElement>('.column-add-button')[1].click();
+    expect(NAVIGATE_SPY).toHaveBeenCalledWith(['/add-task'], { queryParams: { status: 'in-progress' } });
+    expect(TestBed.inject(Overlays).activeOverlay()).toBeNull();
   });
 });

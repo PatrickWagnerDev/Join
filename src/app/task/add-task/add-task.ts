@@ -1,11 +1,24 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { NewTaskData } from '../../models/task-data';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { map } from 'rxjs';
+import { NewTaskData, TaskStatus } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 import { Toasts } from '../../services/toasts';
 import { Saver } from '../../shared/saver';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../task-form/task-form';
+
+const PRESET_STATUSES: TaskStatus[] = ['todo', 'in-progress', 'await-feedback'];
+
+/**
+ * Turns the status from the address into a column status.
+ * @param rawStatus - Value of the status query parameter.
+ * @returns The matching status, or todo for a missing or unknown value.
+ */
+function toPresetStatus(rawStatus: string | null): TaskStatus {
+  return PRESET_STATUSES.find((status) => status === rawStatus) ?? 'todo';
+}
 
 @Component({
   host: { class: 'page-scroll' },
@@ -21,6 +34,11 @@ export class AddTask {
   private readonly saver = new Saver(TASK_ERROR_MESSAGES['saveFailed']);
   readonly isSaving = this.saver.isSaving;
   readonly saveErrorText = this.saver.errorText;
+  readonly presetStatus = toSignal(
+    inject(ActivatedRoute).queryParamMap
+      .pipe(map((queryParams) => toPresetStatus(queryParams.get('status')))),
+    { requireSync: true },
+  );
 
   /** Loads the tasks, which the position of a new task depends on. */
   constructor() {

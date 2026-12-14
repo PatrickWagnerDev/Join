@@ -1,5 +1,8 @@
 <article class="task-card">
-  <span class="category-label category-{{ task().category }}">{{ categoryLabel() }}</span>
+  <header class="card-header">
+    <span class="category-label category-{{ task().category }}">{{ categoryLabel() }}</span>
+    <app-move-menu [currentStatus]="task().status" (statusSelected)="moveRequested.emit($event)" />
+  </header>
   <header class="task-text">
     <h3 class="task-title">{{ task().title }}</h3>
     @if (task().description) {

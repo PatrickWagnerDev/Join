@@ -22,8 +22,14 @@
   }
 }
 
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
 .category-label {
-  align-self: flex-start;
   padding: var(--spacing-4) var(--spacing-16);
   border-radius: var(--radius-xs);
   color: var(--color-white);
@@ -75,8 +81,8 @@
 
 .progress-bar {
   display: block;
-  flex-shrink: 0;
-  width: 6.875rem;
+  flex: 0 1 6.875rem;
+  min-width: 0;
   height: 0.5rem;
   overflow: hidden;
   border-radius: var(--radius-xs);
