@@ -26,6 +26,11 @@ $transition-duration: 100ms;
   line-height: var(--line-height-default);
 }
 
+@mixin scroll-list($item-height, $gap, $visible-items: 3) {
+  max-height: calc(#{$visible-items} * #{$item-height} + #{$visible-items - 1} * #{$gap});
+  overflow-y: auto;
+}
+
 @mixin avatar($size) {
   display: flex;
   flex-shrink: 0;

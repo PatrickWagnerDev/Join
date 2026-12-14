@@ -123,6 +123,14 @@
   list-style: none;
 }
 
+.assigned-list {
+  @include scroll-list(3.5rem, var(--spacing-4));
+}
+
+.subtask-list {
+  @include scroll-list(2rem, var(--spacing-4));
+}
+
 .assigned-contact {
   display: flex;
   align-items: center;

@@ -87,11 +87,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  max-height: 6.25rem;
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
+  @include scroll-list(2rem, 0.125rem);
 }
 
 .subtask-item {
