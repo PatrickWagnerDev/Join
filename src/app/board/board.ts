@@ -187,7 +187,7 @@ export class Board {
    */
   protected openAddTask(status: TaskStatus): void {
     if (this.breakpointObserver.isMatched(MOBILE_LAYOUT_QUERY)) {
-      this.router.navigate(['/add-task']);
+      this.router.navigate(['/add-task'], { queryParams: { status } });
       return;
     }
     this.overlaysService.openOverlay({ kind: 'add-task', status });
