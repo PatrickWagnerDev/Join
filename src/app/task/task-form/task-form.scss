@@ -55,9 +55,13 @@
   margin: 0;
 }
 
+.priority-group {
+  container-type: inline-size;
+}
+
 .priority-options {
   display: flex;
-  gap: var(--spacing-16);
+  gap: clamp(var(--spacing-4), 4cqi, var(--spacing-16));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -73,16 +77,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-8);
+  gap: clamp(var(--spacing-4), 2cqi, var(--spacing-8));
   width: 100%;
-  padding: var(--spacing-16) var(--spacing-10);
+  padding: var(--spacing-16) clamp(var(--spacing-4), 2.5cqi, var(--spacing-10));
   border: unset;
   border-radius: var(--radius-s);
   background-color: var(--color-white);
   box-shadow: var(--shadow-surface);
   color: var(--color-black);
   font: inherit;
-  font-size: var(--font-size-s);
+  font-size: clamp(var(--font-size-xxs), 4cqi, var(--font-size-s));
   line-height: var(--line-height-default);
   cursor: pointer;
   @include transition((background-color, box-shadow));
@@ -95,13 +99,13 @@
     background-color: var(--priority-color);
     box-shadow: none;
     color: var(--color-white);
-    font-size: var(--font-size-m);
+    font-size: clamp(var(--font-size-xxs), 5cqi, var(--font-size-m));
     font-weight: var(--font-weight-bold);
   }
 }
 
 .priority-icon {
-  @include priority-icon(1.25rem, 0.9375rem);
+  @include priority-icon(clamp(1rem, 5cqi, 1.25rem), 0.9375rem);
   flex-shrink: 0;
 }
 
