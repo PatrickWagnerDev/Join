@@ -5,6 +5,7 @@ import {
   Component, DestroyRef, ElementRef, computed, inject, signal, viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import { map } from 'rxjs';
 import { Contacts } from '../services/contacts';
 import { DetailFocus, OverlayState, Overlays } from '../services/overlays';
@@ -37,6 +38,8 @@ const DRAG_START_DELAYS = { touch: 300, mouse: 0 };
 
 const TABLET_LAYOUT_QUERY = '(max-width: 74.375rem)';
 
+const MOBILE_LAYOUT_QUERY = '(max-width: 64rem)';
+
 @Component({
   host: { class: 'page-scroll' },
   hostDirectives: [CdkScrollable],
@@ -50,10 +53,12 @@ export class Board {
   private readonly contactsService = inject(Contacts);
   private readonly overlaysService = inject(Overlays);
   private readonly toastsService = inject(Toasts);
+  private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly router = inject(Router);
   protected readonly boardColumns = BOARD_COLUMNS;
   protected readonly dragStartDelays = DRAG_START_DELAYS;
   protected readonly listOrientation = toSignal(
-    inject(BreakpointObserver).observe(TABLET_LAYOUT_QUERY)
+    this.breakpointObserver.observe(TABLET_LAYOUT_QUERY)
       .pipe(map((breakpointState) => (breakpointState.matches ? 'horizontal' : 'vertical'))),
     { initialValue: 'vertical' as const },
   );
@@ -176,10 +181,15 @@ export class Board {
   }
 
   /**
-   * Opens the add task overlay with the status of the clicked column.
+   * Opens the add task overlay with the status of the clicked column,
+   * or links to the add task page on mobile.
    * @param status - Status the new task should get.
    */
   protected openAddTask(status: TaskStatus): void {
+    if (this.breakpointObserver.isMatched(MOBILE_LAYOUT_QUERY)) {
+      this.router.navigate(['/add-task']);
+      return;
+    }
     this.overlaysService.openOverlay({ kind: 'add-task', status });
   }
 
