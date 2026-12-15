@@ -1,0 +1,26 @@
+@use '../../../styles/mixins' as *;
+
+.legal-links {
+  display: flex;
+  gap: var(--spacing-32);
+  justify-content: center;
+}
+
+.legal-link {
+  color: var(--color-icon-muted);
+  font-size: var(--font-size-xs);
+  @include transition(color);
+
+  &:hover {
+    color: var(--color-button-hover);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.is-light .legal-link {
+  color: var(--color-white);
+
+  &:hover {
+    color: var(--color-white);
+  }
+}
