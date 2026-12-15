@@ -3,6 +3,13 @@
     <h1 class="page-title">Join 360</h1>
     <p class="page-subtitle">Key Metrics at a Glance</p>
   </header>
+  <p class="user-greeting">
+    @if (currentUser()?.name; as userName) {
+      {{ greetingText }}, <strong class="greeting-name">{{ userName }}</strong>
+    } @else {
+      {{ greetingText }}!
+    }
+  </p>
   <nav class="summary-tiles" aria-label="Task summary">
     <a class="summary-tile half-tile" routerLink="/board">
       <span class="tile-icon todo-icon"></span>

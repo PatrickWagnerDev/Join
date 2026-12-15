@@ -2,15 +2,16 @@
 @use '../../styles/mixins' as *;
 
 .summary-page {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, 5.5dvh, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5.5dvh, 3.5rem) 5rem;
   box-sizing: border-box;
   max-width: 75.5rem;
   padding: var(--page-padding-top) 6rem clamp(1rem, 4dvh, 3rem) var(--page-padding-left);
 }
 
 .summary-header {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 1.875rem;
@@ -28,7 +29,24 @@
   line-height: var(--line-height-default);
 }
 
+.user-greeting {
+  grid-area: 2 / 2;
+  align-self: center;
+  color: var(--color-primary);
+  font-size: var(--font-size-xxl);
+  line-height: var(--line-height-default);
+  overflow-wrap: anywhere;
+}
+
+.greeting-name {
+  display: block;
+  color: var(--color-button-hover);
+  font-size: 4rem;
+  font-weight: var(--font-weight-bold);
+}
+
 .summary-tiles {
+  grid-area: 2 / 1;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(1rem, 2.7dvh, 1.75rem);
@@ -141,6 +159,39 @@
   font-weight: var(--font-weight-bold);
 }
 
+@media (max-width: 87rem) {
+  .summary-page {
+    column-gap: 2.5rem;
+  }
+
+  .user-greeting {
+    font-size: var(--font-size-l);
+  }
+
+  .greeting-name {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (max-width: $global-tablet-breakpoint) {
+  .summary-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-greeting {
+    grid-area: 2 / 1;
+  }
+
+  .greeting-name {
+    display: inline;
+    font-size: inherit;
+  }
+
+  .summary-tiles {
+    grid-area: 3 / 1;
+  }
+}
+
 @media (max-width: $global-mobile-breakpoint) {
   .summary-page {
     gap: var(--spacing-40);
@@ -172,7 +223,12 @@
     }
   }
 
+  .user-greeting {
+    display: none;
+  }
+
   .summary-tiles {
+    grid-area: auto;
     gap: var(--spacing-24) clamp(0.5rem, 5.5vw, 1.5rem);
   }
 
