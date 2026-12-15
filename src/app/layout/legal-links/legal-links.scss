@@ -7,9 +7,20 @@
 }
 
 .legal-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   color: var(--color-icon-muted);
   font-size: var(--font-size-xs);
   @include transition(color);
+
+  &::after {
+    height: 0;
+    overflow: hidden;
+    content: attr(data-text);
+    font-weight: var(--font-weight-bold);
+    visibility: hidden;
+  }
 
   &:hover {
     color: var(--color-button-hover);
