@@ -1,0 +1,10 @@
+<button type="button" class="avatar-button" aria-label="User menu" aria-haspopup="menu"
+  [attr.aria-expanded]="isOpen()" (click)="toggleList()">{{ initials() }}</button>
+@if (isOpen()) {
+  <nav class="user-panel" aria-label="User menu">
+    <a class="menu-item help-item" routerLink="/help" (click)="closeList()">Help</a>
+    <button type="button" class="menu-item">Legal Notice</button>
+    <button type="button" class="menu-item">Privacy Policy</button>
+    <button type="button" class="menu-item" (click)="logOut()">Log out</button>
+  </nav>
+}

@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Auth } from './auth';
 import { Contacts } from './contacts';
+import { GuestStorage } from './guest-storage';
 import { Supabase } from './supabase';
 
 const TEST_USER = { id: 'user-1', email: 'zoe.weber@join-demo.test', user_metadata: { name: 'Zoe Weber', color: '#FF7A00' } };
@@ -35,6 +36,8 @@ function setupService(error: object | null = null, session: object | null = null
 }
 
 describe('Auth', () => {
+  beforeEach(() => localStorage.clear());
+
   it('starts without a user', () => {
     const { service } = setupService();
     expect(service.isLoggedIn()).toBe(false);
@@ -93,5 +96,56 @@ describe('Auth', () => {
     await service.signIn('zoe.weber@join-demo.test', 'testtest');
     await service.signOut();
     expect(service.isLoggedIn()).toBe(false);
+  });
+
+  it('logs in as guest without a name and ends a real session', async () => {
+    const { service, authMock } = setupService();
+    await service.signInAsGuest();
+    expect(authMock.signOut).toHaveBeenCalled();
+    expect(service.isLoggedIn()).toBe(true);
+    expect(service.currentUser()?.name).toBe('');
+    expect(TestBed.inject(GuestStorage).isActive()).toBe(true);
+  });
+
+  it('clears old guest data at every guest login', async () => {
+    const { service } = setupService();
+    const GUEST_STORAGE = TestBed.inject(GuestStorage);
+    GUEST_STORAGE.save('contacts', [{ id: -1 }]);
+    await service.signInAsGuest();
+    expect(GUEST_STORAGE.load('contacts')).toBeNull();
+  });
+
+  it('deletes the guest data and the user on logout', async () => {
+    const { service } = setupService();
+    const GUEST_STORAGE = TestBed.inject(GuestStorage);
+    await service.signInAsGuest();
+    GUEST_STORAGE.save('tasks', [{ id: -2 }]);
+    await service.signOut();
+    expect(service.isLoggedIn()).toBe(false);
+    expect(GUEST_STORAGE.isActive()).toBe(false);
+    expect(GUEST_STORAGE.load('tasks')).toBeNull();
+  });
+
+  it('keeps the guest logged in after a reload', async () => {
+    localStorage.setItem('join-guest-active', 'true');
+    const { service } = setupService();
+    await service.restoreSession();
+    expect(service.currentUser()?.id).toBe('guest');
+  });
+
+  it('prefers a real session over a saved guest', async () => {
+    localStorage.setItem('join-guest-active', 'true');
+    const { service } = setupService(null, { user: TEST_USER });
+    await service.restoreSession();
+    expect(service.currentUser()?.id).toBe('user-1');
+    expect(TestBed.inject(GuestStorage).isActive()).toBe(false);
+  });
+
+  it('ends the guest session when a real login starts', async () => {
+    const { service } = setupService();
+    await service.signInAsGuest();
+    await service.signIn('zoe.weber@join-demo.test', 'secret1');
+    expect(TestBed.inject(GuestStorage).isActive()).toBe(false);
+    expect(service.currentUser()?.id).toBe('user-1');
   });
 });

@@ -3,14 +3,17 @@ import { User } from '@supabase/supabase-js';
 import { UserData } from '../models/user-data';
 import { pickAvatarColor } from '../shared/avatar-colors';
 import { Contacts } from './contacts';
+import { GuestStorage } from './guest-storage';
 import { Supabase } from './supabase';
 
 const DEFAULT_PHONE = '+491';
+const GUEST_USER: UserData = { id: 'guest', name: '', email: '', color: '#A8A8A8' };
 
 @Service()
 export class Auth {
   private readonly database = inject(Supabase).client;
   private readonly contacts = inject(Contacts);
+  private readonly guest = inject(GuestStorage);
   private sessionRestore?: Promise<void>;
   readonly currentUser = signal<UserData | null>(null);
   readonly isLoggedIn = computed(() => this.currentUser() !== null);
@@ -21,7 +24,9 @@ export class Auth {
    */
   restoreSession(): Promise<void> {
     this.sessionRestore ??= this.database.auth.getSession().then(({ data: SESSION_DATA }) => {
-      this.currentUser.set(this.toUser(SESSION_DATA.session?.user ?? null));
+      const SESSION_USER = this.toUser(SESSION_DATA.session?.user ?? null);
+      if (SESSION_USER) this.guest.stop();
+      this.currentUser.set(SESSION_USER ?? (this.guest.isActive() ? GUEST_USER : null));
     });
     return this.sessionRestore;
   }
@@ -33,6 +38,7 @@ export class Auth {
    * @returns True if the login succeeded.
    */
   async signIn(email: string, password: string): Promise<boolean> {
+    this.leaveGuest();
     const { data: LOGIN_DATA, error: LOGIN_ERROR } = await this.database.auth
       .signInWithPassword({ email, password });
     if (LOGIN_ERROR) return false;
@@ -48,6 +54,7 @@ export class Auth {
    * @returns True if the account and the contact were created.
    */
   async signUp(name: string, email: string, password: string): Promise<boolean> {
+    this.leaveGuest();
     if (!(await this.contacts.loadContacts())) return false;
     const OWN_CONTACT = this.contacts.allContacts().find((contact) => contact.email === email);
     const COLOR = OWN_CONTACT?.color ?? pickAvatarColor();
@@ -59,9 +66,27 @@ export class Auth {
     return (await this.contacts.createContact({ name, email, phone: DEFAULT_PHONE, color: COLOR })) !== null;
   }
 
-  /** Logs the current user out and clears the user. */
+  /**
+   * Logs in as guest: all data comes from Supabase, changes stay local.
+   * @returns Promise that resolves when the guest is logged in.
+   */
+  async signInAsGuest(): Promise<void> {
+    await this.database.auth.signOut();
+    this.guest.start();
+    this.currentUser.set(GUEST_USER);
+  }
+
+  /** Logs the current user or guest out and clears the user. */
   async signOut(): Promise<void> {
     await this.database.auth.signOut();
+    this.guest.stop();
+    this.currentUser.set(null);
+  }
+
+  /** Ends a running guest session before a real login or sign up starts. */
+  private leaveGuest(): void {
+    if (!this.guest.isActive()) return;
+    this.guest.stop();
     this.currentUser.set(null);
   }
 
