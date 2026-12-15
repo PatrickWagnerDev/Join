@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { FieldTree, FormField as FormFieldDirective } from '@angular/forms/signals';
 
 let fieldCount = 0;
@@ -20,6 +20,7 @@ export class FormField {
   isRequired = input(false);
   isMultiline = input(false);
   hasActionButton = input(false);
+  isPasswordShown = signal(false);
   protected readonly errorId = `field-error-${++fieldCount}`;
 
   /**
@@ -45,5 +46,34 @@ export class FormField {
     if (!this.lowerCaseValue()) return;
     const FIELD_VALUE = this.fieldTree()().value;
     FIELD_VALUE.set(FIELD_VALUE().toLowerCase());
+  }
+
+  /**
+   * Checks whether the field is a password field.
+   * @returns True if the input type is password.
+   */
+  isPasswordField(): boolean {
+    return this.inputType() === 'password';
+  }
+
+  /**
+   * Checks whether the field has at least one character.
+   * @returns True if the value is not empty.
+   */
+  hasValue(): boolean {
+    return this.fieldTree()().value().length > 0;
+  }
+
+  /**
+   * Gets the type for the input element.
+   * @returns The text type while the password is shown, otherwise the given type.
+   */
+  currentType(): string {
+    return this.isPasswordField() && this.isPasswordShown() ? 'text' : this.inputType();
+  }
+
+  /** Switches between hidden and visible password. */
+  togglePassword(): void {
+    this.isPasswordShown.update((isShown) => !isShown);
   }
 }
