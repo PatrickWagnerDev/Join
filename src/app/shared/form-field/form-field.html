@@ -25,6 +25,7 @@
         [attr.aria-describedby]="hasError() ? errorId : null"
         [class.has-icon]="iconSource() || hasActionButton()"
         [type]="inputType()"
+        [attr.autocomplete]="autoComplete() || null"
         [placeholder]="placeholderText()"
         [formField]="fieldTree()"
         [class.input-invalid]="hasError()"

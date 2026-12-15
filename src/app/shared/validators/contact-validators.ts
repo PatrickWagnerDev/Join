@@ -23,6 +23,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   passwordTooShort: 'Password must have at least 6 characters',
   passwordMismatch: 'Passwords do not match',
   privacyRequired: 'Please accept the privacy policy',
+  signUpFailed: 'Sign up failed. This email may already be registered.',
 };
 
 /**
