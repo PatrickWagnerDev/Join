@@ -61,7 +61,7 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  @include transition(background-color, color);
+  @include transition((background-color, color));
 
   &:hover,
   &:focus-visible {
