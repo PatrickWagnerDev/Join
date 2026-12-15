@@ -23,7 +23,6 @@
   line-height: var(--line-height-default);
   text-align: left;
   cursor: pointer;
-  @include transition(background-color);
 
   &:hover {
     background-color: var(--color-option-hover);

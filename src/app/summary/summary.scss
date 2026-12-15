@@ -105,6 +105,7 @@
   height: 4.3125rem;
   border-radius: var(--radius-round);
   background-color: var(--badge-color);
+  @include transition(background-color);
 
   &::before {
     width: 50%;
@@ -112,6 +113,7 @@
     background-color: var(--glyph-color);
     mask: var(--tile-glyph) center / contain no-repeat;
     content: '';
+    @include transition(background-color);
   }
 }
 
@@ -141,6 +143,7 @@
   color: var(--value-color);
   font-size: 4rem;
   font-weight: var(--font-weight-semibold);
+  @include transition(color);
 }
 
 .tile-deadline {
