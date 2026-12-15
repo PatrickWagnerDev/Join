@@ -23,6 +23,27 @@ function createField() {
   return { HOST_FIXTURE, INPUT_ELEMENT };
 }
 
+@Component({
+  imports: [FormField],
+  template: `<app-form-field [fieldTree]="passwordForm.password" placeholderText="Password" inputType="password" iconSource="assets/icons/lock.svg" />`,
+})
+class PasswordHost {
+  readonly passwordModel = signal({ password: '' });
+  readonly passwordForm = form(this.passwordModel);
+}
+
+/**
+ * Creates a password field with the given value.
+ * @param value - The password to start with.
+ * @returns The fixture and the host element.
+ */
+function createPasswordField(value: string) {
+  const HOST_FIXTURE = TestBed.createComponent(PasswordHost);
+  HOST_FIXTURE.componentInstance.passwordModel.set({ password: value });
+  HOST_FIXTURE.detectChanges();
+  return { HOST_FIXTURE, HOST_ELEMENT: HOST_FIXTURE.nativeElement as HTMLElement };
+}
+
 describe('FormField', () => {
   it('uses the placeholder as the accessible name', () => {
     const { INPUT_ELEMENT } = createField();
@@ -44,5 +65,36 @@ describe('FormField', () => {
     HOST_FIXTURE.componentInstance.nameModel.set({ name: 'ABC' });
     INPUT_ELEMENT.dispatchEvent(new Event('blur'));
     expect(HOST_FIXTURE.componentInstance.nameModel().name).toBe('abc');
+  });
+
+  it('shows the lock icon and no toggle button while the password is empty', () => {
+    const { HOST_ELEMENT } = createPasswordField('');
+    expect(HOST_ELEMENT.querySelector('.input-icon')?.getAttribute('src')).toContain('lock.svg');
+    expect(HOST_ELEMENT.querySelector('.password-toggle')).toBeNull();
+  });
+
+  it('shows the crossed-out eye and hides the password once typed', () => {
+    const { HOST_ELEMENT } = createPasswordField('secret');
+    const TOGGLE_IMAGE = HOST_ELEMENT.querySelector('.password-toggle img');
+    expect(TOGGLE_IMAGE?.getAttribute('src')).toContain('visibility-off.svg');
+    expect(HOST_ELEMENT.querySelector('input')?.type).toBe('password');
+  });
+
+  it('reveals and hides the password on click', () => {
+    const { HOST_FIXTURE, HOST_ELEMENT } = createPasswordField('secret');
+    const TOGGLE_BUTTON = HOST_ELEMENT.querySelector('.password-toggle') as HTMLButtonElement;
+    TOGGLE_BUTTON.click();
+    HOST_FIXTURE.detectChanges();
+    expect(HOST_ELEMENT.querySelector('input')?.type).toBe('text');
+    expect(TOGGLE_BUTTON.getAttribute('aria-label')).toBe('Hide password');
+    expect(TOGGLE_BUTTON.querySelector('img')?.getAttribute('src')).toContain('visibility.svg');
+    TOGGLE_BUTTON.click();
+    HOST_FIXTURE.detectChanges();
+    expect(HOST_ELEMENT.querySelector('input')?.type).toBe('password');
+  });
+
+  it('shows no toggle button on other field types', () => {
+    const { HOST_FIXTURE } = createField();
+    expect(HOST_FIXTURE.nativeElement.querySelector('.password-toggle')).toBeNull();
   });
 });
