@@ -8,6 +8,6 @@ describe('MobileNav', () => {
     const NAV_FIXTURE = TestBed.createComponent(MobileNav);
     NAV_FIXTURE.detectChanges();
     const PAGE_LINKS: HTMLAnchorElement[] = Array.from(NAV_FIXTURE.nativeElement.querySelectorAll('a'));
-    expect(PAGE_LINKS.map((link) => link.getAttribute('href'))).toEqual(['/add-task', '/board', '/contacts']);
+    expect(PAGE_LINKS.map((link) => link.getAttribute('href'))).toEqual(['/summary', '/add-task', '/board', '/contacts']);
   });
 });

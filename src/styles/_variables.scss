@@ -1,3 +1,5 @@
+@use 'breakpoints' as *;
+
 $global-max-width: 90rem;
 
 
@@ -63,6 +65,8 @@ $global-max-width: 90rem;
   --spacing-32: 2rem;
   --spacing-40: 2.5rem;
   --spacing-48: 3rem;
+  --page-padding-top: 5.25rem;
+  --page-padding-left: 4rem;
 
   --radius-xs: 0.5rem;
   --radius-s: 0.625rem;
@@ -80,4 +84,11 @@ $global-max-width: 90rem;
   --shadow-board-card: 0 0 10px 3px rgba(0, 0, 0, 0.08);
   --shadow-empty-column: 0 0 4px rgba(0, 0, 0, 0.16);
   --shadow-overlay: 0 0 4px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  :root {
+    --page-padding-top: var(--spacing-32);
+    --page-padding-left: var(--spacing-16);
+  }
 }
