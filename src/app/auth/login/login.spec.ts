@@ -6,18 +6,19 @@ import { Login } from './login';
 /**
  * Creates the login page with a mocked auth service.
  * @param isAccepted - Whether the mocked login is accepted.
- * @returns The fixture, the sign in mock and the router.
+ * @returns The fixture, the sign in and guest mocks and the router.
  */
 function setupPage(isAccepted: boolean) {
   const SIGN_IN = vi.fn().mockResolvedValue(isAccepted);
+  const SIGN_IN_AS_GUEST = vi.fn().mockResolvedValue(undefined);
   TestBed.configureTestingModule({
-    providers: [provideRouter([]), { provide: Auth, useValue: { signIn: SIGN_IN } }],
+    providers: [provideRouter([]), { provide: Auth, useValue: { signIn: SIGN_IN, signInAsGuest: SIGN_IN_AS_GUEST } }],
   });
   const ROUTER = TestBed.inject(Router);
   vi.spyOn(ROUTER, 'navigate').mockResolvedValue(true);
   const PAGE_FIXTURE = TestBed.createComponent(Login);
   PAGE_FIXTURE.detectChanges();
-  return { fixture: PAGE_FIXTURE, signIn: SIGN_IN, router: ROUTER };
+  return { fixture: PAGE_FIXTURE, signIn: SIGN_IN, signInAsGuest: SIGN_IN_AS_GUEST, router: ROUTER };
 }
 
 /**
@@ -77,5 +78,22 @@ describe('Login', () => {
     await submitForm(fixture, 'patrick.wagner@join-demo.test', 'wrong');
     expect(fixture.nativeElement.querySelector('.submit-error').textContent).toContain('Check your email and password');
     expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('logs in as guest without a form and opens the summary', async () => {
+    const { fixture, signIn, signInAsGuest, router } = setupPage(true);
+    fixture.nativeElement.querySelector('.secondary-button').click();
+    await fixture.whenStable();
+    expect(signInAsGuest).toHaveBeenCalled();
+    expect(signIn).not.toHaveBeenCalled();
+    expect(router.navigate).toHaveBeenCalledWith(['/']);
+  });
+
+  it('disables both buttons while the guest login runs', async () => {
+    const { fixture } = setupPage(true);
+    fixture.nativeElement.querySelector('.secondary-button').click();
+    fixture.detectChanges();
+    const BUTTONS: HTMLButtonElement[] = [...fixture.nativeElement.querySelectorAll('.login-actions button')];
+    expect(BUTTONS.every((button) => button.disabled)).toBe(true);
   });
 });
