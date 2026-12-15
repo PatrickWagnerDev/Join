@@ -1,4 +1,5 @@
 @use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
 
 :host {
   position: relative;
@@ -33,6 +34,16 @@
   height: 2rem;
   background-color: var(--color-icon);
   mask: url('/assets/summary_page/help.svg') center / contain no-repeat;
+  @include transition(background-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-button-hover);
+  }
+}
+
+.help-link-hidden {
+  display: none;
 }
 
 .user-avatar {
