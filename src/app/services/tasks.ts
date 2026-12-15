@@ -1,5 +1,7 @@
 import { Service, inject, signal } from '@angular/core';
+import { GuestStorage } from './guest-storage';
 import { Supabase } from './supabase';
+import { ContactData } from '../models/contact-data';
 import { SubtaskData } from '../models/subtask-data';
 import { ChangedTaskData, NewTaskData, TaskData, TaskStatus } from '../models/task-data';
 import { TASK_COLUMNS, TaskRow, mapTaskRow, toTaskFields } from '../shared/task-mapper';
@@ -7,6 +9,7 @@ import { TASK_COLUMNS, TaskRow, mapTaskRow, toTaskFields } from '../shared/task-
 @Service()
 export class Tasks {
   private readonly database = inject(Supabase).client;
+  private readonly guest = inject(GuestStorage);
   readonly allTasks = signal<TaskData[]>([]);
 
   /**
@@ -14,11 +17,12 @@ export class Tasks {
    * @returns True if loading succeeded.
    */
   async loadTasks(): Promise<boolean> {
+    const SAVED_TASKS = this.guest.isActive() ? this.guest.load<TaskData[]>('tasks') : null;
+    if (SAVED_TASKS) return this.loadLocalTasks(SAVED_TASKS);
     const { data: LOADED_ROWS, error: LOAD_ERROR } = await this.database
       .from('tasks').select(TASK_COLUMNS).order('position').order('created_at');
     if (LOAD_ERROR) return false;
-    this.allTasks.set((LOADED_ROWS as TaskRow[]).map(mapTaskRow));
-    return true;
+    return this.changeTasks(() => (LOADED_ROWS as TaskRow[]).map(mapTaskRow));
   }
 
   /**
@@ -27,6 +31,7 @@ export class Tasks {
    * @returns True if the task and its relations were saved.
    */
   async createTask(newTask: NewTaskData): Promise<boolean> {
+    if (this.guest.isActive()) return this.createLocalTask(newTask);
     const NEW_POSITION = this.nextPosition(newTask.status);
     const { data: SAVED_TASK, error: INSERT_ERROR } = await this.database
       .from('tasks').insert(toTaskFields({ ...newTask, position: NEW_POSITION })).select('id').single();
@@ -42,6 +47,7 @@ export class Tasks {
    * @returns True if saving succeeded.
    */
   async updateTask(changedTask: ChangedTaskData): Promise<boolean> {
+    if (this.guest.isActive()) return this.updateLocalTask(changedTask);
     const { error: UPDATE_ERROR } = await this.database
       .from('tasks').update(toTaskFields(changedTask)).eq('id', changedTask.id);
     if (UPDATE_ERROR || !(await this.clearRelations(changedTask.id))) return false;
@@ -56,10 +62,9 @@ export class Tasks {
    * @returns True if deleting succeeded.
    */
   async deleteTask(taskId: number): Promise<boolean> {
-    const { error: DELETE_ERROR } = await this.database.from('tasks').delete().eq('id', taskId);
-    if (DELETE_ERROR) return false;
-    this.allTasks.update((tasks) => tasks.filter((task) => task.id !== taskId));
-    return true;
+    const IS_DELETED = await this.guest.writeRemote(() => this.database.from('tasks').delete().eq('id', taskId));
+    if (!IS_DELETED) return false;
+    return this.changeTasks((tasks) => tasks.filter((task) => task.id !== taskId));
   }
 
   /**
@@ -73,10 +78,10 @@ export class Tasks {
     const OLD_TASK = this.allTasks().find((task) => task.id === taskId);
     if (!OLD_TASK) return false;
     this.placeTask(taskId, newStatus, newPosition);
-    const { error: MOVE_ERROR } = await this.database
-      .from('tasks').update({ status: newStatus, position: newPosition }).eq('id', taskId);
-    if (MOVE_ERROR) this.placeTask(taskId, OLD_TASK.status, OLD_TASK.position);
-    return !MOVE_ERROR;
+    const IS_MOVED = await this.guest.writeRemote(() => this.database
+      .from('tasks').update({ status: newStatus, position: newPosition }).eq('id', taskId));
+    if (!IS_MOVED) this.placeTask(taskId, OLD_TASK.status, OLD_TASK.position);
+    return IS_MOVED;
   }
 
   async moveToColumnEnd(taskId: number, newStatus: TaskStatus): Promise<boolean> {
@@ -90,7 +95,7 @@ export class Tasks {
    * @param newPosition - Position inside the column.
    */
   private placeTask(taskId: number, newStatus: TaskStatus, newPosition: number): void {
-    this.allTasks.update((tasks) => tasks.map((task) =>
+    this.changeTasks((tasks) => tasks.map((task) =>
       (task.id === taskId ? { ...task, status: newStatus, position: newPosition } : task)));
   }
 
@@ -101,11 +106,10 @@ export class Tasks {
    * @returns True if saving succeeded.
    */
   async toggleSubtask(subtaskId: number, isDone: boolean): Promise<boolean> {
-    const { error: TOGGLE_ERROR } = await this.database
-      .from('subtasks').update({ done: isDone }).eq('id', subtaskId);
-    if (TOGGLE_ERROR) return false;
-    this.allTasks.update((tasks) => tasks.map((task) => this.withSubtaskDone(task, subtaskId, isDone)));
-    return true;
+    const IS_TOGGLED = await this.guest.writeRemote(() => this.database
+      .from('subtasks').update({ done: isDone }).eq('id', subtaskId));
+    if (!IS_TOGGLED) return false;
+    return this.changeTasks((tasks) => tasks.map((task) => this.withSubtaskDone(task, subtaskId, isDone)));
   }
 
   /**
@@ -115,11 +119,11 @@ export class Tasks {
    * @returns True if saving succeeded.
    */
   async renameSubtask(subtaskId: number, newTitle: string): Promise<boolean> {
-    const { error: RENAME_ERROR } = await this.database.from('subtasks').update({ title: newTitle }).eq('id', subtaskId);
-    if (RENAME_ERROR) return false;
-    this.changeSubtasks((subtasks) =>
+    const IS_RENAMED = await this.guest.writeRemote(() => this.database
+      .from('subtasks').update({ title: newTitle }).eq('id', subtaskId));
+    if (!IS_RENAMED) return false;
+    return this.changeSubtasks((subtasks) =>
       subtasks.map((subtask) => (subtask.id === subtaskId ? { ...subtask, title: newTitle } : subtask)));
-    return true;
   }
 
   /**
@@ -128,18 +132,75 @@ export class Tasks {
    * @returns True if deleting succeeded.
    */
   async deleteSubtask(subtaskId: number): Promise<boolean> {
-    const { error: DELETE_ERROR } = await this.database.from('subtasks').delete().eq('id', subtaskId);
-    if (DELETE_ERROR) return false;
-    this.changeSubtasks((subtasks) => subtasks.filter((subtask) => subtask.id !== subtaskId));
-    return true;
+    const IS_DELETED = await this.guest.writeRemote(() =>
+      this.database.from('subtasks').delete().eq('id', subtaskId));
+    if (!IS_DELETED) return false;
+    return this.changeSubtasks((subtasks) => subtasks.filter((subtask) => subtask.id !== subtaskId));
   }
 
   /**
    * Applies a change to the subtasks of all loaded tasks.
    * @param change - Returns the new subtask list of a task.
+   * @returns Always true, so callers can return it directly.
    */
-  private changeSubtasks(change: (subtasks: SubtaskData[]) => SubtaskData[]): void {
-    this.allTasks.update((tasks) => tasks.map((task) => ({ ...task, subtasks: change(task.subtasks) })));
+  private changeSubtasks(change: (subtasks: SubtaskData[]) => SubtaskData[]): boolean {
+    return this.changeTasks((tasks) => tasks.map((task) => ({ ...task, subtasks: change(task.subtasks) })));
+  }
+
+  /**
+   * Applies a change to allTasks and mirrors it to the guest storage.
+   * @param change - Returns the new task list.
+   * @returns Always true, so callers can return it directly.
+   */
+  private changeTasks(change: (tasks: TaskData[]) => TaskData[]): boolean {
+    this.allTasks.update(change);
+    if (this.guest.isActive()) this.guest.save('tasks', this.allTasks());
+    return true;
+  }
+
+  /**
+   * Shows the saved guest tasks without contacts the guest has deleted.
+   * @param savedTasks - Tasks from the guest storage.
+   * @returns Always true.
+   */
+  private loadLocalTasks(savedTasks: TaskData[]): boolean {
+    const SAVED_CONTACTS = this.guest.load<ContactData[]>('contacts');
+    const KNOWN_IDS = new Set(SAVED_CONTACTS?.map((contact) => contact.id));
+    return this.changeTasks(() => savedTasks.map((task) => (SAVED_CONTACTS ? {
+      ...task,
+      assignedContactIds: task.assignedContactIds.filter((contactId) => KNOWN_IDS.has(contactId)),
+    } : task)));
+  }
+
+  /**
+   * Creates a task only in the local guest storage.
+   * @param newTask - Task without id and position.
+   * @returns Always true.
+   */
+  private createLocalTask(newTask: NewTaskData): boolean {
+    const LOCAL_TASK = this.toLocalTask(
+      { ...newTask, id: this.guest.nextId(), position: this.nextPosition(newTask.status) });
+    return this.changeTasks((tasks) => [...tasks, LOCAL_TASK]);
+  }
+
+  /**
+   * Replaces a task only in the local guest storage.
+   * @param changedTask - Task with its id and new values.
+   * @returns Always true.
+   */
+  private updateLocalTask(changedTask: ChangedTaskData): boolean {
+    const LOCAL_TASK = this.toLocalTask(changedTask);
+    return this.changeTasks((tasks) => tasks.map((task) => (task.id === LOCAL_TASK.id ? LOCAL_TASK : task)));
+  }
+
+  /**
+   * Gives every subtask of a task a local id.
+   * @param changedTask - Task with its id and subtasks without ids.
+   * @returns The task with local subtask ids.
+   */
+  private toLocalTask(changedTask: ChangedTaskData): TaskData {
+    const SUBTASKS = changedTask.subtasks.map((subtask) => ({ ...subtask, id: this.guest.nextId() }));
+    return { ...changedTask, subtasks: SUBTASKS };
   }
 
   /**
