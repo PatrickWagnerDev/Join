@@ -24,7 +24,7 @@
         [attr.aria-invalid]="hasError()"
         [attr.aria-describedby]="hasError() ? errorId : null"
         [class.has-icon]="iconSource() || hasActionButton()"
-        [type]="inputType()"
+        [type]="currentType()"
         [attr.autocomplete]="autoComplete() || null"
         [placeholder]="placeholderText()"
         [formField]="fieldTree()"
@@ -32,7 +32,17 @@
         (blur)="convertToLowerCase()"
       />
     }
-    @if (iconSource()) {
+    @if (isPasswordField() && hasValue()) {
+      <button
+        type="button"
+        class="password-toggle"
+        [attr.aria-label]="isPasswordShown() ? 'Hide password' : 'Show password'"
+        [attr.aria-pressed]="isPasswordShown()"
+        (click)="togglePassword()"
+      >
+        <img [src]="isPasswordShown() ? 'assets/icons/visibility.svg' : 'assets/icons/visibility-off.svg'" alt="" />
+      </button>
+    } @else if (iconSource()) {
       <img class="input-icon" [src]="iconSource()" alt="" />
     }
     <ng-content />
