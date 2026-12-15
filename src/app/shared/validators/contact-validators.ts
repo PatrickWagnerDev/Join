@@ -20,6 +20,10 @@ export const ERROR_MESSAGES: Record<string, string> = {
   invalidPhone: 'Only digits, optionally starting with +',
   phoneTooShort: 'Please enter at least 3 digits',
   saveFailed: 'Contact could not be saved',
+  passwordTooShort: 'Password must have at least 6 characters',
+  passwordMismatch: 'Passwords do not match',
+  privacyRequired: 'Please accept the privacy policy',
+  signUpFailed: 'Sign up failed. This email may already be registered.',
 };
 
 /**
@@ -48,7 +52,7 @@ export function checkRequired(value: string, checkValue: (trimmedValue: string) 
  * @param trimmedValue - Trimmed name.
  * @returns The error, or null if the name is valid.
  */
-function checkName(trimmedValue: string): ValidationError | null {
+export function checkName(trimmedValue: string): ValidationError | null {
   if (/\d/.test(trimmedValue)) return createError('nameDigits');
   return NAME_PATTERN.test(trimmedValue) ? null : createError('nameIncomplete');
 }

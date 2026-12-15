@@ -13,6 +13,7 @@ export class FormField {
   fieldTree = input.required<FieldTree<string>>();
   placeholderText = input('');
   inputType = input('text');
+  autoComplete = input('');
   lowerCaseValue = input(false);
   iconSource = input('');
   labelText = input('');

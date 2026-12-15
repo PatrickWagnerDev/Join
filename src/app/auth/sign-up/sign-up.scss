@@ -1,0 +1,160 @@
+@use '../../../styles/mixins' as *;
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/overlay-dialog' as overlay;
+
+@include overlay.dialog-buttons;
+
+:host {
+  display: block;
+}
+
+.sign-up-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 5rem var(--spacing-16);
+  background-color: var(--color-background);
+}
+
+.sign-up-logo {
+  position: absolute;
+  top: 4.1875rem;
+  left: 4.8125rem;
+  width: 6.3125rem;
+}
+
+.sign-up-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+  width: 100%;
+  max-width: 37.375rem;
+  padding: var(--spacing-48) 5.5rem;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.back-link {
+  position: absolute;
+  top: 4rem;
+  left: var(--spacing-48);
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--color-button-hover);
+  mask: url('/assets/icons/arrow-left-blue.png') center / contain no-repeat;
+
+  &:hover {
+    background-color: var(--color-divider);
+  }
+}
+
+.sign-up-title {
+  @include page-title;
+
+  &::after {
+    display: block;
+    width: 9.375rem;
+    height: 3px;
+    margin: var(--spacing-16) auto 0;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-divider);
+    content: '';
+  }
+}
+
+.sign-up-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+app-form-field {
+  width: 100%;
+}
+
+.privacy-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin: var(--spacing-16) 0 var(--spacing-8);
+  color: var(--color-icon);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+.privacy-checkbox {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 0.1875rem;
+  appearance: none;
+  cursor: pointer;
+
+  &:checked {
+    border: unset;
+    border-radius: 0;
+    background-color: var(--color-primary);
+    mask: url('/assets/icons/checkbox-checked.svg') center / contain no-repeat;
+  }
+}
+
+.privacy-link {
+  color: var(--color-button-hover);
+}
+
+.primary-button {
+  height: 3rem;
+  margin-top: var(--spacing-8);
+  padding: 0 var(--spacing-24);
+}
+
+.sign-up-legal {
+  position: absolute;
+  right: 0;
+  bottom: var(--spacing-24);
+  left: 0;
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .sign-up-page {
+    justify-content: flex-start;
+    padding-top: 7rem;
+  }
+
+  .sign-up-logo {
+    top: var(--spacing-24);
+    left: var(--spacing-24);
+    width: 3.75rem;
+  }
+
+  .sign-up-card {
+    gap: var(--spacing-24);
+    max-width: 24.75rem;
+    padding: var(--spacing-32) var(--spacing-16);
+  }
+
+  .back-link {
+    top: 2.75rem;
+    left: var(--spacing-24);
+  }
+
+  .sign-up-title {
+    font-size: var(--font-size-xxl);
+
+    &::after {
+      width: 5.5rem;
+    }
+  }
+
+  .primary-button {
+    width: 11.25rem;
+  }
+}
