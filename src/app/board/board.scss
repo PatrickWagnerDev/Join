@@ -10,7 +10,7 @@
   width: 100%;
   max-width: 75.5rem;
   min-height: 0;
-  padding: 5.25rem 4rem var(--spacing-48);
+  padding: var(--page-padding-top) 4rem var(--spacing-48) var(--page-padding-left);
 }
 
 .board-header {
@@ -227,7 +227,7 @@
 @media (max-width: $global-mobile-breakpoint) {
   .board-page {
     gap: var(--spacing-24);
-    padding: var(--spacing-32) var(--spacing-16) var(--spacing-16);
+    padding: var(--page-padding-top) var(--spacing-16) var(--spacing-16) var(--page-padding-left);
   }
 
   .board-header {
