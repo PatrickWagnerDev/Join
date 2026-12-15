@@ -48,6 +48,10 @@
   color: var(--color-button-hover);
 }
 
+.mail-link {
+  overflow-wrap: anywhere;
+}
+
 .section-title,
 .closing-text {
   font-size: var(--font-size-l);
@@ -99,6 +103,11 @@
 @media (max-width: $global-mobile-breakpoint) {
   .help-page {
     padding-right: var(--spacing-16);
+  }
+
+  .help-header {
+    align-items: flex-start;
+    margin-bottom: var(--spacing-8);
   }
 
   .page-title {
