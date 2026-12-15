@@ -17,6 +17,7 @@ export class Login {
   private readonly router = inject(Router);
   readonly loginModel = signal<LoginFormModel>({ email: '', password: '' });
   readonly loginForm = form(this.loginModel, loginSchema);
+  protected readonly isStartingGuest = signal(false);
 
   /**
    * Validates the form, logs the user in and opens the summary.
@@ -26,6 +27,13 @@ export class Login {
     submitEvent.preventDefault();
     const IS_LOGGED_IN = await submit(this.loginForm, () => this.checkLogin());
     if (IS_LOGGED_IN) await this.router.navigate(['/']);
+  }
+
+  /** Logs in as guest and opens the summary. */
+  async logInAsGuest(): Promise<void> {
+    this.isStartingGuest.set(true);
+    await this.authService.signInAsGuest();
+    await this.router.navigate(['/']);
   }
 
   /**
