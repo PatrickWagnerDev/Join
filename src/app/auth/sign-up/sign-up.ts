@@ -5,6 +5,7 @@ import { LegalLinks } from '../../layout/legal-links/legal-links';
 import { Auth } from '../../services/auth';
 import { Toasts } from '../../services/toasts';
 import { FormField } from '../../shared/form-field/form-field';
+import { SPLASH_INFO } from '../../shared/greeting';
 import { createError } from '../../shared/validators/contact-validators';
 import { SignUpModel, signUpSchema } from '../../shared/validators/sign-up-validators';
 
@@ -27,7 +28,7 @@ export class SignUp {
     submitEvent.preventDefault();
     const IS_REGISTERED = await submit(this.signUpForm, () => this.createAccount());
     if (!IS_REGISTERED) return;
-    await this.router.navigate(['/']);
+    await this.router.navigate(['/'], { info: SPLASH_INFO });
     this.toastsService.showToast('You Signed Up successfully');
   }
 

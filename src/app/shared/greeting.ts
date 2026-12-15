@@ -1,3 +1,5 @@
+export const SPLASH_INFO = 'greeting-splash';
+
 /**
  * Gets the greeting for an hour of the day.
  * @param hour - Hour from 0 to 23.

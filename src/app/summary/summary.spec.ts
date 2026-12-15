@@ -1,25 +1,58 @@
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { RouterOutlet, Routes, provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { UserData } from '../models/user-data';
 import { Auth } from '../services/auth';
 import { Tasks } from '../services/tasks';
+import { SPLASH_INFO } from '../shared/greeting';
 import { Summary } from './summary';
 
 const TEST_USER: UserData = { id: '1', name: 'Anna Test', email: 'anna@test.de', color: '#ff7a00' };
 
-function createSummary(user: UserData | null): ComponentFixture<Summary> {
+@Component({ imports: [RouterOutlet], template: '<router-outlet />' })
+class Layout {}
+
+const TEST_ROUTES: Routes = [
+  {
+    path: '',
+    component: Layout,
+    children: [
+      { path: '', redirectTo: 'summary', pathMatch: 'full' },
+      { path: 'summary', component: Summary },
+      { path: 'board', children: [] },
+    ],
+  },
+  { path: 'login', children: [] },
+];
+
+function provideSummary(user: UserData | null): void {
   const TASKS_STUB = { allTasks: signal([]), loadTasks: async () => true };
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([]),
+      provideRouter(TEST_ROUTES),
       { provide: Tasks, useValue: TASKS_STUB },
       { provide: Auth, useValue: { currentUser: signal(user) } },
     ],
   });
+}
+
+function createSummary(user: UserData | null): ComponentFixture<Summary> {
+  provideSummary(user);
   const SUMMARY_FIXTURE = TestBed.createComponent(Summary);
   SUMMARY_FIXTURE.detectChanges();
   return SUMMARY_FIXTURE;
+}
+
+async function openSummary(info?: string): Promise<RouterTestingHarness> {
+  provideSummary(TEST_USER);
+  const ROUTER_HARNESS = await RouterTestingHarness.create('/login');
+  await ROUTER_HARNESS.navigate(['/'], { info });
+  return ROUTER_HARNESS;
+}
+
+function isSplashShown(routerHarness: RouterTestingHarness): boolean {
+  return routerHarness.fixture.nativeElement.querySelector('app-summary').classList.contains('greeting-splash');
 }
 
 function getGreetingText(user: UserData | null): string {
@@ -40,5 +73,20 @@ describe('Summary', () => {
 
   it('greets a guest without a name', () => {
     expect(getGreetingText(null)).toMatch(/^Good (morning|afternoon|evening)!$/);
+  });
+
+  it('shows the greeting splash after a login', async () => {
+    expect(isSplashShown(await openSummary(SPLASH_INFO))).toBe(true);
+  });
+
+  it('shows no greeting splash on a normal visit', async () => {
+    expect(isSplashShown(await openSummary())).toBe(false);
+  });
+
+  it('shows no greeting splash when coming back from the board', async () => {
+    const ROUTER_HARNESS = await openSummary(SPLASH_INFO);
+    await ROUTER_HARNESS.navigate(['/board']);
+    await ROUTER_HARNESS.navigate(['/summary']);
+    expect(isSplashShown(ROUTER_HARNESS)).toBe(false);
   });
 });
