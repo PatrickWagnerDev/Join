@@ -7,6 +7,7 @@ import { Contact } from './contact/contact';
 import { AddTask } from './task/add-task/add-task';
 import { Board } from './board/board';
 import { Summary } from './summary/summary';
+import { Help } from './help/help';
 
 export const routes: Routes = [
   {
@@ -19,6 +20,7 @@ export const routes: Routes = [
       { path: 'add-task', component: AddTask },
       { path: 'board', component: Board },
       { path: 'contacts', component: Contact },
+      { path: 'help', component: Help },
     ],
   },
   { path: 'login', component: Login },
