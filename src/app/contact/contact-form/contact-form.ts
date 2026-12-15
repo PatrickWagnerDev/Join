@@ -3,13 +3,11 @@ import { Component, OutputEmitterRef, computed, inject, input, linkedSignal, out
 import { TreeValidationResult, form, submit } from '@angular/forms/signals';
 import { ContactData } from '../../models/contact-data';
 import { Contacts } from '../../services/contacts';
+import { pickAvatarColor } from '../../shared/avatar-colors';
 import { getContactInitials } from '../../shared/contact-initials';
 import { Dialog } from '../../shared/dialog';
 import { FormField } from '../../shared/form-field/form-field';
 import { ContactFormModel, contactSchema, createError } from '../../shared/validators/contact-validators';
-
-const AVATAR_COLORS = ['#FF7A00', '#FF5EB3', '#6E52FF', '#9327FF', '#00BEE8', '#1FD7C1',
-  '#FF745E', '#FFA35E', '#FC71FF', '#FFC701', '#0038FF', '#FF4646'];
 
 @Component({
   host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
@@ -80,7 +78,7 @@ export class ContactForm extends Dialog {
    */
   private buildContact(): Omit<ContactData, 'id'> {
     const { name: RAW_NAME, email: RAW_EMAIL, phone: RAW_PHONE } = this.contactModel();
-    const CONTACT_COLOR = this.editedContact()?.color ?? this.pickColor();
+    const CONTACT_COLOR = this.editedContact()?.color ?? pickAvatarColor();
     return { name: RAW_NAME.trim(), email: RAW_EMAIL.trim().toLowerCase(), phone: RAW_PHONE.trim(), color: CONTACT_COLOR };
   }
 
@@ -101,13 +99,5 @@ export class ContactForm extends Dialog {
    */
   private toFormModel(contact: ContactData | null): ContactFormModel {
     return { name: contact?.name ?? '', email: contact?.email ?? '', phone: contact?.phone ?? '' };
-  }
-
-  /**
-   * Picks a random avatar color.
-   * @returns Hex color.
-   */
-  private pickColor(): string {
-    return AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
   }
 }
