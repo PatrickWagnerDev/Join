@@ -37,7 +37,7 @@ export function createError(errorKind: string): ValidationError {
  * @param checkValue - Check for the trimmed value.
  * @returns The error, or null if the value is valid.
  */
-function checkRequired(value: string, checkValue: (trimmedValue: string) => ValidationError | null): ValidationError | null {
+export function checkRequired(value: string, checkValue: (trimmedValue: string) => ValidationError | null): ValidationError | null {
   const TRIMMED_VALUE = value.trim();
   if (!TRIMMED_VALUE) return createError('requiredField');
   return checkValue(TRIMMED_VALUE);
@@ -58,7 +58,7 @@ function checkName(trimmedValue: string): ValidationError | null {
  * @param trimmedValue - Trimmed email.
  * @returns The error, or null if the email is valid.
  */
-function checkEmail(trimmedValue: string): ValidationError | null {
+export function checkEmail(trimmedValue: string): ValidationError | null {
   return EMAIL_PATTERN.test(trimmedValue.toLowerCase()) ? null : createError('invalidEmail');
 }
 

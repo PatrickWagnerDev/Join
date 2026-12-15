@@ -1,0 +1,143 @@
+@use '../../../styles/mixins' as *;
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/overlay-dialog' as overlay;
+
+@include overlay.dialog-buttons;
+
+:host {
+  display: block;
+}
+
+.login-page {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-32);
+  min-height: 100dvh;
+  padding: var(--spacing-24) var(--spacing-16);
+  background-color: var(--color-background);
+}
+
+.login-logo {
+  position: absolute;
+  top: 4.1875rem;
+  left: 4.8125rem;
+  width: 6.3125rem;
+}
+
+.login-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+  width: 100%;
+  max-width: 40.75rem;
+  padding: var(--spacing-48) 7.1875rem;
+  border-radius: var(--radius-l);
+  background-color: var(--color-white);
+  box-shadow: 0 0 14px 3px rgba(0, 0, 0, 0.14);
+}
+
+.login-title {
+  @include page-title;
+  margin: 0;
+}
+
+.title-divider {
+  display: block;
+  width: 9.375rem;
+  height: 3px;
+  margin-top: calc(var(--spacing-16) * -1);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-divider);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  width: 100%;
+}
+
+.login-actions {
+  display: flex;
+  gap: var(--spacing-24);
+  justify-content: center;
+  margin-top: var(--spacing-8);
+}
+
+.primary-button,
+.secondary-button {
+  height: 3rem;
+  padding: 0 var(--spacing-24);
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  padding: 0 calc(var(--spacing-24) - 1px);
+}
+
+.signup-prompt {
+  position: absolute;
+  top: 4.1875rem;
+  right: 7.625rem;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-32);
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.signup-link {
+  height: 3rem;
+  text-decoration: none;
+  padding: 0 var(--spacing-24);
+  font-size: var(--font-size-xs);
+  @include transition(background-color);
+}
+
+.login-legal {
+  position: absolute;
+  right: 0;
+  bottom: var(--spacing-24);
+  left: 0;
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .login-page {
+    justify-content: flex-start;
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+  }
+
+  .login-logo {
+    top: var(--spacing-24);
+    left: var(--spacing-24);
+    width: 3.75rem;
+  }
+
+  .login-card {
+    max-width: 20.25rem;
+    padding: var(--spacing-32) var(--spacing-24);
+  }
+
+  .login-title {
+    font-size: var(--font-size-xxl);
+  }
+
+  .login-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .signup-prompt {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-16);
+  }
+}

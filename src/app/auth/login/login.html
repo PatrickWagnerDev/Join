@@ -1,1 +1,21 @@
-<main class="login-page"></main>
+<main class="login-page">
+  <img class="login-logo" src="join-logo-dark.svg" alt="Join" />
+  <section class="login-card">
+    <h1 class="login-title">Log in</h1>
+    <span class="title-divider"></span>
+    <form class="login-form" novalidate (submit)="logIn($event)">
+      <app-form-field [fieldTree]="loginForm.email" placeholderText="Email" inputType="email" iconSource="assets/icons/contact-mail.svg" [lowerCaseValue]="true" />
+      <app-form-field [fieldTree]="loginForm.password" placeholderText="Password" inputType="password" iconSource="assets/icons/lock.svg" />
+      <p class="submit-error" role="alert">{{ loginForm().errors()[0]?.message }}</p>
+      <footer class="login-actions">
+        <button type="submit" class="primary-button" [disabled]="loginForm().submitting()">Log in</button>
+        <button type="button" class="secondary-button">Guest Log in</button>
+      </footer>
+    </form>
+  </section>
+  <p class="signup-prompt">
+    Not a Join user?
+    <a class="primary-button signup-link" routerLink="/sign-up">Sign up</a>
+  </p>
+  <app-legal-links class="login-legal" />
+</main>
