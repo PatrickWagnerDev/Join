@@ -20,6 +20,9 @@ export const ERROR_MESSAGES: Record<string, string> = {
   invalidPhone: 'Only digits, optionally starting with +',
   phoneTooShort: 'Please enter at least 3 digits',
   saveFailed: 'Contact could not be saved',
+  passwordTooShort: 'Password must have at least 6 characters',
+  passwordMismatch: 'Passwords do not match',
+  privacyRequired: 'Please accept the privacy policy',
 };
 
 /**
@@ -37,7 +40,7 @@ export function createError(errorKind: string): ValidationError {
  * @param checkValue - Check for the trimmed value.
  * @returns The error, or null if the value is valid.
  */
-function checkRequired(value: string, checkValue: (trimmedValue: string) => ValidationError | null): ValidationError | null {
+export function checkRequired(value: string, checkValue: (trimmedValue: string) => ValidationError | null): ValidationError | null {
   const TRIMMED_VALUE = value.trim();
   if (!TRIMMED_VALUE) return createError('requiredField');
   return checkValue(TRIMMED_VALUE);
@@ -48,7 +51,7 @@ function checkRequired(value: string, checkValue: (trimmedValue: string) => Vali
  * @param trimmedValue - Trimmed name.
  * @returns The error, or null if the name is valid.
  */
-function checkName(trimmedValue: string): ValidationError | null {
+export function checkName(trimmedValue: string): ValidationError | null {
   if (/\d/.test(trimmedValue)) return createError('nameDigits');
   return NAME_PATTERN.test(trimmedValue) ? null : createError('nameIncomplete');
 }
@@ -58,7 +61,7 @@ function checkName(trimmedValue: string): ValidationError | null {
  * @param trimmedValue - Trimmed email.
  * @returns The error, or null if the email is valid.
  */
-function checkEmail(trimmedValue: string): ValidationError | null {
+export function checkEmail(trimmedValue: string): ValidationError | null {
   return EMAIL_PATTERN.test(trimmedValue.toLowerCase()) ? null : createError('invalidEmail');
 }
 
