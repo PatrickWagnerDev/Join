@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { form } from '@angular/forms/signals';
-import { LoginFormModel, loginSchema } from './auth-validators';
+import { LoginFormModel, createLoginError, loginSchema } from './auth-validators';
 
 const VALID_MODEL: LoginFormModel = { email: 'anton.mayer@join-demo.test', password: 'testtest' };
 
@@ -39,5 +39,13 @@ describe('loginSchema', () => {
 
   it('does not check the strength of the password', () => {
     expect(getErrorKinds('password', 'a')).toEqual([]);
+  });
+});
+
+describe('createLoginError', () => {
+  it('gives a neutral message', () => {
+    const LOGIN_ERROR = createLoginError();
+    expect(LOGIN_ERROR.kind).toBe('loginFailed');
+    expect(LOGIN_ERROR.message).not.toMatch(/password (is|was) (wrong|incorrect)|unknown email/i);
   });
 });
