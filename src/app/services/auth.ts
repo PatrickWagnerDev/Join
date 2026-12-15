@@ -41,20 +41,22 @@ export class Auth {
   }
 
   /**
-   * Creates an account and the matching contact, then logs the user in.
+   * Creates an account and logs the user in. Keeps a contact with the same email, otherwise creates one.
    * @param name - Full name.
    * @param email - Email of the account.
    * @param password - Password of the account.
    * @returns True if the account and the contact were created.
    */
   async signUp(name: string, email: string, password: string): Promise<boolean> {
-    const COLOR = pickAvatarColor();
+    if (!(await this.contacts.loadContacts())) return false;
+    const OWN_CONTACT = this.contacts.allContacts().find((contact) => contact.email === email);
+    const COLOR = OWN_CONTACT?.color ?? pickAvatarColor();
     const { data: SIGNUP_DATA, error: SIGNUP_ERROR } = await this.database.auth
       .signUp({ email, password, options: { data: { name, color: COLOR } } });
     if (SIGNUP_ERROR || !SIGNUP_DATA.user) return false;
-    const NEW_CONTACT = await this.contacts.createContact({ name, email, phone: DEFAULT_PHONE, color: COLOR });
     this.currentUser.set(this.toUser(SIGNUP_DATA.user));
-    return NEW_CONTACT !== null;
+    if (OWN_CONTACT) return true;
+    return (await this.contacts.createContact({ name, email, phone: DEFAULT_PHONE, color: COLOR })) !== null;
   }
 
   /** Logs the current user out and clears the user. */

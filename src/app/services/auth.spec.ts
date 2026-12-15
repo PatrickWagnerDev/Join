@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Auth } from './auth';
 import { Contacts } from './contacts';
@@ -9,16 +10,21 @@ const TEST_USER = { id: 'user-1', email: 'zoe.weber@join-demo.test', user_metada
  * Creates the auth service with a mocked database and contact service.
  * @param error - Error every auth call returns, or null.
  * @param session - Saved session the database returns, or null.
+ * @param contacts - Contacts that already exist.
  * @returns The auth service and the mocked parts.
  */
-function setupService(error: object | null = null, session: object | null = null) {
+function setupService(error: object | null = null, session: object | null = null, contacts: object[] = []) {
   const AUTH_MOCK = {
     getSession: vi.fn().mockResolvedValue({ data: { session } }),
     signInWithPassword: vi.fn().mockResolvedValue({ data: { user: TEST_USER }, error }),
     signUp: vi.fn().mockResolvedValue({ data: { user: error ? null : TEST_USER }, error }),
     signOut: vi.fn().mockResolvedValue({ error: null }),
   };
-  const CONTACTS_MOCK = { createContact: vi.fn().mockResolvedValue({ id: 1 }) };
+  const CONTACTS_MOCK = {
+    allContacts: signal(contacts),
+    loadContacts: vi.fn().mockResolvedValue(true),
+    createContact: vi.fn().mockResolvedValue({ id: 1 }),
+  };
   TestBed.configureTestingModule({
     providers: [
       { provide: Supabase, useValue: { client: { auth: AUTH_MOCK } } },
@@ -66,6 +72,14 @@ describe('Auth', () => {
     expect(contactsMock.createContact).toHaveBeenCalledWith(
       { name: 'Zoe Weber', email: 'zoe.weber@join-demo.test', phone: '+491', color: COLOR });
     expect(service.isLoggedIn()).toBe(true);
+  });
+
+  it('keeps an existing contact with the same email when signing up', async () => {
+    const OWN_CONTACT = { id: 7, email: 'zoe.weber@join-demo.test', color: '#00BEE8' };
+    const { service, authMock, contactsMock } = setupService(null, null, [OWN_CONTACT]);
+    expect(await service.signUp('Zoe Weber', 'zoe.weber@join-demo.test', 'testtest')).toBe(true);
+    expect(authMock.signUp.mock.calls[0][0].options.data.color).toBe('#00BEE8');
+    expect(contactsMock.createContact).not.toHaveBeenCalled();
   });
 
   it('creates no contact when the sign up fails', async () => {
