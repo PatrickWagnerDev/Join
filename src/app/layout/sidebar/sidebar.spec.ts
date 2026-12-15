@@ -8,6 +8,6 @@ describe('Sidebar', () => {
     const SIDEBAR_FIXTURE = TestBed.createComponent(Sidebar);
     SIDEBAR_FIXTURE.detectChanges();
     const PAGE_LINKS: HTMLAnchorElement[] = Array.from(SIDEBAR_FIXTURE.nativeElement.querySelectorAll('a'));
-    expect(PAGE_LINKS.map((link) => link.getAttribute('href'))).toEqual(['/add-task', '/board', '/contacts']);
+    expect(PAGE_LINKS.map((link) => link.getAttribute('href'))).toEqual(['/summary', '/add-task', '/board', '/contacts']);
   });
 });
