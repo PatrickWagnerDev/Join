@@ -11,6 +11,7 @@ export class Tasks {
   private readonly database = inject(Supabase).client;
   private readonly guest = inject(GuestStorage);
   readonly allTasks = signal<TaskData[]>([]);
+  readonly hasLoaded = signal(false);
 
   /**
    * Loads all tasks with subtasks and assigned contacts into allTasks.
@@ -22,7 +23,14 @@ export class Tasks {
     const { data: LOADED_ROWS, error: LOAD_ERROR } = await this.database
       .from('tasks').select(TASK_COLUMNS).order('position').order('created_at');
     if (LOAD_ERROR) return false;
+    this.hasLoaded.set(true);
     return this.changeTasks(() => (LOADED_ROWS as TaskRow[]).map(mapTaskRow));
+  }
+
+  /** Empties the task list and marks it as not loaded. */
+  clearTasks(): void {
+    this.allTasks.set([]);
+    this.hasLoaded.set(false);
   }
 
   /**
@@ -172,6 +180,7 @@ export class Tasks {
   private loadLocalTasks(savedTasks: TaskData[]): boolean {
     const SAVED_CONTACTS = this.guest.load<ContactData[]>('contacts');
     const KNOWN_IDS = new Set(SAVED_CONTACTS?.map((contact) => contact.id));
+    this.hasLoaded.set(true);
     return this.changeTasks(() => savedTasks.map((task) => (SAVED_CONTACTS ? {
       ...task,
       assignedContactIds: task.assignedContactIds.filter((contactId) => KNOWN_IDS.has(contactId)),
