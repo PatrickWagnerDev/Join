@@ -20,6 +20,7 @@ export class UserMenu extends Dropdown {
   private readonly router = inject(Router);
   protected readonly initials = computed(() => getContactInitials(this.auth.currentUser()?.name ?? '') || 'G');
 
+  /** Does nothing, because the menu has no state to reset. */
   protected handleClosed(): void {}
 
   /** Logs out, opens the login page and removes the loaded data from memory. */

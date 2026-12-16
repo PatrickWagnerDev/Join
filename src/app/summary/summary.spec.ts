@@ -26,6 +26,10 @@ const TEST_ROUTES: Routes = [
   { path: 'login', children: [] },
 ];
 
+/**
+ * Provides the routes and the mocked services of the summary.
+ * @param user - Logged-in user or null.
+ */
 function provideSummary(user: UserData | null): void {
   const TASKS_STUB = { allTasks: signal([]), loadTasks: async () => true };
   TestBed.configureTestingModule({
@@ -37,6 +41,11 @@ function provideSummary(user: UserData | null): void {
   });
 }
 
+/**
+ * Creates the summary without a navigation.
+ * @param user - Logged-in user or null.
+ * @returns The fixture.
+ */
 function createSummary(user: UserData | null): ComponentFixture<Summary> {
   provideSummary(user);
   const SUMMARY_FIXTURE = TestBed.createComponent(Summary);
@@ -44,6 +53,11 @@ function createSummary(user: UserData | null): ComponentFixture<Summary> {
   return SUMMARY_FIXTURE;
 }
 
+/**
+ * Opens the summary from the login page.
+ * @param info - Info passed along with the navigation.
+ * @returns The router harness.
+ */
 async function openSummary(info?: string): Promise<RouterTestingHarness> {
   provideSummary(TEST_USER);
   const ROUTER_HARNESS = await RouterTestingHarness.create('/login');
@@ -51,10 +65,20 @@ async function openSummary(info?: string): Promise<RouterTestingHarness> {
   return ROUTER_HARNESS;
 }
 
+/**
+ * Checks whether the summary shows the greeting splash.
+ * @param routerHarness - Harness with the opened summary.
+ * @returns True when the splash is shown.
+ */
 function isSplashShown(routerHarness: RouterTestingHarness): boolean {
   return routerHarness.fixture.nativeElement.querySelector('app-summary').classList.contains('greeting-splash');
 }
 
+/**
+ * Gets the greeting text of the summary.
+ * @param user - Logged-in user or null.
+ * @returns The trimmed text.
+ */
 function getGreetingText(user: UserData | null): string {
   return createSummary(user).nativeElement.querySelector('.user-greeting').textContent.trim();
 }

@@ -11,6 +11,12 @@ const VALID_MODEL: SignUpModel = {
   isPrivacyAccepted: true,
 };
 
+/**
+ * Validates the valid model with some changed values.
+ * @param field - Field to check.
+ * @param changedValues - Values that replace the valid ones.
+ * @returns Kinds of the errors of the field.
+ */
 function getErrorKinds(field: keyof SignUpModel, changedValues: Partial<SignUpModel>): string[] {
   const MODEL_SIGNAL = signal<SignUpModel>({ ...VALID_MODEL, ...changedValues });
   const TEST_FORM = TestBed.runInInjectionContext(() => form(MODEL_SIGNAL, signUpSchema));

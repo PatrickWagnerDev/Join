@@ -175,6 +175,11 @@ export class Board {
     if (!IS_SAVED) this.toastsService.showToast('Task could not be moved');
   }
 
+  /**
+   * Moves a task to the end of another column and shows a toast when saving fails.
+   * @param taskId - Id of the task.
+   * @param newStatus - Status of the target column.
+   */
   protected async moveTaskTo(taskId: number, newStatus: TaskStatus): Promise<void> {
     const IS_SAVED = await this.tasksService.moveToColumnEnd(taskId, newStatus);
     if (!IS_SAVED) this.toastsService.showToast('Task could not be moved');

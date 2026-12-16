@@ -7,6 +7,11 @@ import { SignUp } from './sign-up';
 
 const VALID_VALUES = ['Zoe Weber', ' Zoe.Weber@join-demo.test ', 'abc123', 'abc123'];
 
+/**
+ * Creates the sign up page with a mocked auth service.
+ * @param isCreated - Whether the mocked sign up succeeds.
+ * @returns The fixture, the sign up mock, the router and the page element.
+ */
 function setupPage(isCreated: boolean) {
   const SIGN_UP = vi.fn().mockResolvedValue(isCreated);
   TestBed.configureTestingModule({
@@ -19,6 +24,11 @@ function setupPage(isCreated: boolean) {
   return { fixture: PAGE_FIXTURE, signUp: SIGN_UP, router: ROUTER, page: PAGE_FIXTURE.nativeElement as HTMLElement };
 }
 
+/**
+ * Types the values into the text fields.
+ * @param page - Element of the sign up page.
+ * @param values - Values in the order of the fields.
+ */
 function fillFields(page: HTMLElement, values: string[]): void {
   const TEXT_INPUTS = page.querySelectorAll<HTMLInputElement>('.form-input');
   TEXT_INPUTS.forEach((textInput, index) => {
@@ -27,6 +37,10 @@ function fillFields(page: HTMLElement, values: string[]): void {
   });
 }
 
+/**
+ * Fills the form with valid values, accepts the policy and submits it.
+ * @param fixture - Fixture of the sign up page.
+ */
 async function submitPage(fixture: ReturnType<typeof setupPage>['fixture']): Promise<void> {
   fillFields(fixture.nativeElement, VALID_VALUES);
   fixture.nativeElement.querySelector('.privacy-checkbox').click();

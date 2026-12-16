@@ -84,6 +84,12 @@ export class Tasks {
     return IS_MOVED;
   }
 
+  /**
+   * Moves a task to the end of a column and saves it.
+   * @param taskId - Id of the task.
+   * @param newStatus - Status of the target column.
+   * @returns True when the task was saved.
+   */
   async moveToColumnEnd(taskId: number, newStatus: TaskStatus): Promise<boolean> {
     return this.changeStatus(taskId, newStatus, this.nextPosition(newStatus));
   }
