@@ -1,5 +1,6 @@
 import { Service, computed, inject, signal } from '@angular/core';
-import { User } from '@supabase/supabase-js';
+import { Router } from '@angular/router';
+import { AuthChangeEvent, User } from '@supabase/supabase-js';
 import { UserData } from '../models/user-data';
 import { pickAvatarColor } from '../shared/avatar-colors';
 import { Contacts } from './contacts';
@@ -14,9 +15,15 @@ export class Auth {
   private readonly database = inject(Supabase).client;
   private readonly contacts = inject(Contacts);
   private readonly guest = inject(GuestStorage);
+  private readonly router = inject(Router);
   private sessionRestore?: Promise<void>;
   readonly currentUser = signal<UserData | null>(null);
   readonly isLoggedIn = computed(() => this.currentUser() !== null);
+
+  /** Watches the session, so a logout in another tab also reaches this one. */
+  constructor() {
+    this.database.auth.onAuthStateChange((authEvent) => this.handleAuthEvent(authEvent));
+  }
 
   /**
    * Restores the saved session once, so a reload keeps the user logged in.
@@ -71,16 +78,26 @@ export class Auth {
    * @returns Promise that resolves when the guest is logged in.
    */
   async signInAsGuest(): Promise<void> {
-    await this.database.auth.signOut();
+    await this.database.auth.signOut({ scope: 'local' });
     this.guest.start();
     this.currentUser.set(GUEST_USER);
   }
 
   /** Logs the current user or guest out and clears the user. */
   async signOut(): Promise<void> {
-    await this.database.auth.signOut();
+    await this.database.auth.signOut({ scope: 'local' });
     this.guest.stop();
     this.currentUser.set(null);
+  }
+
+  /**
+   * Clears the user and opens the login when the session was ended elsewhere.
+   * @param authEvent - Event of Supabase Auth.
+   */
+  private handleAuthEvent(authEvent: AuthChangeEvent): void {
+    if (authEvent !== 'SIGNED_OUT' || this.guest.isActive() || !this.isLoggedIn()) return;
+    this.currentUser.set(null);
+    this.router.navigate(['/login']);
   }
 
   /** Ends a running guest session before a real login or sign up starts. */
