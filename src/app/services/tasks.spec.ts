@@ -90,6 +90,8 @@ function setupGuestService() {
 }
 
 describe('Tasks', () => {
+  beforeEach(() => localStorage.clear());
+
   it('loads the tasks ordered by position and creation time', async () => {
     const { TASK_SERVICE, MOCK_CALLS } = setupService();
     expect(await TASK_SERVICE.loadTasks()).toBe(true);
