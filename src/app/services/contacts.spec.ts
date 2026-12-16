@@ -57,6 +57,8 @@ function setupGuestService(writeSpy: () => void, selectSpy: () => void) {
 }
 
 describe('Contacts', () => {
+  beforeEach(() => localStorage.clear());
+
   it('loads the contacts sorted by name', async () => {
     const CONTACT_SERVICE = setupService();
     expect(await CONTACT_SERVICE.loadContacts()).toBe(true);
