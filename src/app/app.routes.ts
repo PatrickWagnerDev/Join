@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './auth-guard';
+import { authGuard, guestOnlyGuard } from './auth-guard';
 import { Login } from './auth/login/login';
 import { SignUp } from './auth/sign-up/sign-up';
 import { Shell } from './layout/shell/shell';
@@ -23,7 +23,7 @@ export const routes: Routes = [
       { path: 'help', component: Help },
     ],
   },
-  { path: 'login', component: Login },
-  { path: 'sign-up', component: SignUp },
+  { path: 'login', component: Login, canActivate: [guestOnlyGuard] },
+  { path: 'sign-up', component: SignUp, canActivate: [guestOnlyGuard] },
   { path: '**', redirectTo: '' },
 ];
