@@ -24,6 +24,10 @@ export class SignUp {
   });
   readonly signUpForm = form(this.signUpModel, signUpSchema);
 
+  /**
+   * Validates the form, creates the account and opens the summary.
+   * @param submitEvent - Submit event of the form.
+   */
   async registerUser(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     const IS_REGISTERED = await submit(this.signUpForm, () => this.createAccount());
@@ -32,6 +36,10 @@ export class SignUp {
     this.toastsService.showToast('You Signed Up successfully');
   }
 
+  /**
+   * Sends the trimmed name and email and the password to the sign up.
+   * @returns Null on success, otherwise the error for a failed sign up.
+   */
   private async createAccount(): Promise<TreeValidationResult> {
     const { name: RAW_NAME, email: RAW_EMAIL, password: PASSWORD_VALUE } = this.signUpModel();
     const IS_CREATED = await this.authService
