@@ -105,6 +105,7 @@
 .contact-name {
   color: var(--color-text-primary);
   font-size: var(--font-size-s);
+  @include transition(color);
 }
 
 .contact-email {
