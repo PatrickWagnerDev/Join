@@ -1,20 +1,21 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, UrlTree } from '@angular/router';
-import { authGuard } from './auth-guard';
+import { authGuard, guestOnlyGuard } from './auth-guard';
 import { Auth } from './services/auth';
 
 /**
  * Runs the guard with a logged-in or logged-out user.
  * @param isLoggedIn - Whether the user is logged in.
+ * @param guard - Guard to run.
  * @returns The guard result and the router.
  */
-async function runGuard(isLoggedIn: boolean) {
+async function runGuard(isLoggedIn: boolean, guard = authGuard) {
   const RESTORE = vi.fn().mockResolvedValue(undefined);
   TestBed.configureTestingModule({
     providers: [{ provide: Auth, useValue: { restoreSession: RESTORE, isLoggedIn: signal(isLoggedIn) } }],
   });
-  const RESULT = await TestBed.runInInjectionContext(() => authGuard({} as never, {} as never));
+  const RESULT = await TestBed.runInInjectionContext(() => guard({} as never, {} as never));
   return { result: RESULT, router: TestBed.inject(Router), restore: RESTORE };
 }
 
@@ -32,5 +33,17 @@ describe('authGuard', () => {
   it('waits for the saved session first', async () => {
     const { restore } = await runGuard(false);
     expect(restore).toHaveBeenCalled();
+  });
+});
+
+describe('guestOnlyGuard', () => {
+  it('lets a visitor open the login', async () => {
+    const { result } = await runGuard(false, guestOnlyGuard);
+    expect(result).toBe(true);
+  });
+
+  it('sends a logged-in user to the start page', async () => {
+    const { result, router } = await runGuard(true, guestOnlyGuard);
+    expect(router.serializeUrl(result as UrlTree)).toBe('/');
   });
 });
