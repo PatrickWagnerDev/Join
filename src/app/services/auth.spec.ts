@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { Auth } from './auth';
 import { Contacts } from './contacts';
 import { GuestStorage } from './guest-storage';
@@ -20,6 +21,7 @@ function setupService(error: object | null = null, session: object | null = null
     signInWithPassword: vi.fn().mockResolvedValue({ data: { user: TEST_USER }, error }),
     signUp: vi.fn().mockResolvedValue({ data: { user: error ? null : TEST_USER }, error }),
     signOut: vi.fn().mockResolvedValue({ error: null }),
+    onAuthStateChange: vi.fn(),
   };
   const CONTACTS_MOCK = {
     allContacts: signal(contacts),
@@ -96,6 +98,28 @@ describe('Auth', () => {
     await service.signIn('zoe.weber@join-demo.test', 'testtest');
     await service.signOut();
     expect(service.isLoggedIn()).toBe(false);
+  });
+
+  it('removes the local session on logout, so it also works offline', async () => {
+    const { service, authMock } = setupService();
+    await service.signOut();
+    expect(authMock.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('opens the login when the session ends in another tab', async () => {
+    const { service, authMock } = setupService();
+    const NAVIGATE_SPY = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    await service.signIn('zoe.weber@join-demo.test', 'testtest');
+    authMock.onAuthStateChange.mock.calls[0][0]('SIGNED_OUT');
+    expect(service.isLoggedIn()).toBe(false);
+    expect(NAVIGATE_SPY).toHaveBeenCalledWith(['/login']);
+  });
+
+  it('keeps the guest when another tab logs out', async () => {
+    const { service, authMock } = setupService();
+    await service.signInAsGuest();
+    authMock.onAuthStateChange.mock.calls[0][0]('SIGNED_OUT');
+    expect(service.isLoggedIn()).toBe(true);
   });
 
   it('logs in as guest without a name and ends a real session', async () => {
