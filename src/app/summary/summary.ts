@@ -20,7 +20,7 @@ export class Summary {
   private readonly lastNavigation = this.router.currentNavigation() ?? this.router.lastSuccessfulNavigation();
   protected readonly taskSummary = computed(() => summarizeTasks(this.tasksService.allTasks(), getTodayIso()));
   protected readonly currentUser = inject(Auth).currentUser;
-  protected readonly greetingText = getGreeting(new Date().getHours());
+  protected readonly greetingText = getGreeting(new Date());
   protected readonly isSplashShown = this.lastNavigation?.extras.info === SPLASH_INFO;
 
   constructor() {
