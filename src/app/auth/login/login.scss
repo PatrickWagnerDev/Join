@@ -97,7 +97,6 @@
   text-decoration: none;
   padding: 0 var(--spacing-24);
   font-size: var(--font-size-xs);
-  @include transition(background-color);
 }
 
 .login-legal {

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { SPLASH_INFO } from '../../shared/greeting';
 import { Login } from './login';
 
 /**
@@ -70,7 +71,7 @@ describe('Login', () => {
     const { fixture, signIn, router } = setupPage(true);
     await submitForm(fixture, '  Patrick.Wagner@join-demo.test ', 'testtest');
     expect(signIn).toHaveBeenCalledWith('patrick.wagner@join-demo.test', 'testtest');
-    expect(router.navigate).toHaveBeenCalledWith(['/']);
+    expect(router.navigate).toHaveBeenCalledWith(['/'], { info: SPLASH_INFO });
   });
 
   it('shows a neutral error and stays on the page when the login fails', async () => {
@@ -86,7 +87,7 @@ describe('Login', () => {
     await fixture.whenStable();
     expect(signInAsGuest).toHaveBeenCalled();
     expect(signIn).not.toHaveBeenCalled();
-    expect(router.navigate).toHaveBeenCalledWith(['/']);
+    expect(router.navigate).toHaveBeenCalledWith(['/'], { info: SPLASH_INFO });
   });
 
   it('disables both buttons while the guest login runs', async () => {

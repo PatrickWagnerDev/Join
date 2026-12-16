@@ -89,7 +89,6 @@
   font-size: clamp(var(--font-size-xxs), 4cqi, var(--font-size-s));
   line-height: var(--line-height-default);
   cursor: pointer;
-  @include transition((background-color, box-shadow));
 
   &:hover {
     box-shadow: var(--shadow-hover);
@@ -176,7 +175,6 @@
 .secondary-button,
 .primary-button {
   cursor: pointer;
-  @include transition((background-color, box-shadow));
 }
 
 .secondary-button {
