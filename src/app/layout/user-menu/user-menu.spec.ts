@@ -14,7 +14,7 @@ import { UserMenu } from './user-menu';
 function renderMenu(userName = 'Zoe Weber') {
   const AUTH_MOCK = { currentUser: signal({ id: 'user-1', name: userName, email: '', color: '' }), signOut: vi.fn().mockResolvedValue(undefined) };
   const CONTACTS_MOCK = { allContacts: signal([{ id: 1 }]), selectContact: vi.fn() };
-  const TASKS_MOCK = { allTasks: signal([{ id: 1 }]) };
+  const TASKS_MOCK = { clearTasks: vi.fn() };
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
@@ -96,6 +96,6 @@ describe('UserMenu', () => {
     expect(MENU.authMock.signOut).toHaveBeenCalled();
     expect(NAVIGATE_SPY).toHaveBeenCalledWith(['/login']);
     expect(MENU.contactsMock.allContacts()).toEqual([]);
-    expect(MENU.tasksMock.allTasks()).toEqual([]);
+    expect(MENU.tasksMock.clearTasks).toHaveBeenCalled();
   });
 });

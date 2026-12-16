@@ -13,32 +13,34 @@
   <nav class="summary-tiles" aria-label="Task summary">
     <a class="summary-tile half-tile" routerLink="/board">
       <span class="tile-icon todo-icon"></span>
-      <span class="tile-metric"><strong class="metric-value">{{ taskSummary().statusCounts['todo'] }}</strong> To-do</span>
+      <span class="tile-metric"><strong class="metric-value">{{ showCount(taskSummary().statusCounts['todo']) }}</strong> To-do</span>
     </a>
     <a class="summary-tile half-tile" routerLink="/board">
       <span class="tile-icon done-icon"></span>
-      <span class="tile-metric"><strong class="metric-value">{{ taskSummary().statusCounts['done'] }}</strong> Done</span>
+      <span class="tile-metric"><strong class="metric-value">{{ showCount(taskSummary().statusCounts['done']) }}</strong> Done</span>
     </a>
     <a class="summary-tile wide-tile" routerLink="/board">
       <span class="tile-icon urgent-icon"></span>
-      <span class="tile-metric"><strong class="metric-value">{{ taskSummary().urgentCount }}</strong> Urgent</span>
+      <span class="tile-metric"><strong class="metric-value">{{ showCount(taskSummary().urgentCount) }}</strong> Urgent</span>
       <span class="tile-deadline">
         @if (taskSummary().nextDeadline; as nextDeadline) {
           <time class="deadline-date" [attr.datetime]="nextDeadline">{{ nextDeadline | date: 'MMMM d, y' }}</time>
           Upcoming Deadline
-        } @else {
+        } @else if (hasLoaded()) {
           No upcoming deadline
+        } @else {
+          –
         }
       </span>
     </a>
     <a class="summary-tile third-tile" routerLink="/board">
-      <span class="tile-metric"><strong class="metric-value">{{ taskSummary().taskCount }}</strong> Tasks in Board</span>
+      <span class="tile-metric"><strong class="metric-value">{{ showCount(taskSummary().taskCount) }}</strong> Tasks in Board</span>
     </a>
     <a class="summary-tile third-tile" routerLink="/board">
-      <span class="tile-metric"><strong class="metric-value">{{ taskSummary().statusCounts['in-progress'] }}</strong> Tasks in Progress</span>
+      <span class="tile-metric"><strong class="metric-value">{{ showCount(taskSummary().statusCounts['in-progress']) }}</strong> Tasks in Progress</span>
     </a>
     <a class="summary-tile third-tile" routerLink="/board">
-      <span class="tile-metric"><strong class="metric-value">{{ taskSummary().statusCounts['await-feedback'] }}</strong> Awaiting Feedback</span>
+      <span class="tile-metric"><strong class="metric-value">{{ showCount(taskSummary().statusCounts['await-feedback']) }}</strong> Awaiting Feedback</span>
     </a>
   </nav>
 </section>

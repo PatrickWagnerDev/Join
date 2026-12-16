@@ -103,6 +103,17 @@ describe('Tasks', () => {
     const { TASK_SERVICE } = setupService('tasks');
     expect(await TASK_SERVICE.loadTasks()).toBe(false);
     expect(TASK_SERVICE.allTasks()).toEqual([]);
+    expect(TASK_SERVICE.hasLoaded()).toBe(false);
+  });
+
+  it('marks the tasks as loaded until they are cleared', async () => {
+    const { TASK_SERVICE } = setupService();
+    expect(TASK_SERVICE.hasLoaded()).toBe(false);
+    await TASK_SERVICE.loadTasks();
+    expect(TASK_SERVICE.hasLoaded()).toBe(true);
+    TASK_SERVICE.clearTasks();
+    expect(TASK_SERVICE.hasLoaded()).toBe(false);
+    expect(TASK_SERVICE.allTasks()).toEqual([]);
   });
 
   it('creates a task at position 1 in an empty column', async () => {

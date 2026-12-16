@@ -29,9 +29,10 @@ const TEST_ROUTES: Routes = [
 /**
  * Provides the routes and the mocked services of the summary.
  * @param user - Logged-in user or null.
+ * @param isLoaded - Whether the tasks are loaded.
  */
-function provideSummary(user: UserData | null): void {
-  const TASKS_STUB = { allTasks: signal([]), loadTasks: async () => true };
+function provideSummary(user: UserData | null, isLoaded = true): void {
+  const TASKS_STUB = { allTasks: signal([]), hasLoaded: signal(isLoaded), loadTasks: async () => true };
   TestBed.configureTestingModule({
     providers: [
       provideRouter(TEST_ROUTES),
@@ -89,6 +90,21 @@ describe('Summary', () => {
     const TILE_LINKS = Array.from(SUMMARY_ELEMENT.querySelectorAll('a'));
     expect(TILE_LINKS.map((link) => link.getAttribute('href'))).toEqual(Array(6).fill('/board'));
     expect(SUMMARY_ELEMENT.textContent).toContain('No upcoming deadline');
+  });
+
+  it('shows zeros once the tasks are loaded', () => {
+    const METRIC_VALUES = createSummary(TEST_USER).nativeElement.querySelectorAll('.metric-value');
+    expect(Array.from<Element>(METRIC_VALUES).map((value) => value.textContent)).toEqual(Array(6).fill('0'));
+  });
+
+  it('shows dashes before the tasks are loaded', () => {
+    provideSummary(TEST_USER, false);
+    const SUMMARY_FIXTURE = TestBed.createComponent(Summary);
+    SUMMARY_FIXTURE.detectChanges();
+    const SUMMARY_ELEMENT: HTMLElement = SUMMARY_FIXTURE.nativeElement;
+    const METRIC_VALUES = Array.from(SUMMARY_ELEMENT.querySelectorAll('.metric-value'));
+    expect(METRIC_VALUES.map((value) => value.textContent)).toEqual(Array(6).fill('–'));
+    expect(SUMMARY_ELEMENT.textContent).not.toContain('No upcoming deadline');
   });
 
   it('greets a logged in user by name', () => {
