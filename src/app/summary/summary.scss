@@ -169,6 +169,13 @@
   }
 }
 
+@keyframes content-reveal {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 87rem) {
   .summary-page {
     column-gap: 2.5rem;
@@ -289,6 +296,11 @@
 
     .greeting-name {
       font-size: var(--font-size-xxl);
+    }
+
+    .summary-header,
+    .summary-tiles {
+      animation: content-reveal 500ms ease-in 1500ms backwards;
     }
   }
 }
