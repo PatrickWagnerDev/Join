@@ -124,7 +124,7 @@ Links tasks to their assigned contacts (many to many). The primary key is the pa
 
 ### Access
 
-Row Level Security is enabled on all tables. Since Join is a demo project, all users, including guests, share the same data and have full read and write access.
+Row Level Security is enabled on all tables. Since Join is a demo project, all users share the same data and have full read and write access. Guests see the same data, but their changes stay in the browser and are reset at the next guest login.
 
 ### Dummy Data
 

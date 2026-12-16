@@ -1,4 +1,4 @@
-<button type="button" class="avatar-button" aria-label="User menu" aria-haspopup="menu"
+<button #avatarButton type="button" class="avatar-button" aria-label="User menu"
   [attr.aria-expanded]="isOpen()" (click)="toggleList()">{{ initials() }}</button>
 @if (isOpen()) {
   <nav class="user-panel" aria-label="User menu">

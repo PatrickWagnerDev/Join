@@ -52,6 +52,10 @@
 }
 
 @media (max-width: $global-mobile-breakpoint) {
+  :host {
+    overflow-x: clip;
+  }
+
   .app-header {
     height: 5rem;
     padding: var(--spacing-20) var(--spacing-16);

@@ -74,6 +74,12 @@
   display: none;
 }
 
+@keyframes menu-slide-in {
+  from {
+    translate: calc(100% + var(--spacing-16)) 0;
+  }
+}
+
 @media (max-width: $global-mobile-breakpoint) {
   .avatar-button {
     width: 2.5rem;
@@ -83,5 +89,9 @@
 
   .help-item {
     display: flex;
+  }
+
+  .user-panel {
+    animation: menu-slide-in 100ms ease-out;
   }
 }
