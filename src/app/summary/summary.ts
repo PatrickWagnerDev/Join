@@ -19,11 +19,21 @@ export class Summary {
   private readonly router = inject(Router);
   private readonly lastNavigation = this.router.currentNavigation() ?? this.router.lastSuccessfulNavigation();
   protected readonly taskSummary = computed(() => summarizeTasks(this.tasksService.allTasks(), getTodayIso()));
+  protected readonly hasLoaded = this.tasksService.hasLoaded;
   protected readonly currentUser = inject(Auth).currentUser;
   protected readonly greetingText = getGreeting(new Date());
   protected readonly isSplashShown = this.lastNavigation?.extras.info === SPLASH_INFO;
 
   constructor() {
     this.tasksService.loadTasks();
+  }
+
+  /**
+   * Hides a count until the tasks are loaded.
+   * @param taskCount - Count of the loaded tasks.
+   * @returns The count, or a dash before loading.
+   */
+  protected showCount(taskCount: number): number | string {
+    return this.hasLoaded() ? taskCount : '–';
   }
 }
