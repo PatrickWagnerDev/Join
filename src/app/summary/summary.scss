@@ -5,7 +5,6 @@
   display: grid;
   grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
   gap: clamp(1.5rem, 5.5dvh, 3.5rem) 5rem;
-  box-sizing: border-box;
   max-width: 75.5rem;
   padding: var(--page-padding-top) 6rem clamp(1rem, 4dvh, 3rem) var(--page-padding-left);
 }
@@ -61,7 +60,6 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-24);
-  box-sizing: border-box;
   min-height: clamp(7rem, 16.4dvh, 10.5rem);
   padding: var(--spacing-8);
   border-radius: var(--radius-l);
@@ -176,7 +174,39 @@
   }
 }
 
+@keyframes greeting-move-in {
+  from {
+    translate: calc(50cqw - 50% - var(--greeting-left)) var(--greeting-shift);
+  }
+}
+
+:host(.greeting-splash) {
+  --splash-delay: 1000ms;
+
+  .summary-header,
+  .summary-tiles {
+    animation: content-reveal 500ms ease-in calc(var(--splash-delay) + 300ms) backwards;
+  }
+}
+
+@media (width > #{$global-mobile-breakpoint}) {
+  :host(.greeting-splash) {
+    --greeting-left: 44rem;
+    --greeting-shift: calc(50cqh - clamp(25rem, 15.5rem + 25cqh, 30.75rem));
+    container-type: size;
+
+    .user-greeting {
+      justify-self: start;
+      animation: greeting-move-in 500ms ease-in-out var(--splash-delay) backwards;
+    }
+  }
+}
+
 @media (max-width: 87rem) {
+  :host(.greeting-splash) {
+    --greeting-left: 41.5rem;
+  }
+
   .summary-page {
     column-gap: 2.5rem;
   }
@@ -191,6 +221,11 @@
 }
 
 @media (max-width: $global-tablet-breakpoint) {
+  :host(.greeting-splash) {
+    --greeting-left: 4rem;
+    --greeting-shift: calc(50cqh - 50% - 13rem);
+  }
+
   .summary-page {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -276,6 +311,7 @@
   }
 
   :host(.greeting-splash) {
+    --splash-delay: 1500ms;
     position: relative;
     isolation: isolate;
 
@@ -291,16 +327,11 @@
       background-color: var(--color-background);
       font-size: var(--font-size-xl);
       text-align: center;
-      animation: greeting-fade-out 500ms ease-in 1500ms forwards;
+      animation: greeting-fade-out 500ms ease-in var(--splash-delay) forwards;
     }
 
     .greeting-name {
       font-size: var(--font-size-xxl);
-    }
-
-    .summary-header,
-    .summary-tiles {
-      animation: content-reveal 500ms ease-in 1500ms backwards;
     }
   }
 }
