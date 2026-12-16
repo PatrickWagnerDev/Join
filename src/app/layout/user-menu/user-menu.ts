@@ -46,6 +46,6 @@ export class UserMenu extends Dropdown {
   private clearData(): void {
     this.contacts.selectContact(null);
     this.contacts.allContacts.set([]);
-    this.tasks.allTasks.set([]);
+    this.tasks.clearTasks();
   }
 }
