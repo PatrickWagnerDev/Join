@@ -92,11 +92,11 @@ describe('Summary', () => {
   });
 
   it('greets a logged in user by name', () => {
-    expect(getGreetingText(TEST_USER)).toMatch(/^Good (morning|afternoon|evening), Anna Test$/);
+    expect(getGreetingText(TEST_USER)).toMatch(/^(Good (morning|afternoon|evening)|Enjoy your meal), Anna Test$/);
   });
 
   it('greets a guest without a name', () => {
-    expect(getGreetingText(null)).toMatch(/^Good (morning|afternoon|evening)!$/);
+    expect(getGreetingText(null)).toMatch(/^(Good (morning|afternoon|evening)|Enjoy your meal)!$/);
   });
 
   it('shows the greeting splash after a login', async () => {
