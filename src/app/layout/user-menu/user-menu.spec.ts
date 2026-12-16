@@ -76,6 +76,16 @@ describe('UserMenu', () => {
     expect(MENU.element.querySelector('.user-panel')).toBeNull();
   });
 
+  it('moves the focus back to the avatar after escape', () => {
+    const MENU = renderMenu();
+    document.body.appendChild(MENU.element);
+    openMenu(MENU);
+    MENU.element.querySelector<HTMLButtonElement>('.menu-item:last-child')?.focus();
+    MENU.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(document.activeElement).toBe(MENU.element.querySelector('.avatar-button'));
+    MENU.element.remove();
+  });
+
   it('logs out, opens the login page and clears the loaded data', async () => {
     const MENU = renderMenu();
     const NAVIGATE_SPY = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
