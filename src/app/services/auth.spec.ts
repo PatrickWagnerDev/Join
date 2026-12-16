@@ -87,6 +87,13 @@ describe('Auth', () => {
     expect(contactsMock.createContact).not.toHaveBeenCalled();
   });
 
+  it('signs up even when the contact cannot be saved', async () => {
+    const { service, contactsMock } = setupService();
+    contactsMock.createContact.mockResolvedValue(null);
+    expect(await service.signUp('Zoe Weber', 'zoe.weber@join-demo.test', 'testtest')).toBe(true);
+    expect(service.isLoggedIn()).toBe(true);
+  });
+
   it('creates no contact when the sign up fails', async () => {
     const { service, contactsMock } = setupService({ message: 'taken' });
     expect(await service.signUp('Zoe Weber', 'zoe.weber@join-demo.test', 'testtest')).toBe(false);

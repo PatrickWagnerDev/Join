@@ -58,7 +58,7 @@ export class Auth {
    * @param name - Full name.
    * @param email - Email of the account.
    * @param password - Password of the account.
-   * @returns True if the account and the contact were created.
+   * @returns True if the account was created, even when its contact could not be saved.
    */
   async signUp(name: string, email: string, password: string): Promise<boolean> {
     this.leaveGuest();
@@ -69,8 +69,8 @@ export class Auth {
       .signUp({ email, password, options: { data: { name, color: COLOR } } });
     if (SIGNUP_ERROR || !SIGNUP_DATA.user) return false;
     this.currentUser.set(this.toUser(SIGNUP_DATA.user));
-    if (OWN_CONTACT) return true;
-    return (await this.contacts.createContact({ name, email, phone: DEFAULT_PHONE, color: COLOR })) !== null;
+    if (!OWN_CONTACT) await this.contacts.createContact({ name, email, phone: DEFAULT_PHONE, color: COLOR });
+    return true;
   }
 
   /**
