@@ -10,7 +10,7 @@ describe('LegalLinks', () => {
     LINKS_FIXTURE.detectChanges();
     const TEXT = LINKS_FIXTURE.nativeElement.textContent;
     expect(TEXT).toContain('Privacy Policy');
-    expect(TEXT).toContain('Legal notice');
+    expect(TEXT).toContain('Legal Notice');
   });
 
   it('links to the privacy policy and the legal notice', () => {
