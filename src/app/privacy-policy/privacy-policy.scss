@@ -1,0 +1,98 @@
+@use '../../styles/breakpoints' as *;
+@use '../../styles/mixins' as *;
+
+.privacy-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1875rem;
+  box-sizing: border-box;
+  padding: var(--page-padding-top) 6rem var(--spacing-48) var(--page-padding-left);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+  overflow-wrap: anywhere;
+}
+
+.privacy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title {
+  @include page-title;
+}
+
+.back-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.3125rem;
+  height: 2.3125rem;
+  padding: 0;
+  border-radius: var(--radius-round);
+  background-color: transparent;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.back-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.section-title {
+  margin-bottom: var(--spacing-16);
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-bold);
+}
+
+.privacy-section {
+  h3 {
+    margin: 1.2em 0 0.4em;
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-bold);
+  }
+
+  h4 {
+    margin: 1em 0 0.3em;
+    font-weight: var(--font-weight-bold);
+  }
+
+  p + p,
+  p + ul,
+  ul + p {
+    margin-top: 1.2em;
+  }
+
+  ul {
+    padding-left: 1.5em;
+    list-style: disc;
+  }
+
+  a {
+    color: var(--color-button-hover);
+  }
+}
+
+.privacy-source a {
+  color: var(--color-button-hover);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .privacy-page {
+    padding-right: var(--spacing-16);
+  }
+
+  .privacy-header {
+    align-items: flex-start;
+  }
+
+  .page-title {
+    font-size: var(--font-size-xxl);
+  }
+}
