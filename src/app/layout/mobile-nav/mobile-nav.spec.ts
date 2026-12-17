@@ -24,7 +24,7 @@ describe('MobileNav', () => {
     expect(renderNavLinks(true)).toEqual(['/summary', '/add-task', '/board', '/contacts']);
   });
 
-  it('shows only the login and the privacy policy to visitors', () => {
-    expect(renderNavLinks(false)).toEqual(['/login', '/privacy-policy']);
+  it('shows only the login and the legal pages to visitors', () => {
+    expect(renderNavLinks(false)).toEqual(['/login', '/privacy-policy', '/legal-notice']);
   });
 });

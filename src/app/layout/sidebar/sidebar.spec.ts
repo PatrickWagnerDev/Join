@@ -21,10 +21,10 @@ function renderSidebarLinks(isLoggedIn: boolean): (string | null)[] {
 
 describe('Sidebar', () => {
   it('links to the existing pages', () => {
-    expect(renderSidebarLinks(true)).toEqual(['/summary', '/add-task', '/board', '/contacts', '/privacy-policy']);
+    expect(renderSidebarLinks(true)).toEqual(['/summary', '/add-task', '/board', '/contacts', '/privacy-policy', '/legal-notice']);
   });
 
-  it('shows only the login and the privacy policy to visitors', () => {
-    expect(renderSidebarLinks(false)).toEqual(['/login', '/privacy-policy']);
+  it('shows only the login and the legal pages to visitors', () => {
+    expect(renderSidebarLinks(false)).toEqual(['/login', '/privacy-policy', '/legal-notice']);
   });
 });

@@ -84,11 +84,11 @@ a.menu-item {
 .sidebar-legal {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-20);
-  padding-left: 3.875rem;
+  gap: var(--spacing-4);
 }
 
 .legal-link {
+  padding: var(--spacing-8) 3.875rem;
   color: var(--color-icon-light);
   font-size: var(--font-size-xs);
   text-decoration: none;
@@ -100,6 +100,7 @@ a.menu-item {
   }
 
   &.is-active {
+    background-color: var(--color-button-active);
     color: var(--color-white);
   }
 }

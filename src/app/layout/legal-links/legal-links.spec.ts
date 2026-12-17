@@ -13,11 +13,11 @@ describe('LegalLinks', () => {
     expect(TEXT).toContain('Legal notice');
   });
 
-  it('links to the privacy policy', () => {
+  it('links to the privacy policy and the legal notice', () => {
     const LINKS_FIXTURE = TestBed.createComponent(LegalLinks);
     LINKS_FIXTURE.detectChanges();
-    const LINK = LINKS_FIXTURE.nativeElement.querySelector('a');
-    expect(LINK.getAttribute('href')).toBe('/privacy-policy');
+    const LINKS: HTMLAnchorElement[] = Array.from(LINKS_FIXTURE.nativeElement.querySelectorAll('a'));
+    expect(LINKS.map((link) => link.getAttribute('href'))).toEqual(['/privacy-policy', '/legal-notice']);
   });
 
   it('uses the light variant on request', () => {
