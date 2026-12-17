@@ -1,8 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { TreeValidationResult, form, submit } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { LegalLinks } from '../../layout/legal-links/legal-links';
 import { Auth } from '../../services/auth';
+import { Drafts } from '../../services/drafts';
 import { FormField } from '../../shared/form-field/form-field';
 import { SPLASH_INFO } from '../../shared/greeting';
 import { LoginFormModel, createLoginError, loginSchema } from '../../shared/validators/auth-validators';
@@ -19,6 +20,11 @@ export class Login {
   readonly loginModel = signal<LoginFormModel>({ email: '', password: '' });
   readonly loginForm = form(this.loginModel, loginSchema);
   protected readonly isStartingGuest = signal(false);
+
+  /** Keeps the input while the privacy policy is open. */
+  constructor() {
+    inject(Drafts).connectDraft('login', this.loginModel, inject(DestroyRef));
+  }
 
   /**
    * Validates the form, logs the user in and opens the summary.

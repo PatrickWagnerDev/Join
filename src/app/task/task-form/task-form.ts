@@ -1,6 +1,7 @@
-import { Component, input, linkedSignal, output, viewChild } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, input, linkedSignal, output, viewChild } from '@angular/core';
 import { FormField as FormFieldDirective, form, submit } from '@angular/forms/signals';
 import { NewTaskData, TaskCategory, TaskData, TaskPriority, TaskStatus } from '../../models/task-data';
+import { Drafts } from '../../services/drafts';
 import { getTodayIso, toDisplayDate, toIsoDate } from '../../shared/due-date';
 import { FormField } from '../../shared/form-field/form-field';
 import { TaskFormModel, taskSchema } from '../../shared/validators/task-validators';
@@ -20,13 +21,16 @@ const PRIORITY_OPTIONS: { value: TaskPriority; label: string }[] = [
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
 })
-export class TaskForm {
+export class TaskForm implements OnInit {
+  private readonly draftsService = inject(Drafts);
+  private readonly destroyRef = inject(DestroyRef);
   readonly initialStatus = input<TaskStatus>('todo');
   readonly editedTask = input<TaskData | null>(null);
   readonly submitLabel = input('Create Task');
   readonly isSaving = input(false);
   readonly saveErrorText = input('');
   readonly isCancelable = input(false);
+  readonly draftName = input('');
   readonly taskSubmitted = output<NewTaskData>();
   readonly formCancelled = output<void>();
   readonly taskModel = linkedSignal<TaskFormModel>(() => this.toFormModel(this.editedTask()));
@@ -34,6 +38,11 @@ export class TaskForm {
   protected readonly priorityOptions = PRIORITY_OPTIONS;
   protected readonly todayIso = getTodayIso();
   private readonly subtaskEditor = viewChild(SubtaskEditor);
+
+  /** Keeps the input of a named form while the privacy policy is open. */
+  ngOnInit(): void {
+    if (this.draftName()) this.draftsService.connectDraft(this.draftName(), this.taskModel, this.destroyRef);
+  }
 
   /**
    * Validates the form and emits the new task values.
