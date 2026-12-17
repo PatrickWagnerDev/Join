@@ -71,16 +71,21 @@ a.nav-tab {
 
 .nav-legal {
   display: flex;
-  gap: var(--spacing-16);
 }
 
 .legal-link {
+  display: flex;
+  align-items: center;
+  height: 4.75rem;
+  padding: 0 var(--spacing-8);
+  border-radius: 1rem;
   color: var(--color-icon-light);
   font-size: var(--font-size-xxs);
   text-decoration: none;
   white-space: nowrap;
 
   &.is-active {
+    background-color: var(--color-button-active);
     color: var(--color-white);
   }
 }
