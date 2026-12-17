@@ -1,14 +1,24 @@
 <nav class="mobile-nav">
-  <a class="nav-tab" routerLink="/summary" routerLinkActive="is-active">
-    <span class="tab-icon summary-icon"></span>Summary
-  </a>
-  <a class="nav-tab" routerLink="/add-task" routerLinkActive="is-active">
-    <span class="tab-icon add-task-icon"></span>Add Task
-  </a>
-  <a class="nav-tab" routerLink="/board" routerLinkActive="is-active">
-    <span class="tab-icon board-icon"></span>Board
-  </a>
-  <a class="nav-tab" routerLink="/contacts" routerLinkActive="is-active">
-    <span class="tab-icon contacts-icon"></span>Contacts
-  </a>
+  @if (isLoggedIn()) {
+    <a class="nav-tab" routerLink="/summary" routerLinkActive="is-active">
+      <span class="tab-icon summary-icon"></span>Summary
+    </a>
+    <a class="nav-tab" routerLink="/add-task" routerLinkActive="is-active">
+      <span class="tab-icon add-task-icon"></span>Add Task
+    </a>
+    <a class="nav-tab" routerLink="/board" routerLinkActive="is-active">
+      <span class="tab-icon board-icon"></span>Board
+    </a>
+    <a class="nav-tab" routerLink="/contacts" routerLinkActive="is-active">
+      <span class="tab-icon contacts-icon"></span>Contacts
+    </a>
+  } @else {
+    <a class="nav-tab" routerLink="/login">
+      <span class="tab-icon login-icon"></span>Log In
+    </a>
+    <span class="nav-legal">
+      <a class="legal-link" routerLink="/privacy-policy" routerLinkActive="is-active">Privacy Policy</a>
+      <span class="legal-link">Legal Notice</span>
+    </span>
+  }
 </nav>

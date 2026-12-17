@@ -77,6 +77,10 @@ a.menu-item {
   mask-image: url('/assets/summary_page/contacts.svg');
 }
 
+.login-icon {
+  mask-image: url('/assets/back-to-login.svg');
+}
+
 .sidebar-legal {
   display: flex;
   flex-direction: column;
@@ -87,11 +91,16 @@ a.menu-item {
 .legal-link {
   color: var(--color-icon-light);
   font-size: var(--font-size-xs);
+  text-decoration: none;
   @include transition(color);
 
   &:hover {
     color: var(--color-button-hover);
     font-weight: var(--font-weight-bold);
+  }
+
+  &.is-active {
+    color: var(--color-white);
   }
 }
 
