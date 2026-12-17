@@ -14,10 +14,6 @@ import { Tasks } from './tasks';
 @Component({ selector: 'app-empty', template: '' })
 class Empty {}
 
-const SIGN_UP_VALUES = {
-  name: 'Zoe Weber', email: 'zoe.weber@join-demo.test', password: 'abc123', confirmedPassword: 'abc', isPrivacyAccepted: true,
-};
-
 /**
  * Creates a router with the real form pages and mocked services.
  * @returns The harness to open pages.
@@ -46,47 +42,57 @@ function findTaskForm(harness: RouterTestingHarness): TaskForm {
   return harness.routeDebugElement!.query(By.directive(TaskForm)).componentInstance;
 }
 
+/**
+ * Opens the add task page and types a title.
+ * @param harness - Harness of the router.
+ */
+async function typeTask(harness: RouterTestingHarness): Promise<void> {
+  await harness.navigateByUrl('/add-task', AddTask);
+  findTaskForm(harness).taskModel.update((taskModel) => ({
+    ...taskModel, title: 'Plan', priority: 'urgent', subtasks: [{ title: 'Step', done: false }],
+  }));
+}
+
 describe('Drafts', () => {
-  it('restores the sign up after the privacy policy', async () => {
-    const HARNESS = await setupRouter();
-    (await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel.set(SIGN_UP_VALUES);
-    await HARNESS.navigateByUrl('/privacy-policy');
-    const SIGN_UP_PAGE = await HARNESS.navigateByUrl('/sign-up', SignUp);
-    expect(SIGN_UP_PAGE.signUpModel()).toEqual(SIGN_UP_VALUES);
-  });
-
-  it('restores the login after the privacy policy', async () => {
-    const HARNESS = await setupRouter();
-    const LOGIN_VALUES = { email: 'zoe.weber@join-demo.test', password: 'abc123' };
-    (await HARNESS.navigateByUrl('/login', Login)).loginModel.set(LOGIN_VALUES);
-    await HARNESS.navigateByUrl('/privacy-policy');
-    expect((await HARNESS.navigateByUrl('/login', Login)).loginModel()).toEqual(LOGIN_VALUES);
-  });
-
   it('restores the new task after the privacy policy', async () => {
     const HARNESS = await setupRouter();
-    await HARNESS.navigateByUrl('/add-task?status=in-progress', AddTask);
-    findTaskForm(HARNESS).taskModel.update((taskModel) => ({
-      ...taskModel, title: 'Plan', priority: 'urgent', subtasks: [{ title: 'Step', done: false }],
-    }));
+    await typeTask(HARNESS);
     const TYPED_VALUES = findTaskForm(HARNESS).taskModel();
     await HARNESS.navigateByUrl('/privacy-policy');
-    await HARNESS.navigateByUrl('/add-task?status=in-progress', AddTask);
+    await HARNESS.navigateByUrl('/add-task', AddTask);
     expect(findTaskForm(HARNESS).taskModel()).toEqual(TYPED_VALUES);
   });
 
   it('forgets the input when another page follows the privacy policy', async () => {
     const HARNESS = await setupRouter();
-    (await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel.set(SIGN_UP_VALUES);
+    await typeTask(HARNESS);
     await HARNESS.navigateByUrl('/privacy-policy');
-    await HARNESS.navigateByUrl('/login');
-    expect((await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel().name).toBe('');
+    await HARNESS.navigateByUrl('/board');
+    await HARNESS.navigateByUrl('/add-task', AddTask);
+    expect(findTaskForm(HARNESS).taskModel().title).toBe('');
   });
 
   it('does not keep the input when the form is left for another page', async () => {
     const HARNESS = await setupRouter();
-    (await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel.set(SIGN_UP_VALUES);
-    await HARNESS.navigateByUrl('/login');
-    expect((await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel().password).toBe('');
+    await typeTask(HARNESS);
+    await HARNESS.navigateByUrl('/board');
+    await HARNESS.navigateByUrl('/add-task', AddTask);
+    expect(findTaskForm(HARNESS).taskModel().title).toBe('');
+  });
+
+  it('never keeps the input of the login', async () => {
+    const HARNESS = await setupRouter();
+    (await HARNESS.navigateByUrl('/login', Login)).loginModel.set({ email: 'zoe.weber@join-demo.test', password: 'abc123' });
+    await HARNESS.navigateByUrl('/privacy-policy');
+    expect((await HARNESS.navigateByUrl('/login', Login)).loginModel()).toEqual({ email: '', password: '' });
+  });
+
+  it('never keeps the input of the sign up', async () => {
+    const HARNESS = await setupRouter();
+    (await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel.update((signUpModel) => ({
+      ...signUpModel, name: 'Zoe Weber', password: 'abc123',
+    }));
+    await HARNESS.navigateByUrl('/privacy-policy');
+    expect((await HARNESS.navigateByUrl('/sign-up', SignUp)).signUpModel()).toMatchObject({ name: '', password: '' });
   });
 });
