@@ -8,14 +8,16 @@ import { Auth } from './services/auth';
  * Runs the guard with a logged-in or logged-out user.
  * @param isLoggedIn - Whether the user is logged in.
  * @param guard - Guard to run.
+ * @param routeData - Data of the opened page.
  * @returns The guard result and the router.
  */
-async function runGuard(isLoggedIn: boolean, guard = authGuard) {
+async function runGuard(isLoggedIn: boolean, guard = authGuard, routeData: object = {}) {
   const RESTORE = vi.fn().mockResolvedValue(undefined);
   TestBed.configureTestingModule({
     providers: [{ provide: Auth, useValue: { restoreSession: RESTORE, isLoggedIn: signal(isLoggedIn) } }],
   });
-  const RESULT = await TestBed.runInInjectionContext(() => guard({} as never, {} as never));
+  const ROUTE = { data: routeData } as never;
+  const RESULT = await TestBed.runInInjectionContext(() => guard(ROUTE, {} as never));
   return { result: RESULT, router: TestBed.inject(Router), restore: RESTORE };
 }
 
@@ -28,6 +30,11 @@ describe('authGuard', () => {
   it('redirects a visitor to the login', async () => {
     const { result, router } = await runGuard(false);
     expect(router.serializeUrl(result as UrlTree)).toBe('/login');
+  });
+
+  it('lets a visitor open a public page', async () => {
+    const { result } = await runGuard(false, authGuard, { isPublic: true });
+    expect(result).toBe(true);
   });
 
   it('waits for the saved session first', async () => {
