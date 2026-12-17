@@ -65,6 +65,26 @@ a.nav-tab {
   mask-image: url('/assets/summary_page/contacts.svg');
 }
 
+.login-icon {
+  mask-image: url('/assets/back-to-login.svg');
+}
+
+.nav-legal {
+  display: flex;
+  gap: var(--spacing-16);
+}
+
+.legal-link {
+  color: var(--color-icon-light);
+  font-size: var(--font-size-xxs);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &.is-active {
+    color: var(--color-white);
+  }
+}
+
 @media (max-width: $global-mobile-breakpoint) {
   :host {
     display: block;
