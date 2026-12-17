@@ -39,7 +39,7 @@ describe('PrivacyPolicy', () => {
     const { fixture } = renderPrivacyPolicy(null);
     const ELEMENT: HTMLElement = fixture.nativeElement;
     expect(ELEMENT.querySelector('h1')?.textContent).toBe('Privacy Policy');
-    expect(ELEMENT.querySelectorAll('.privacy-section').length).toBeGreaterThan(0);
+    expect(ELEMENT.querySelectorAll('.legal-section').length).toBeGreaterThan(0);
   });
 
   it('goes back to the last page', () => {
