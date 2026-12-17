@@ -8,12 +8,13 @@ import { AddTask } from './task/add-task/add-task';
 import { Board } from './board/board';
 import { Summary } from './summary/summary';
 import { Help } from './help/help';
+import { PrivacyPolicy } from './privacy-policy/privacy-policy';
 
 export const routes: Routes = [
   {
     path: '',
     component: Shell,
-    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'summary', pathMatch: 'full' },
       { path: 'summary', component: Summary },
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: 'board', component: Board },
       { path: 'contacts', component: Contact },
       { path: 'help', component: Help },
+      { path: 'privacy-policy', component: PrivacyPolicy, data: { isPublic: true } },
     ],
   },
   { path: 'login', component: Login, canActivate: [guestOnlyGuard] },
