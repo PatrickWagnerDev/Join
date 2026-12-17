@@ -12,6 +12,7 @@
   align-items: center;
   color: var(--color-icon-muted);
   font-size: var(--font-size-xs);
+  text-decoration: none;
   @include transition(color);
 
   &::after {
