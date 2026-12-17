@@ -9,6 +9,7 @@ import { Board } from './board/board';
 import { Summary } from './summary/summary';
 import { Help } from './help/help';
 import { PrivacyPolicy } from './privacy-policy/privacy-policy';
+import { LegalNotice } from './legal-notice/legal-notice';
 
 export const routes: Routes = [
   {
@@ -23,6 +24,7 @@ export const routes: Routes = [
       { path: 'contacts', component: Contact },
       { path: 'help', component: Help },
       { path: 'privacy-policy', component: PrivacyPolicy, data: { isPublic: true } },
+      { path: 'legal-notice', component: LegalNotice, data: { isPublic: true } },
     ],
   },
   { path: 'login', component: Login, canActivate: [guestOnlyGuard] },
