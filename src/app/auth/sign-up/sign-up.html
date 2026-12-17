@@ -10,7 +10,7 @@
       <app-form-field [fieldTree]="signUpForm.confirmedPassword" placeholderText="Confirm Password" inputType="password" autoComplete="new-password" iconSource="assets/icons/lock.svg" />
       <label class="privacy-label">
         <input type="checkbox" class="privacy-checkbox" [formField]="signUpForm.isPrivacyAccepted" />
-        <span>I accept the <span class="privacy-link">Privacy policy</span></span>
+        <span>I accept the <a class="privacy-link" routerLink="/privacy-policy">Privacy policy</a></span>
       </label>
       <p class="submit-error" role="alert">{{ signUpForm().errors()[0]?.message }}</p>
       <button type="submit" class="primary-button" [disabled]="!signUpForm().valid() || signUpForm().submitting()">Sign up</button>

@@ -61,6 +61,11 @@ describe('SignUp', () => {
     expect(SUBMIT_BUTTON.disabled).toBe(false);
   });
 
+  it('links the privacy policy', () => {
+    const { page } = setupPage(true);
+    expect(page.querySelector('.privacy-link')!.getAttribute('href')).toBe('/privacy-policy');
+  });
+
   it('signs up, opens the summary and shows the toast', async () => {
     const { fixture, signUp, router } = setupPage(true);
     await submitPage(fixture);
