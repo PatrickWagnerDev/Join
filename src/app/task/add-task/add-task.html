@@ -1,5 +1,5 @@
 <section class="add-task-page page-inner">
   <h1 class="page-title">Add Task</h1>
-  <app-task-form [initialStatus]="presetStatus()" [isSaving]="isSaving()" [saveErrorText]="saveErrorText()"
-    (taskSubmitted)="saveTask($event)" />
+  <app-task-form draftName="add-task" [initialStatus]="presetStatus()" [isSaving]="isSaving()"
+    [saveErrorText]="saveErrorText()" (taskSubmitted)="saveTask($event)" />
 </section>
