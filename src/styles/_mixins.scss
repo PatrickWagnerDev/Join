@@ -1,4 +1,6 @@
-$transition-duration: 100ms;
+@use 'breakpoints' as *;
+
+$transition-duration: 175ms;
 
 @mixin transition($properties: all) {
   transition-property: $properties;
@@ -26,16 +28,40 @@ $transition-duration: 100ms;
   line-height: var(--line-height-default);
 }
 
+@mixin auth-logo {
+  position: absolute;
+  top: 4.1875rem;
+  left: 4.8125rem;
+  width: 6.3125rem;
+
+  @media (max-width: $global-mobile-breakpoint) {
+    top: var(--spacing-24);
+    left: var(--spacing-24);
+    width: 3.75rem;
+  }
+}
+
+@mixin auth-legal {
+  position: absolute;
+  right: 0;
+  bottom: var(--spacing-24);
+  left: 0;
+}
+
 @mixin scroll-list($item-height, $gap, $visible-items: 3) {
   max-height: calc(#{$visible-items} * #{$item-height} + #{$visible-items - 1} * #{$gap});
   overflow-y: auto;
 }
 
-@mixin avatar($size) {
+@mixin flex-center {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+}
+
+@mixin avatar($size) {
+  @include flex-center;
+  flex-shrink: 0;
   box-sizing: border-box;
   width: $size;
   height: $size;
@@ -75,6 +101,105 @@ $transition-duration: 100ms;
   height: $height;
   background-color: var(--priority-color);
   mask: var(--priority-icon) center / contain no-repeat;
+}
+
+@mixin legal-page($section-gap) {
+  .legal-page {
+    display: flex;
+    flex-direction: column;
+    gap: $section-gap;
+    box-sizing: border-box;
+    padding: var(--page-padding-top) 6rem var(--spacing-48) var(--page-padding-left);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-default);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .page-title {
+    @include page-title;
+  }
+
+  .back-button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.3125rem;
+    height: 2.3125rem;
+    padding: 0;
+    border-radius: var(--radius-round);
+    background-color: transparent;
+    cursor: pointer;
+    @include transition(background-color);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-surface-hover);
+    }
+  }
+
+  .back-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .section-title {
+    margin-bottom: var(--spacing-16);
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .legal-section {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    h3 {
+      margin: 1.2em 0 0.4em;
+      font-size: var(--font-size-s);
+      font-weight: var(--font-weight-bold);
+    }
+
+    h4 {
+      margin: 1em 0 0.3em;
+      font-weight: var(--font-weight-bold);
+    }
+
+    p + p,
+    p + ul,
+    ul + p {
+      margin-top: 1.2em;
+    }
+
+    ul {
+      padding-left: 1.5em;
+      list-style: disc;
+    }
+  }
+
+  .legal-section a,
+  .legal-source a {
+    color: var(--color-button-hover);
+  }
+
+  @media (max-width: $global-mobile-breakpoint) {
+    .legal-page {
+      padding-right: var(--spacing-16);
+    }
+
+    .legal-header {
+      align-items: flex-start;
+    }
+
+    .page-title {
+      font-size: var(--font-size-xxl);
+    }
+  }
 }
 
 @mixin priority-variants {

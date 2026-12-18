@@ -1,0 +1,116 @@
+@use '../../styles/breakpoints' as *;
+@use '../../styles/mixins' as *;
+
+.help-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  box-sizing: border-box;
+  padding: var(--page-padding-top) 6rem var(--spacing-48) var(--page-padding-left);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
+.help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title {
+  @include page-title;
+}
+
+.back-button {
+  display: grid;
+  place-items: center;
+  width: 2.3125rem;
+  height: 2.3125rem;
+  padding: 0;
+  border-radius: var(--radius-round);
+  background-color: transparent;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.back-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.join-name,
+.mail-link {
+  color: var(--color-button-hover);
+}
+
+.mail-link {
+  overflow-wrap: anywhere;
+}
+
+.section-title,
+.closing-text {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-bold);
+}
+
+.section-title {
+  margin-bottom: var(--spacing-16);
+}
+
+.help-section p + p,
+.help-step p + p {
+  margin-top: 1.2em;
+}
+
+.help-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-16);
+  padding: 0;
+  list-style: none;
+  counter-reset: help-step;
+}
+
+.help-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 2.1875rem;
+  counter-increment: help-step;
+
+  &::before {
+    content: counter(help-step) '.';
+    grid-row: 1;
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+  }
+
+  > * {
+    grid-column: 2;
+  }
+}
+
+.step-title {
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .help-page {
+    padding-right: var(--spacing-16);
+  }
+
+  .help-header {
+    align-items: flex-start;
+    margin-bottom: var(--spacing-8);
+  }
+
+  .page-title {
+    font-size: var(--font-size-xxl);
+  }
+}

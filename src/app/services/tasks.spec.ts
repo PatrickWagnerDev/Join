@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { GuestStorage } from './guest-storage';
 import { Tasks } from './tasks';
 import { Supabase } from './supabase';
 import { NewTaskData } from '../models/task-data';
@@ -38,10 +39,8 @@ const NEW_TASK: NewTaskData = {
  */
 function createQuery(table: string, mockCalls: MockCall[], failingTable: string | null) {
   let isSingle = false;
-  const QUERY_ERROR = table === failingTable ? { message: 'failed' } : null;
   const QUERY_MOCK: Record<string, unknown> = {
-    then: (resolve: (value: object) => void) =>
-      resolve({ data: isSingle ? { id: 99 } : TEST_ROWS, error: QUERY_ERROR }),
+    then: (resolve: (value: object) => void) => resolve({ data: isSingle ? { id: 99 } : TEST_ROWS, error: table === failingTable ? { message: 'failed' } : null }),
   };
   for (const METHOD of ['select', 'order', 'insert', 'update', 'delete', 'eq', 'single']) {
     QUERY_MOCK[METHOD] = (...args: unknown[]) => {
@@ -76,7 +75,21 @@ function findCalls(mockCalls: MockCall[], table: string, method: string): MockCa
   return mockCalls.filter((call) => call.table === table && call.method === method);
 }
 
+/**
+ * Creates the task service in a guest session.
+ * @returns The task service, the recorded calls and the guest storage.
+ */
+function setupGuestService() {
+  localStorage.clear();
+  const SETUP = setupService();
+  const GUEST_STORAGE = TestBed.inject(GuestStorage);
+  GUEST_STORAGE.startSession();
+  return { ...SETUP, GUEST_STORAGE };
+}
+
 describe('Tasks', () => {
+  beforeEach(() => localStorage.clear());
+
   it('loads the tasks ordered by position and creation time', async () => {
     const { TASK_SERVICE, MOCK_CALLS } = setupService();
     expect(await TASK_SERVICE.loadTasks()).toBe(true);
@@ -87,6 +100,17 @@ describe('Tasks', () => {
   it('returns false and keeps the list empty when loading fails', async () => {
     const { TASK_SERVICE } = setupService('tasks');
     expect(await TASK_SERVICE.loadTasks()).toBe(false);
+    expect(TASK_SERVICE.allTasks()).toEqual([]);
+    expect(TASK_SERVICE.hasLoaded()).toBe(false);
+  });
+
+  it('marks the tasks as loaded until they are cleared', async () => {
+    const { TASK_SERVICE } = setupService();
+    expect(TASK_SERVICE.hasLoaded()).toBe(false);
+    await TASK_SERVICE.loadTasks();
+    expect(TASK_SERVICE.hasLoaded()).toBe(true);
+    TASK_SERVICE.clearTasks();
+    expect(TASK_SERVICE.hasLoaded()).toBe(false);
     expect(TASK_SERVICE.allTasks()).toEqual([]);
   });
 
@@ -207,5 +231,45 @@ describe('Tasks', () => {
     await TASK_SERVICE.loadTasks();
     expect(await TASK_SERVICE.deleteSubtask(5)).toBe(true);
     expect(TASK_SERVICE.allTasks()[0].subtasks).toEqual([]);
+  });
+
+  it('creates, edits, moves and deletes tasks only locally for a guest', async () => {
+    const { TASK_SERVICE, MOCK_CALLS } = setupGuestService();
+    await TASK_SERVICE.loadTasks();
+    await TASK_SERVICE.createTask(NEW_TASK);
+    await TASK_SERVICE.updateTask({ ...NEW_TASK, id: 1, position: 1, title: 'Changed task' });
+    await TASK_SERVICE.changeStatus(2, 'done', 1);
+    await TASK_SERVICE.toggleSubtask(5, true);
+    await TASK_SERVICE.renameSubtask(5, 'Renamed');
+    await TASK_SERVICE.deleteSubtask(5);
+    await TASK_SERVICE.deleteTask(2);
+    const WRITE_CALLS = MOCK_CALLS.filter((call) => ['insert', 'update', 'delete'].includes(call.method));
+    expect(WRITE_CALLS).toEqual([]);
+    expect(TASK_SERVICE.allTasks().map((task) => task.title)).toEqual(['Changed task', 'New task']);
+  });
+
+  it('gives new guest tasks and subtasks negative local ids', async () => {
+    const { TASK_SERVICE } = setupGuestService();
+    await TASK_SERVICE.createTask(NEW_TASK);
+    const LOCAL_TASK = TASK_SERVICE.allTasks()[0];
+    expect(LOCAL_TASK.id).toBeLessThan(0);
+    expect(LOCAL_TASK.subtasks[0].id).toBeLessThan(0);
+  });
+
+  it('reloads the guest tasks from the local storage instead of Supabase', async () => {
+    const { TASK_SERVICE, MOCK_CALLS } = setupGuestService();
+    await TASK_SERVICE.loadTasks();
+    await TASK_SERVICE.deleteTask(2);
+    await TASK_SERVICE.loadTasks();
+    expect(findCalls(MOCK_CALLS, 'tasks', 'select')).toHaveLength(1);
+    expect(TASK_SERVICE.allTasks().map((task) => task.id)).toEqual([1]);
+  });
+
+  it('removes contacts the guest deleted from the local tasks', async () => {
+    const { TASK_SERVICE, GUEST_STORAGE } = setupGuestService();
+    await TASK_SERVICE.loadTasks();
+    GUEST_STORAGE.saveValue('contacts', [{ id: 11 }]);
+    await TASK_SERVICE.loadTasks();
+    expect(TASK_SERVICE.allTasks()[0].assignedContactIds).toEqual([]);
   });
 });

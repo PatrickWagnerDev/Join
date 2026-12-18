@@ -77,21 +77,32 @@ a.menu-item {
   mask-image: url('/assets/summary_page/contacts.svg');
 }
 
+.login-icon {
+  mask-image: url('/assets/back-to-login.svg');
+}
+
 .sidebar-legal {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-20);
-  padding-left: 3.875rem;
+  gap: var(--spacing-4);
 }
 
 .legal-link {
+  padding: var(--spacing-8) 0 var(--spacing-8) 3.875rem;
   color: var(--color-icon-light);
+  white-space: nowrap;
   font-size: var(--font-size-xs);
+  text-decoration: none;
   @include transition(color);
 
   &:hover {
     color: var(--color-button-hover);
     font-weight: var(--font-weight-bold);
+  }
+
+  &.is-active {
+    background-color: var(--color-button-active);
+    color: var(--color-white);
   }
 }
 

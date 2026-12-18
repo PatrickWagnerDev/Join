@@ -2,6 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { TaskStatus } from '../../models/task-data';
 import { MoveMenu } from './move-menu';
 
+/**
+ * Creates the menu for a task in progress and opens it.
+ * @returns The fixture and the menu element.
+ */
 function createMenu() {
   const MENU_FIXTURE = TestBed.createComponent(MoveMenu);
   MENU_FIXTURE.componentRef.setInput('currentStatus', 'in-progress');

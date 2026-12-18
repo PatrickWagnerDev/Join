@@ -12,11 +12,8 @@ const TEST_CONTACT = { id: 1, name: 'Anton Mayer', email: 'anton@test.de', phone
  */
 function createPage() {
   const CONTACT_MOCK = {
-    allContacts: signal([TEST_CONTACT]),
-    selectedContact: signal(TEST_CONTACT),
-    selectedContactId: signal(1),
-    selectContact: vi.fn(),
-    loadContacts: vi.fn(),
+    allContacts: signal([TEST_CONTACT]), selectedContact: signal(TEST_CONTACT), selectedContactId: signal(1),
+    selectContact: vi.fn(), loadContacts: vi.fn(),
   };
   TestBed.configureTestingModule({
     providers: [{ provide: Contacts, useValue: CONTACT_MOCK }, { provide: Tasks, useValue: {} }],
@@ -40,5 +37,14 @@ describe('Contact', () => {
     CONTACT_PAGE.closeOverlay();
     PAGE_FIXTURE.detectChanges();
     expect(PAGE_FIXTURE.nativeElement.querySelector('.contact-overlay')).toBeNull();
+  });
+
+  it.each(['add', 'edit', 'delete'] as const)('starts closing the %s dialog on a backdrop click', (overlayKind) => {
+    const { PAGE_FIXTURE, CONTACT_PAGE } = createPage();
+    CONTACT_PAGE.openOverlay(overlayKind);
+    PAGE_FIXTURE.detectChanges();
+    PAGE_FIXTURE.nativeElement.querySelector('.contact-overlay').dispatchEvent(new MouseEvent('mousedown'));
+    PAGE_FIXTURE.detectChanges();
+    expect(PAGE_FIXTURE.nativeElement.querySelector('.is-closing')).not.toBeNull();
   });
 });

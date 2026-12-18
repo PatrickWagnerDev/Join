@@ -1,0 +1,97 @@
+@use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  position: relative;
+}
+
+.avatar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-option-hover);
+  }
+}
+
+.user-panel {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--spacing-8));
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  min-width: 9.375rem;
+  padding: var(--spacing-8) 0.625rem;
+  border-radius: var(--radius-m) 0 var(--radius-m) var(--radius-m);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-surface);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 2.875rem;
+  padding: var(--spacing-8) var(--spacing-16);
+  border: unset;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--color-border-medium);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  @include transition((background-color, color));
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-nav-hover);
+    color: var(--color-white);
+  }
+}
+
+.help-item {
+  display: none;
+}
+
+@keyframes menu-slide-in {
+  from {
+    translate: calc(100% + var(--spacing-16)) 0;
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .avatar-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: var(--font-size-xs);
+  }
+
+  .help-item {
+    display: flex;
+  }
+
+  .user-panel {
+    animation: menu-slide-in $transition-duration ease-out;
+  }
+}

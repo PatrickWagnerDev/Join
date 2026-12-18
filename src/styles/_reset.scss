@@ -27,3 +27,7 @@ button,
 a {
   @include transition((background-color, color, border-color, box-shadow, opacity));
 }
+
+input[type='checkbox']:checked {
+  @include transition(background-color);
+}

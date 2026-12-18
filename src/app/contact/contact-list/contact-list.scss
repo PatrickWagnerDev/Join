@@ -105,6 +105,7 @@
 .contact-name {
   color: var(--color-text-primary);
   font-size: var(--font-size-s);
+  @include transition(color);
 }
 
 .contact-email {
@@ -136,7 +137,7 @@
   .add-button {
     position: fixed;
     z-index: 1;
-    right: 1rem;
+    right: var(--spacing-16);
     bottom: var(--mobile-fab-bottom);
     width: 3.5rem;
     height: 3.5rem;

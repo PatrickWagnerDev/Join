@@ -28,6 +28,7 @@ export class Contact {
     return async () => !!TARGET_CONTACT && this.removeContact(TARGET_CONTACT.id);
   });
   private readonly contactList = viewChild.required(ContactList);
+  private readonly openDialog = viewChild<Dialog>('openDialog');
 
   /**
    * Opens a dialog for the selected contact.
@@ -44,13 +45,12 @@ export class Contact {
   }
 
   /**
-   * Starts closing a dialog when the click hits the backdrop, not the dialog itself.
+   * Starts closing the open dialog when the click hits the backdrop, not the dialog itself.
    * @param pointerEvent - Mouse down event of the backdrop.
-   * @param openDialog - Dialog inside the backdrop.
    */
-  closeOnBackdrop(pointerEvent: MouseEvent, openDialog?: Dialog): void {
+  closeOnBackdrop(pointerEvent: MouseEvent): void {
     if (pointerEvent.target !== pointerEvent.currentTarget) return;
-    openDialog?.closeDialog();
+    this.openDialog()?.closeDialog();
   }
 
   /** Closes the delete dialog and moves the focus to the add button. */
@@ -69,7 +69,7 @@ export class Contact {
   }
 
   /**
-   * Deletes a contact, reloads the tasks it was assigned to and clears the selection.
+   * Deletes a contact, reloads all tasks and clears the selection.
    * @param contactId - Id of the contact to delete.
    * @returns True if the contact was deleted.
    */

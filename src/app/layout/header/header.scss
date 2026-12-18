@@ -1,4 +1,5 @@
 @use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
 
 :host {
   position: relative;
@@ -11,7 +12,7 @@
   justify-content: space-between;
   box-sizing: border-box;
   height: 6rem;
-  padding: var(--spacing-20) var(--spacing-40) var(--spacing-20) 6rem;
+  padding: var(--spacing-20) var(--spacing-40) var(--spacing-20) var(--page-padding-left);
   background-color: var(--color-white);
   box-shadow: var(--shadow-soft);
 }
@@ -33,14 +34,16 @@
   height: 2rem;
   background-color: var(--color-icon);
   mask: url('/assets/summary_page/help.svg') center / contain no-repeat;
+  @include transition(background-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-button-hover);
+  }
 }
 
-.user-avatar {
-  box-sizing: border-box;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 3px solid var(--color-primary);
-  border-radius: var(--radius-round);
+.help-link-hidden {
+  display: none;
 }
 
 .header-logo {
@@ -49,6 +52,10 @@
 }
 
 @media (max-width: $global-mobile-breakpoint) {
+  :host {
+    overflow-x: clip;
+  }
+
   .app-header {
     height: 5rem;
     padding: var(--spacing-20) var(--spacing-16);
@@ -61,10 +68,5 @@
   .header-claim,
   .help-icon {
     display: none;
-  }
-
-  .user-avatar {
-    width: 2.5rem;
-    height: 2.5rem;
   }
 }

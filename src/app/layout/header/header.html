@@ -1,8 +1,10 @@
 <header class="app-header">
   <img class="header-logo" src="join-logo-dark.svg" alt="Join" />
   <p class="header-claim">Kanban Project Management Tool</p>
-  <section class="header-actions">
-    <span class="help-icon" role="img" aria-label="Help"></span>
-    <span class="user-avatar"></span>
-  </section>
+  @if (isLoggedIn()) {
+    <section class="header-actions">
+      <a class="help-icon" routerLink="/help" routerLinkActive="help-link-hidden" aria-label="Help"></a>
+      <app-user-menu />
+    </section>
+  }
 </header>

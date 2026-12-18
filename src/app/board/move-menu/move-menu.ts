@@ -32,8 +32,13 @@ export class MoveMenu extends Dropdown {
     inject(DestroyRef).onDestroy(() => document.removeEventListener('click', CLICK_HANDLER, true));
   }
 
+  /** Does nothing, because the menu has no state to reset. */
   protected handleClosed(): void {}
 
+  /**
+   * Closes the menu and reports the chosen column.
+   * @param newStatus - Status of the chosen column.
+   */
   protected selectStatus(newStatus: TaskStatus): void {
     this.closeList();
     this.statusSelected.emit(newStatus);

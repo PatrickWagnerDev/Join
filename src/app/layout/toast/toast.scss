@@ -4,7 +4,7 @@
 .success-toast {
   position: fixed;
   z-index: 3;
-  bottom: 2rem;
+  bottom: var(--spacing-32);
   left: 50%;
   transform: translateX(-50%);
   padding: var(--spacing-20) var(--spacing-24);

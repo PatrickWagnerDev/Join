@@ -30,6 +30,7 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     afterNextRender(() => this.scrollListToEnd(), { injector: this.injector });
   }
 
+  /** Scrolls the subtask list to its last entry. */
   private scrollListToEnd(): void {
     const LIST_ELEMENT = this.subtaskList()?.nativeElement;
     if (LIST_ELEMENT) LIST_ELEMENT.scrollTop = LIST_ELEMENT.scrollHeight;

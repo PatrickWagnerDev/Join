@@ -3,7 +3,6 @@ import { Component, input, output, signal } from '@angular/core';
 import { Dialog } from '../dialog';
 
 @Component({
-  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
   imports: [CdkTrapFocus],
   selector: 'app-delete-dialog',
   styleUrl: './delete-dialog.scss',

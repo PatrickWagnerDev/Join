@@ -2,14 +2,14 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { NewTaskData, TaskStatus } from '../../models/task-data';
+import { NewTaskData, TASK_STATUSES, TaskStatus } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 import { Toasts } from '../../services/toasts';
 import { Saver } from '../../shared/saver';
 import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../task-form/task-form';
 
-const PRESET_STATUSES: TaskStatus[] = ['todo', 'in-progress', 'await-feedback'];
+const PRESET_STATUSES = TASK_STATUSES.filter((status) => status !== 'done');
 
 /**
  * Turns the status from the address into a column status.

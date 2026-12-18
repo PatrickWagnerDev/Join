@@ -1,0 +1,20 @@
+<main class="sign-up-page">
+  <img class="sign-up-logo" src="join-logo-dark.svg" alt="Join" />
+  <section class="sign-up-card">
+    <a class="back-link" routerLink="/login" aria-label="Back to login"></a>
+    <h1 class="sign-up-title">Sign up</h1>
+    <form class="sign-up-form" novalidate (submit)="registerUser($event)">
+      <app-form-field [fieldTree]="signUpForm.name" placeholderText="Name" iconSource="assets/icons/contact-person.svg" />
+      <app-form-field [fieldTree]="signUpForm.email" placeholderText="Email" inputType="email" iconSource="assets/icons/contact-mail.svg" [lowerCaseValue]="true" />
+      <app-form-field [fieldTree]="signUpForm.password" placeholderText="Password" inputType="password" autoComplete="new-password" iconSource="assets/icons/lock.svg" />
+      <app-form-field [fieldTree]="signUpForm.confirmedPassword" placeholderText="Confirm Password" inputType="password" autoComplete="new-password" iconSource="assets/icons/lock.svg" />
+      <label class="privacy-label">
+        <input type="checkbox" class="privacy-checkbox" [formField]="signUpForm.isPrivacyAccepted" />
+        <span>I accept the <a class="privacy-link" routerLink="/privacy-policy">Privacy policy</a></span>
+      </label>
+      <p class="submit-error" role="alert">{{ signUpForm().errors()[0]?.message }}</p>
+      <button type="submit" class="primary-button" [disabled]="!signUpForm().valid() || signUpForm().submitting()">Sign up</button>
+    </form>
+  </section>
+  <app-legal-links class="sign-up-legal" />
+</main>
