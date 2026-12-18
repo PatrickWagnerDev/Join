@@ -202,7 +202,7 @@
   }
 }
 
-@media (max-width: 87rem) {
+@media (max-width: $global-wide-breakpoint) {
   :host(.greeting-splash) {
     --greeting-left: 41.5rem;
   }
