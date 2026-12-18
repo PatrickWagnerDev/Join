@@ -12,7 +12,6 @@ import { CATEGORY_LABELS, PRIORITY_LABELS } from '../../shared/task-labels';
 import { SubtaskRow } from './subtask-row/subtask-row';
 
 @Component({
-  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
   imports: [CdkTrapFocus, SubtaskRow],
   selector: 'app-task-detail',
   templateUrl: './task-detail.html',
