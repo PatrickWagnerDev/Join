@@ -28,14 +28,12 @@ const TEST_TASK: TaskData = {
  * @returns The fixture.
  */
 function createBoard(isMobile = false) {
+  const BREAKPOINT_MOCK = { observe: () => of({ matches: false, breakpoints: {} }), isMatched: () => isMobile };
   TestBed.configureTestingModule({
     providers: [
       { provide: Tasks, useValue: { allTasks: signal([TEST_TASK]), loadTasks: vi.fn() } },
       { provide: Contacts, useValue: { allContacts: signal([]), loadContacts: vi.fn() } },
-      {
-        provide: BreakpointObserver,
-        useValue: { observe: () => of({ matches: false, breakpoints: {} }), isMatched: () => isMobile },
-      },
+      { provide: BreakpointObserver, useValue: BREAKPOINT_MOCK },
     ],
   });
   const BOARD_FIXTURE = TestBed.createComponent(Board);
