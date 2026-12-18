@@ -69,7 +69,7 @@ export class Contact {
   }
 
   /**
-   * Deletes a contact, reloads the tasks it was assigned to and clears the selection.
+   * Deletes a contact, reloads all tasks and clears the selection.
    * @param contactId - Id of the contact to delete.
    * @returns True if the contact was deleted.
    */
