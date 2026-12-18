@@ -56,7 +56,7 @@ export class StartAnimation {
     this.hostElement.style.setProperty('--move-x', `${TARGET_RECT.left - START_RECT.left}px`);
     this.hostElement.style.setProperty('--move-y', `${TARGET_RECT.top - START_RECT.top}px`);
     this.hostElement.style.setProperty('--move-scale', `${TARGET_RECT.width / START_RECT.width}`);
-    this.loginLogo!.style.visibility = 'hidden';
+    this.loginLogo?.style.setProperty('visibility', 'hidden');
   }
 
   /** Shows the login logo again after the animation. */
