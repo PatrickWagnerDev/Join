@@ -10,14 +10,14 @@ export class GuestStorage {
 
   /** Starts a fresh guest session with an empty local storage. */
   startSession(): void {
-    this.clear();
+    this.clearValues();
     this.saveValue(ACTIVE_KEY, true);
     this.isActive.set(true);
   }
 
   /** Ends the guest session and deletes all local guest data. */
   endSession(): void {
-    this.clear();
+    this.clearValues();
     this.isActive.set(false);
   }
 
@@ -62,7 +62,7 @@ export class GuestStorage {
   }
 
   /** Deletes all values with the guest prefix. */
-  private clear(): void {
+  private clearValues(): void {
     Object.keys(localStorage)
       .filter((key) => key.startsWith(GUEST_PREFIX))
       .forEach((key) => localStorage.removeItem(key));
