@@ -1,7 +1,7 @@
 @use 'breakpoints' as *;
 @use 'mixins' as *;
 
-$slide-duration: 125ms;
+$slide-duration: 200ms;
 
 @mixin slide-animation {
   animation: slide-in $slide-duration ease-out;
