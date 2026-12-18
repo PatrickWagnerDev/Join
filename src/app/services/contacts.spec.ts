@@ -54,7 +54,7 @@ function setupGuestService(writeSpy: () => void, selectSpy: () => void) {
     providers: [{ provide: Supabase, useValue: { client: { from: () => QUERY_MOCK } } }],
   });
   const GUEST_STORAGE = TestBed.inject(GuestStorage);
-  GUEST_STORAGE.start();
+  GUEST_STORAGE.startSession();
   return { service: TestBed.inject(Contacts), storage: GUEST_STORAGE };
 }
 

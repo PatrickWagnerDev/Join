@@ -16,23 +16,23 @@ describe('GuestStorage', () => {
   it('starts inactive and becomes active on start', () => {
     const STORAGE = setupStorage();
     expect(STORAGE.isActive()).toBe(false);
-    STORAGE.start();
+    STORAGE.startSession();
     expect(STORAGE.isActive()).toBe(true);
   });
 
   it('removes old guest data on start', () => {
     const STORAGE = setupStorage();
     STORAGE.save('contacts', [1, 2]);
-    STORAGE.start();
+    STORAGE.startSession();
     expect(STORAGE.load('contacts')).toBeNull();
   });
 
   it('deletes all guest data on stop and keeps other keys', () => {
     const STORAGE = setupStorage();
     localStorage.setItem('other-key', 'stay');
-    STORAGE.start();
+    STORAGE.startSession();
     STORAGE.save('tasks', [1]);
-    STORAGE.stop();
+    STORAGE.endSession();
     expect(STORAGE.isActive()).toBe(false);
     expect(STORAGE.load('tasks')).toBeNull();
     expect(localStorage.getItem('other-key')).toBe('stay');
@@ -52,7 +52,7 @@ describe('GuestStorage', () => {
   it('skips the remote write for a guest', async () => {
     const STORAGE = setupStorage();
     const WRITE = vi.fn();
-    STORAGE.start();
+    STORAGE.startSession();
     expect(await STORAGE.writeRemote(WRITE)).toBe(true);
     expect(WRITE).not.toHaveBeenCalled();
   });

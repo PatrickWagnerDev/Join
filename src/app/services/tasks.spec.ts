@@ -83,7 +83,7 @@ function setupGuestService() {
   localStorage.clear();
   const SETUP = setupService();
   const GUEST_STORAGE = TestBed.inject(GuestStorage);
-  GUEST_STORAGE.start();
+  GUEST_STORAGE.startSession();
   return { ...SETUP, GUEST_STORAGE };
 }
 

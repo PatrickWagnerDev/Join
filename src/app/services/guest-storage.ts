@@ -9,14 +9,14 @@ export class GuestStorage {
   readonly isActive = signal(localStorage.getItem(GUEST_PREFIX + ACTIVE_KEY) === 'true');
 
   /** Starts a fresh guest session with an empty local storage. */
-  start(): void {
+  startSession(): void {
     this.clear();
     this.save(ACTIVE_KEY, true);
     this.isActive.set(true);
   }
 
   /** Ends the guest session and deletes all local guest data. */
-  stop(): void {
+  endSession(): void {
     this.clear();
     this.isActive.set(false);
   }
