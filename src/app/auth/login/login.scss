@@ -11,10 +11,8 @@
 .login-page {
   position: relative;
   box-sizing: border-box;
-  display: flex;
+  @include flex-center;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: var(--spacing-32);
   min-height: 100dvh;
   padding: var(--spacing-24) var(--spacing-16);
