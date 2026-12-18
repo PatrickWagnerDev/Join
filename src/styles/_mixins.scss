@@ -28,6 +28,26 @@ $transition-duration: 175ms;
   line-height: var(--line-height-default);
 }
 
+@mixin auth-logo {
+  position: absolute;
+  top: 4.1875rem;
+  left: 4.8125rem;
+  width: 6.3125rem;
+
+  @media (max-width: $global-mobile-breakpoint) {
+    top: var(--spacing-24);
+    left: var(--spacing-24);
+    width: 3.75rem;
+  }
+}
+
+@mixin auth-legal {
+  position: absolute;
+  right: 0;
+  bottom: var(--spacing-24);
+  left: 0;
+}
+
 @mixin scroll-list($item-height, $gap, $visible-items: 3) {
   max-height: calc(#{$visible-items} * #{$item-height} + #{$visible-items - 1} * #{$gap});
   overflow-y: auto;
