@@ -11,7 +11,7 @@ import { Contacts } from '../services/contacts';
 import { DetailFocus, OverlayState, Overlays } from '../services/overlays';
 import { Tasks } from '../services/tasks';
 import { Toasts } from '../services/toasts';
-import { TaskData, TaskStatus } from '../models/task-data';
+import { createStatusRecord, TaskData, TaskStatus } from '../models/task-data';
 import { getDropPosition } from '../shared/drop-position';
 import { DeleteDialog } from '../shared/delete-dialog/delete-dialog';
 import { Dialog } from '../shared/dialog';
@@ -210,9 +210,7 @@ export class Board {
    * @returns One task list per status.
    */
   private groupByStatus(tasks: TaskData[]): Record<TaskStatus, TaskData[]> {
-    const GROUPED_TASKS: Record<TaskStatus, TaskData[]> = {
-      'todo': [], 'in-progress': [], 'await-feedback': [], 'done': [],
-    };
+    const GROUPED_TASKS = createStatusRecord<TaskData[]>(() => []);
     const SORTED_TASKS = [...tasks].sort((firstTask, secondTask) => firstTask.position - secondTask.position);
     for (const CURRENT_TASK of SORTED_TASKS) GROUPED_TASKS[CURRENT_TASK.status].push(CURRENT_TASK);
     return GROUPED_TASKS;
