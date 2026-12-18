@@ -1,6 +1,6 @@
 @use 'breakpoints' as *;
 
-$transition-duration: 100ms;
+$transition-duration: 175ms;
 
 @mixin transition($properties: all) {
   transition-property: $properties;

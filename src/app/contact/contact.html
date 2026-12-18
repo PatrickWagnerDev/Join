@@ -1,5 +1,16 @@
 <app-contact-list (addClicked)="openOverlay('add')" />
 <app-contact-detail (editClicked)="openOverlay('edit')" (deleteClicked)="openOverlay('delete')" />
+<aside class="icon-preload" hidden aria-hidden="true">
+  <img src="assets/icons/close-dark.svg" alt="" />
+  <img src="assets/icons/close-white.svg" alt="" />
+  <img src="assets/icons/person-large.svg" alt="" />
+  <img src="assets/icons/clear-x.svg" alt="" />
+  <img src="assets/icons/clear-x-hover.svg" alt="" />
+  <img src="assets/icons/check-create-white.svg" alt="" />
+  <img src="assets/icons/contact-person.svg" alt="" />
+  <img src="assets/icons/contact-mail.svg" alt="" />
+  <img src="assets/icons/contact-call.svg" alt="" />
+</aside>
 @if (activeOverlay(); as overlayKind) {
   <aside class="contact-overlay" (mousedown)="closeOnBackdrop($event)">
     @switch (overlayKind) {
