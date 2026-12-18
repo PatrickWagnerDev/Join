@@ -1,3 +1,4 @@
+@use '../../../styles/mixins' as *;
 @use '../../../styles/overlay-dialog' as overlay;
 @use '../../../styles/breakpoints' as *;
 
@@ -64,9 +65,7 @@
 
 .avatar-placeholder,
 .avatar-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex-center;
   flex-shrink: 0;
   box-sizing: border-box;
   width: 7.5rem;
