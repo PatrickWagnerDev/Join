@@ -39,7 +39,9 @@ async function setupRouter(): Promise<RouterTestingHarness> {
  * @returns The task form.
  */
 function findTaskForm(harness: RouterTestingHarness): TaskForm {
-  return harness.routeDebugElement!.query(By.directive(TaskForm)).componentInstance;
+  const FORM_ELEMENT = harness.routeDebugElement?.query(By.directive(TaskForm));
+  if (!FORM_ELEMENT) throw new Error('Task form not found');
+  return FORM_ELEMENT.componentInstance;
 }
 
 /**

@@ -216,7 +216,12 @@
   }
 
   .column-task {
+    display: flex;
     flex: 0 0 15.75rem;
+  }
+
+  .column-task app-task-card {
+    flex: 1;
   }
 
   .empty-column {
