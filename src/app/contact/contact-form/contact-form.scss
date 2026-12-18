@@ -9,7 +9,7 @@
 }
 
 .contact-form {
-  @include overlay.slide-animation;
+  @include overlay.slide-animation(255ms);
   position: relative;
   margin: auto;
   display: flex;
