@@ -1,0 +1,125 @@
+@use 'sass:math';
+@use '../../../styles/breakpoints' as *;
+
+$fade-in-duration: 175ms;
+$hold-duration: 150ms;
+$move-duration: 200ms;
+$total-duration: $fade-in-duration + $hold-duration + $move-duration;
+$fade-in-end: math.percentage(math.div($fade-in-duration, $total-duration));
+$move-start: math.percentage(math.div($fade-in-duration + $hold-duration, $total-duration));
+
+.intro-backdrop {
+  --intro-background: var(--color-background);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background-color: var(--intro-background);
+
+  &.is-running {
+    animation: backdrop-clear $total-duration linear forwards;
+  }
+}
+
+.intro-logo {
+  position: relative;
+  display: block;
+  width: 17.125rem;
+  aspect-ratio: 101 / 122;
+  opacity: 0;
+  transform-origin: top left;
+
+  .is-running & {
+    animation: logo-move $total-duration forwards;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+  }
+
+  .logo-light {
+    display: none;
+  }
+}
+
+@keyframes backdrop-clear {
+  #{$move-start} {
+    background-color: var(--intro-background);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes logo-move {
+  from {
+    opacity: 0;
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+
+  #{$fade-in-end},
+  #{$move-start} {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(var(--move-x, 0), var(--move-y, 0)) scale(var(--move-scale, 1));
+  }
+}
+
+@keyframes logo-fade-out {
+  #{$move-start} {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-fade-in {
+  #{$move-start} {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .intro-backdrop {
+    --intro-background: var(--color-primary);
+  }
+
+  .intro-logo {
+    width: 6.25rem;
+
+    .logo-light {
+      display: block;
+    }
+
+    .logo-dark {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+  }
+
+  .is-running {
+    .logo-light {
+      animation: logo-fade-out $total-duration linear forwards;
+    }
+
+    .logo-dark {
+      animation: logo-fade-in $total-duration linear forwards;
+    }
+  }
+}
