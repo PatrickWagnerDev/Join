@@ -41,4 +41,13 @@ describe('Contact', () => {
     PAGE_FIXTURE.detectChanges();
     expect(PAGE_FIXTURE.nativeElement.querySelector('.contact-overlay')).toBeNull();
   });
+
+  it.each(['add', 'edit', 'delete'] as const)('starts closing the %s dialog on a backdrop click', (overlayKind) => {
+    const { PAGE_FIXTURE, CONTACT_PAGE } = createPage();
+    CONTACT_PAGE.openOverlay(overlayKind);
+    PAGE_FIXTURE.detectChanges();
+    PAGE_FIXTURE.nativeElement.querySelector('.contact-overlay').dispatchEvent(new MouseEvent('mousedown'));
+    PAGE_FIXTURE.detectChanges();
+    expect(PAGE_FIXTURE.nativeElement.querySelector('.is-closing')).not.toBeNull();
+  });
 });
