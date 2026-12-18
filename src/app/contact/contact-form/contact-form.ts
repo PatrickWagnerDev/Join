@@ -10,7 +10,6 @@ import { FormField } from '../../shared/form-field/form-field';
 import { ContactFormModel, contactSchema, createError } from '../../shared/validators/contact-validators';
 
 @Component({
-  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
   imports: [CdkTrapFocus, FormField],
   selector: 'app-contact-form',
   styleUrl: './contact-form.scss',
