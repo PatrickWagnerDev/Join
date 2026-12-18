@@ -103,9 +103,7 @@
   position: absolute;
   top: 3rem;
   right: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex-center;
   width: 2rem;
   height: 2rem;
   padding: 0;
