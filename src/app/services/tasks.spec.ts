@@ -39,10 +39,8 @@ const NEW_TASK: NewTaskData = {
  */
 function createQuery(table: string, mockCalls: MockCall[], failingTable: string | null) {
   let isSingle = false;
-  const QUERY_ERROR = table === failingTable ? { message: 'failed' } : null;
   const QUERY_MOCK: Record<string, unknown> = {
-    then: (resolve: (value: object) => void) =>
-      resolve({ data: isSingle ? { id: 99 } : TEST_ROWS, error: QUERY_ERROR }),
+    then: (resolve: (value: object) => void) => resolve({ data: isSingle ? { id: 99 } : TEST_ROWS, error: table === failingTable ? { message: 'failed' } : null }),
   };
   for (const METHOD of ['select', 'order', 'insert', 'update', 'delete', 'eq', 'single']) {
     QUERY_MOCK[METHOD] = (...args: unknown[]) => {
