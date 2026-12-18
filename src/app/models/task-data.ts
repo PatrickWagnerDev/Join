@@ -2,7 +2,22 @@ import { SubtaskData } from './subtask-data';
 
 export type TaskPriority = 'urgent' | 'medium' | 'low';
 export type TaskCategory = 'technical-task' | 'user-story';
-export type TaskStatus = 'todo' | 'in-progress' | 'await-feedback' | 'done';
+export const TASK_STATUSES = ['todo', 'in-progress', 'await-feedback', 'done'] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+/**
+ * Creates a record with one entry for every task status.
+ * @param createValue - Creates the initial value of an entry.
+ * @returns The record with a fresh value per status.
+ */
+export function createStatusRecord<Value>(createValue: () => Value): Record<TaskStatus, Value> {
+  return {
+    'todo': createValue(),
+    'in-progress': createValue(),
+    'await-feedback': createValue(),
+    'done': createValue(),
+  };
+}
 
 export interface TaskData {
   id: number;

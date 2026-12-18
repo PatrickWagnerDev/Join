@@ -1,5 +1,8 @@
 @use '../../../styles/mixins' as *;
 @use '../../../styles/breakpoints' as *;
+@use '../../../styles/overlay-dialog' as overlay;
+
+@include overlay.slide-keyframes;
 
 :host {
   display: block;
@@ -144,17 +147,7 @@
 }
 
 .contact-card {
-  animation: card-slide-in 200ms ease-out;
-}
-
-@keyframes card-slide-in {
-  from {
-    transform: translateX(100vw);
-  }
-
-  to {
-    transform: translateX(0);
-  }
+  animation: slide-in overlay.$slide-duration ease-out;
 }
 
 @media (max-width: $global-tablet-breakpoint) {
@@ -209,7 +202,7 @@
   .back-button {
     display: flex;
     position: absolute;
-    top: 0.75rem;
+    top: var(--spacing-12);
     right: 0;
   }
 
@@ -249,7 +242,7 @@
 
   .menu-button {
     position: fixed;
-    right: 1rem;
+    right: var(--spacing-16);
     bottom: var(--mobile-fab-bottom);
     display: flex;
     align-items: center;

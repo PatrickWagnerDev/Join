@@ -1,4 +1,4 @@
-import { TaskData, TaskStatus } from '../models/task-data';
+import { createStatusRecord, TaskData, TaskStatus } from '../models/task-data';
 
 export interface TaskSummary {
   taskCount: number;
@@ -29,9 +29,7 @@ export function summarizeTasks(tasks: TaskData[], todayIso: string): TaskSummary
  * @returns Number of tasks per status.
  */
 function countByStatus(tasks: TaskData[]): Record<TaskStatus, number> {
-  const STATUS_COUNTS: Record<TaskStatus, number> = {
-    'todo': 0, 'in-progress': 0, 'await-feedback': 0, 'done': 0,
-  };
+  const STATUS_COUNTS = createStatusRecord(() => 0);
   for (const CURRENT_TASK of tasks) STATUS_COUNTS[CURRENT_TASK.status]++;
   return STATUS_COUNTS;
 }

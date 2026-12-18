@@ -1,3 +1,4 @@
+@use '../../../styles/mixins' as *;
 @use '../../../styles/overlay-dialog' as overlay;
 @use '../../../styles/breakpoints' as *;
 
@@ -9,7 +10,7 @@
 }
 
 .contact-form {
-  @include overlay.slide-animation(255ms);
+  @include overlay.slide-animation(overlay.$slide-duration-long);
   position: relative;
   margin: auto;
   display: flex;
@@ -64,9 +65,7 @@
 
 .avatar-placeholder,
 .avatar-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex-center;
   flex-shrink: 0;
   box-sizing: border-box;
   width: 7.5rem;
@@ -102,11 +101,9 @@
 
 .close-button {
   position: absolute;
-  top: 3rem;
-  right: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  top: var(--spacing-48);
+  right: var(--spacing-48);
+  @include flex-center;
   width: 2rem;
   height: 2rem;
   padding: 0;
@@ -176,13 +173,13 @@
     padding: 1.125rem var(--spacing-10);
 
     &:hover {
-      padding: calc(1.125rem - 1px) calc(0.625rem - 1px);
+      padding: calc(1.125rem - 1px) calc(var(--spacing-10) - 1px);
     }
   }
 
   .close-button {
-    top: 1.5rem;
-    right: 1rem;
+    top: var(--spacing-24);
+    right: var(--spacing-16);
   }
 
   .close-dark {

@@ -2,6 +2,7 @@
 @use 'mixins' as *;
 
 $slide-duration: 200ms;
+$slide-duration-long: 255ms;
 
 @mixin slide-animation($duration: $slide-duration) {
   animation: slide-in $duration ease-in-out;
@@ -64,9 +65,7 @@ $slide-duration: 200ms;
 @mixin dialog-buttons {
   .secondary-button,
   .primary-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center;
     gap: var(--spacing-4);
     padding: var(--spacing-16);
     border-radius: var(--radius-s);
@@ -81,7 +80,7 @@ $slide-duration: 200ms;
     font-size: var(--font-size-s);
 
     &:hover {
-      padding: calc(1rem - 1px);
+      padding: calc(var(--spacing-16) - 1px);
       border: 2px solid var(--color-button-hover);
       color: var(--color-button-hover);
       box-shadow: var(--shadow-hover);

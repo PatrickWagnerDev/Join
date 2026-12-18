@@ -11,10 +11,8 @@
 .login-page {
   position: relative;
   box-sizing: border-box;
-  display: flex;
+  @include flex-center;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: var(--spacing-32);
   min-height: 100dvh;
   padding: var(--spacing-24) var(--spacing-16);
@@ -22,10 +20,7 @@
 }
 
 .login-logo {
-  position: absolute;
-  top: 4.1875rem;
-  left: 4.8125rem;
-  width: 6.3125rem;
+  @include auth-logo;
 }
 
 .login-card {
@@ -100,10 +95,7 @@
 }
 
 .login-legal {
-  position: absolute;
-  right: 0;
-  bottom: var(--spacing-24);
-  left: 0;
+  @include auth-legal;
 }
 
 @media (max-width: $global-mobile-breakpoint) {
@@ -111,12 +103,6 @@
     justify-content: flex-start;
     padding-top: 7rem;
     padding-bottom: 5rem;
-  }
-
-  .login-logo {
-    top: var(--spacing-24);
-    left: var(--spacing-24);
-    width: 3.75rem;
   }
 
   .login-card {

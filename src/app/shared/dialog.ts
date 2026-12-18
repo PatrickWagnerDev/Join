@@ -1,6 +1,6 @@
 import { Directive, ElementRef, OutputEmitterRef, afterNextRender, signal, viewChild } from '@angular/core';
 
-@Directive()
+@Directive({ host: { '(document:keydown.escape)': 'closeOnEscape($event)' } })
 export abstract class Dialog {
   readonly isClosing = signal(false);
   protected readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
