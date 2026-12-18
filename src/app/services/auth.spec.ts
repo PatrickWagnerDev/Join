@@ -95,7 +95,8 @@ describe('Auth', () => {
     const COLOR = authMock.signUp.mock.calls[0][0].options.data.color;
     expect(contactsMock.createContact).toHaveBeenCalledWith(
       { name: 'Zoe Weber', email: 'zoe.weber@join-demo.test', phone: '+491', color: COLOR });
-    expect(service.isLoggedIn()).toBe(true);
+    expect(authMock.signOut).toHaveBeenCalledWith({ scope: 'local' });
+    expect(service.isLoggedIn()).toBe(false);
   });
 
   it('keeps an existing contact with the same email when signing up', async () => {
@@ -110,7 +111,7 @@ describe('Auth', () => {
     const { service, contactsMock } = setupService();
     contactsMock.createContact.mockResolvedValue(null);
     expect(await service.signUp('Zoe Weber', 'zoe.weber@join-demo.test', 'testtest')).toBe(true);
-    expect(service.isLoggedIn()).toBe(true);
+    expect(service.isLoggedIn()).toBe(false);
   });
 
   it('creates no contact when the sign up fails', async () => {
