@@ -12,11 +12,16 @@ const TEST_CONTACTS: ContactData[] = [
 /**
  * Builds a database client that answers every query.
  * @param error - Error every query returns, or null.
+ * @param saveError - Error of insert and update, the same as error by default.
  * @returns The mocked client.
  */
-function createMockClient(error: object | null) {
+function createMockClient(error: object | null, saveError = error) {
   const QUERY_MOCK = {
     select: () => Promise.resolve({ data: TEST_CONTACTS, error }),
+    insert: (newContact: object) => ({
+      select: () => ({ single: () => Promise.resolve({ data: { ...newContact, id: 3 }, error: saveError }) }),
+    }),
+    update: () => ({ eq: () => Promise.resolve({ error: saveError }) }),
     delete: () => ({ eq: () => Promise.resolve({ error }) }),
   };
   return { from: () => QUERY_MOCK };
@@ -25,11 +30,12 @@ function createMockClient(error: object | null) {
 /**
  * Creates the contact service with a mocked database.
  * @param error - Error every query returns, or null.
+ * @param saveError - Error of insert and update, the same as error by default.
  * @returns The contact service.
  */
-function setupService(error: object | null = null): Contacts {
+function setupService(error: object | null = null, saveError = error): Contacts {
   TestBed.configureTestingModule({
-    providers: [{ provide: Supabase, useValue: { client: createMockClient(error) } }],
+    providers: [{ provide: Supabase, useValue: { client: createMockClient(error, saveError) } }],
   });
   return TestBed.inject(Contacts);
 }
@@ -85,6 +91,29 @@ describe('Contacts', () => {
     await CONTACT_SERVICE.loadContacts();
     expect(await CONTACT_SERVICE.deleteContact(1)).toBe(true);
     expect(CONTACT_SERVICE.allContacts().map((contact) => contact.id)).toEqual([2]);
+  });
+
+  it('sorts a new contact into the list, also with an umlaut', async () => {
+    const CONTACT_SERVICE = setupService();
+    await CONTACT_SERVICE.loadContacts();
+    await CONTACT_SERVICE.createContact({ name: 'Ömer Kaya', email: 'oemer.kaya@join-demo.test', phone: '0170333', color: '#1fd7c1' });
+    expect(CONTACT_SERVICE.allContacts().map((contact) => contact.name)).toEqual(['Anton Mayer', 'Ömer Kaya', 'Zoe Weber']);
+  });
+
+  it('sorts the list again after a contact is renamed', async () => {
+    const CONTACT_SERVICE = setupService();
+    await CONTACT_SERVICE.loadContacts();
+    await CONTACT_SERVICE.updateContact({ ...TEST_CONTACTS[1], name: 'Zacharias Abel' });
+    expect(CONTACT_SERVICE.allContacts().map((contact) => contact.name)).toEqual(['Zacharias Abel', 'Zoe Weber']);
+  });
+
+  it('keeps the list unchanged when saving fails', async () => {
+    const CONTACT_SERVICE = setupService(null, { message: 'failed' });
+    await CONTACT_SERVICE.loadContacts();
+    const LOADED_CONTACTS = CONTACT_SERVICE.allContacts();
+    expect(await CONTACT_SERVICE.createContact({ ...TEST_CONTACTS[0], name: 'New Person' })).toBeNull();
+    expect(await CONTACT_SERVICE.updateContact({ ...TEST_CONTACTS[0], name: 'Changed Name' })).toBe(false);
+    expect(CONTACT_SERVICE.allContacts()).toEqual(LOADED_CONTACTS);
   });
 
   it('creates, edits and deletes contacts only locally for a guest', async () => {
