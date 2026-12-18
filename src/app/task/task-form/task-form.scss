@@ -240,9 +240,10 @@
 
   .secondary-button,
   .primary-button {
+    justify-content: space-between;
     width: 9.5rem;
     height: 3rem;
-    padding: 0 var(--spacing-8);
+    padding: 0 var(--spacing-16);
     font-size: var(--font-size-xs);
     white-space: nowrap;
   }
