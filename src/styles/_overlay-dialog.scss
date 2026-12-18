@@ -4,10 +4,10 @@
 $slide-duration: 200ms;
 
 @mixin slide-animation($duration: $slide-duration) {
-  animation: slide-in $duration ease-out;
+  animation: slide-in $duration ease-in-out;
 
   &.is-closing {
-    animation: slide-out $duration ease-out forwards;
+    animation: slide-out $duration ease-in-out forwards;
   }
 
   @media (max-width: $global-mobile-breakpoint) {
