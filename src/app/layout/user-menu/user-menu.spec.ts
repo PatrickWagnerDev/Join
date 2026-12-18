@@ -16,12 +16,7 @@ function renderMenu(userName = 'Zoe Weber') {
   const CONTACTS_MOCK = { allContacts: signal([{ id: 1 }]), selectContact: vi.fn() };
   const TASKS_MOCK = { clearTasks: vi.fn() };
   TestBed.configureTestingModule({
-    providers: [
-      provideRouter([]),
-      { provide: Auth, useValue: AUTH_MOCK },
-      { provide: Contacts, useValue: CONTACTS_MOCK },
-      { provide: Tasks, useValue: TASKS_MOCK },
-    ],
+    providers: [provideRouter([]), { provide: Auth, useValue: AUTH_MOCK }, { provide: Contacts, useValue: CONTACTS_MOCK }, { provide: Tasks, useValue: TASKS_MOCK }],
   });
   const FIXTURE = TestBed.createComponent(UserMenu);
   FIXTURE.detectChanges();

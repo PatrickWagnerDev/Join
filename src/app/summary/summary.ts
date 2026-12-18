@@ -24,6 +24,7 @@ export class Summary {
   protected readonly greetingText = getGreeting(new Date());
   protected readonly isSplashShown = this.lastNavigation?.extras.info === SPLASH_INFO;
 
+  /** Starts loading the tasks for the summary. */
   constructor() {
     this.tasksService.loadTasks();
   }

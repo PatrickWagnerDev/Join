@@ -12,11 +12,8 @@ const TEST_CONTACT = { id: 1, name: 'Anton Mayer', email: 'anton@test.de', phone
  */
 function createPage() {
   const CONTACT_MOCK = {
-    allContacts: signal([TEST_CONTACT]),
-    selectedContact: signal(TEST_CONTACT),
-    selectedContactId: signal(1),
-    selectContact: vi.fn(),
-    loadContacts: vi.fn(),
+    allContacts: signal([TEST_CONTACT]), selectedContact: signal(TEST_CONTACT), selectedContactId: signal(1),
+    selectContact: vi.fn(), loadContacts: vi.fn(),
   };
   TestBed.configureTestingModule({
     providers: [{ provide: Contacts, useValue: CONTACT_MOCK }, { provide: Tasks, useValue: {} }],

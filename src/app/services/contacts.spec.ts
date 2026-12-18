@@ -47,12 +47,8 @@ function setupService(error: object | null = null, saveError = error): Contacts 
  * @returns The contact service and the guest storage.
  */
 function setupGuestService(writeSpy: () => void, selectSpy: () => void) {
-  const QUERY_MOCK = {
-    select: () => { selectSpy(); return Promise.resolve({ data: TEST_CONTACTS, error: null }); },
-    insert: writeSpy,
-    update: writeSpy,
-    delete: writeSpy,
-  };
+  const SELECT_MOCK = () => { selectSpy(); return Promise.resolve({ data: TEST_CONTACTS, error: null }); };
+  const QUERY_MOCK = { select: SELECT_MOCK, insert: writeSpy, update: writeSpy, delete: writeSpy };
   localStorage.clear();
   TestBed.configureTestingModule({
     providers: [{ provide: Supabase, useValue: { client: { from: () => QUERY_MOCK } } }],

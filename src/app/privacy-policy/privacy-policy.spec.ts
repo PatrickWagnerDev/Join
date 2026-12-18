@@ -10,16 +10,10 @@ import { PrivacyPolicy } from './privacy-policy';
  * @returns The fixture and the stubs.
  */
 function renderPrivacyPolicy(previousNavigation: object | null) {
-  const ROUTER_STUB = {
-    lastSuccessfulNavigation: signal({ previousNavigation }),
-    navigateByUrl: vi.fn(),
-  };
+  const ROUTER_STUB = { lastSuccessfulNavigation: signal({ previousNavigation }), navigateByUrl: vi.fn() };
   const LOCATION_STUB = { back: vi.fn() };
   TestBed.configureTestingModule({
-    providers: [
-      { provide: Router, useValue: ROUTER_STUB },
-      { provide: Location, useValue: LOCATION_STUB },
-    ],
+    providers: [{ provide: Router, useValue: ROUTER_STUB }, { provide: Location, useValue: LOCATION_STUB }],
   });
   const PAGE_FIXTURE = TestBed.createComponent(PrivacyPolicy);
   PAGE_FIXTURE.detectChanges();
