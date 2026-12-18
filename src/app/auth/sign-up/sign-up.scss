@@ -20,10 +20,7 @@
 }
 
 .sign-up-logo {
-  position: absolute;
-  top: 4.1875rem;
-  left: 4.8125rem;
-  width: 6.3125rem;
+  @include auth-logo;
 }
 
 .sign-up-card {
@@ -118,22 +115,13 @@ app-form-field {
 }
 
 .sign-up-legal {
-  position: absolute;
-  right: 0;
-  bottom: var(--spacing-24);
-  left: 0;
+  @include auth-legal;
 }
 
 @media (max-width: $global-mobile-breakpoint) {
   .sign-up-page {
     justify-content: flex-start;
     padding-top: 7rem;
-  }
-
-  .sign-up-logo {
-    top: var(--spacing-24);
-    left: var(--spacing-24);
-    width: 3.75rem;
   }
 
   .sign-up-card {
