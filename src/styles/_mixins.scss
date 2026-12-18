@@ -53,6 +53,12 @@ $transition-duration: 175ms;
   overflow-y: auto;
 }
 
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @mixin avatar($size) {
   display: flex;
   flex-shrink: 0;
