@@ -9,6 +9,35 @@ import { Supabase } from './supabase';
 const TEST_USER = { id: 'user-1', email: 'zoe.weber@join-demo.test', user_metadata: { name: 'Zoe Weber', color: '#FF7A00' } };
 
 /**
+ * Creates the mocked auth client of the database.
+ * @param error - Error every auth call returns, or null.
+ * @param session - Saved session the database returns, or null.
+ * @returns The mocked auth client.
+ */
+function createAuthMock(error: object | null, session: object | null) {
+  return {
+    getSession: vi.fn().mockResolvedValue({ data: { session } }),
+    signInWithPassword: vi.fn().mockResolvedValue({ data: { user: TEST_USER }, error }),
+    signUp: vi.fn().mockResolvedValue({ data: { user: error ? null : TEST_USER }, error }),
+    signOut: vi.fn().mockResolvedValue({ error: null }),
+    onAuthStateChange: vi.fn(),
+  };
+}
+
+/**
+ * Creates the mocked contact service.
+ * @param contacts - Contacts that already exist.
+ * @returns The mocked contact service.
+ */
+function createContactsMock(contacts: object[]) {
+  return {
+    allContacts: signal(contacts),
+    loadContacts: vi.fn().mockResolvedValue(true),
+    createContact: vi.fn().mockResolvedValue({ id: 1 }),
+  };
+}
+
+/**
  * Creates the auth service with a mocked database and contact service.
  * @param error - Error every auth call returns, or null.
  * @param session - Saved session the database returns, or null.
@@ -16,18 +45,8 @@ const TEST_USER = { id: 'user-1', email: 'zoe.weber@join-demo.test', user_metada
  * @returns The auth service and the mocked parts.
  */
 function setupService(error: object | null = null, session: object | null = null, contacts: object[] = []) {
-  const AUTH_MOCK = {
-    getSession: vi.fn().mockResolvedValue({ data: { session } }),
-    signInWithPassword: vi.fn().mockResolvedValue({ data: { user: TEST_USER }, error }),
-    signUp: vi.fn().mockResolvedValue({ data: { user: error ? null : TEST_USER }, error }),
-    signOut: vi.fn().mockResolvedValue({ error: null }),
-    onAuthStateChange: vi.fn(),
-  };
-  const CONTACTS_MOCK = {
-    allContacts: signal(contacts),
-    loadContacts: vi.fn().mockResolvedValue(true),
-    createContact: vi.fn().mockResolvedValue({ id: 1 }),
-  };
+  const AUTH_MOCK = createAuthMock(error, session);
+  const CONTACTS_MOCK = createContactsMock(contacts);
   TestBed.configureTestingModule({
     providers: [
       { provide: Supabase, useValue: { client: { auth: AUTH_MOCK } } },
