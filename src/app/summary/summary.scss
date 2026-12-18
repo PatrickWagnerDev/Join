@@ -316,14 +316,12 @@
     isolation: isolate;
 
     .user-greeting {
-      display: flex;
+      @include flex-center;
       position: absolute;
       inset: 0;
       z-index: 1;
       flex-direction: column;
-      align-items: center;
       align-self: stretch;
-      justify-content: center;
       background-color: var(--color-background);
       font-size: var(--font-size-xl);
       text-align: center;
