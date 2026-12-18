@@ -15,13 +15,13 @@ Join is a Kanban-based task manager built as a group project. Users organize tas
 - **Form Validation** – Custom validation without the HTML5 default validation.
 - **Accessibility** – Dialogs keep the focus, close with Escape and return the focus; fields have names and linked error messages.
 - **Responsive Design** – Usable from 320 px up to large screens, with vertically arranged board columns on mobile.
-
-## Planned Features
-
-- **Account** – Sign up with privacy policy consent, log in, guest log in and log out. Protected pages redirect to the login.
-- **Summary** – Task counts per status, the next deadline and a greeting based on the time of day.
-- **Own Contact** – Your own account in the contact list.
-- **Help and Legal Pages** – Help, Legal Notice and Privacy Policy.
+- **Account** – Sign up with name, email, password and privacy policy consent; log in, guest log in and log out. Protected pages redirect to the login, and the session survives a reload.
+- **Guest Access** – Guests see the same board and contacts as registered users; their changes stay in the browser and are reset at the next guest login.
+- **Summary** – Task counts per status, urgent tasks with the next deadline and a greeting based on the time of day.
+- **Own Contact** – Your own account appears in the contact list and can be edited like any other contact.
+- **Help** – An introduction to the board, opened with the help icon in the header or from the user menu on mobile.
+- **Legal Pages** – Privacy Policy and Legal Notice, reachable with and without login.
+- **Start Animation** – A short logo intro before the login.
 
 ## Technologies
 
@@ -79,6 +79,29 @@ npm start
 
 Open `http://localhost:4200` in your browser.
 
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── auth/            Login, sign up and start animation
+│   ├── board/           Kanban board, task cards, task details and dialogs
+│   ├── contact/         Contact list, details and contact form
+│   ├── help/            Help page
+│   ├── layout/          Shell with header, sidebar, mobile navigation, user menu and toast
+│   ├── legal-notice/    Legal Notice
+│   ├── privacy-policy/  Privacy Policy
+│   ├── summary/         Summary page
+│   ├── task/            Add Task page and the shared task form
+│   ├── models/          Data types for contacts, tasks, subtasks and users
+│   ├── services/        Data access, login and app state (e.g. auth, contacts, tasks)
+│   ├── shared/          Reusable helpers, validators and components
+│   ├── app.routes.ts    Routes; protected pages use the auth guard
+│   └── auth-guard.ts    Redirects visitors to the login, public pages excepted
+├── environments/        Supabase configuration (not in the repository)
+└── styles/              Global styles: variables, mixins, breakpoints and reset
+```
+
 ## Database
 
 Join uses Supabase (PostgreSQL) as backend.
@@ -121,6 +144,10 @@ Join uses Supabase (PostgreSQL) as backend.
 ### Table `task_contacts`
 
 Links tasks to their assigned contacts (many to many). The primary key is the pair `task_id` and `contact_id`. A link is deleted together with its task or its contact. Removing a contact from a task only deletes the link, the contact itself is never deleted this way.
+
+### Authentication
+
+Accounts are handled by Supabase Auth with email and password. The name and avatar color of a user are stored in the user metadata, and signing up also adds the user to the `contacts` table unless a contact with the same email already exists. The session is kept in the browser, so a reload keeps the user logged in. All database access goes through the Supabase client in `src/app/services/supabase.ts`.
 
 ### Access
 
