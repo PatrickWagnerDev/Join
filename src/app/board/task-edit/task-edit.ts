@@ -8,7 +8,6 @@ import { Dialog } from '../../shared/dialog';
 import { Saver } from '../../shared/saver';
 
 @Component({
-  host: { '(document:keydown.escape)': 'closeOnEscape($event)' },
   imports: [CdkTrapFocus, TaskForm],
   selector: 'app-task-edit',
   styleUrl: './task-edit.scss',
