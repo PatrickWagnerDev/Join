@@ -80,7 +80,7 @@ $slide-duration-long: 255ms;
     font-size: var(--font-size-s);
 
     &:hover {
-      padding: calc(1rem - 1px);
+      padding: calc(var(--spacing-16) - 1px);
       border: 2px solid var(--color-button-hover);
       color: var(--color-button-hover);
       box-shadow: var(--shadow-hover);
