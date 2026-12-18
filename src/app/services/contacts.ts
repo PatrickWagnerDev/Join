@@ -21,7 +21,7 @@ export class Contacts {
   }
 
   /**
-   * Loads all contacts from the database into allContacts, sorted by name.
+   * Loads all contacts into allContacts, sorted by name; a guest gets the saved local list.
    * @returns True if loading succeeded.
    */
   async loadContacts(): Promise<boolean> {
