@@ -6,6 +6,7 @@
 
 :host {
   display: block;
+  background-color: var(--color-background);
 }
 
 .sign-up-page {
@@ -13,8 +14,10 @@
   @include flex-center;
   flex-direction: column;
   min-height: 100dvh;
+  width: 100%;
+  max-width: $global-max-width;
+  margin: 0 auto;
   padding: 5rem var(--spacing-16);
-  background-color: var(--color-background);
 }
 
 .sign-up-logo {

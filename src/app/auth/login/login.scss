@@ -6,6 +6,7 @@
 
 :host {
   display: block;
+  background-color: var(--color-background);
 }
 
 .login-page {
@@ -15,8 +16,10 @@
   flex-direction: column;
   gap: var(--spacing-32);
   min-height: 100dvh;
+  width: 100%;
+  max-width: $global-max-width;
+  margin: 0 auto;
   padding: var(--spacing-24) var(--spacing-16);
-  background-color: var(--color-background);
 }
 
 .login-logo {
@@ -117,6 +120,11 @@
   .login-actions {
     flex-direction: column;
     align-items: center;
+  }
+
+  .login-actions .primary-button,
+  .login-actions .secondary-button {
+    width: 11.125rem;
   }
 
   .signup-prompt {

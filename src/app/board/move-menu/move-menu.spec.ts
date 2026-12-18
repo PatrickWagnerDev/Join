@@ -11,7 +11,7 @@ function createMenu() {
   MENU_FIXTURE.componentRef.setInput('currentStatus', 'in-progress');
   MENU_FIXTURE.detectChanges();
   const MENU_ELEMENT: HTMLElement = MENU_FIXTURE.nativeElement;
-  MENU_ELEMENT.querySelector<HTMLButtonElement>('.move-button')!.click();
+  MENU_ELEMENT.querySelector<HTMLButtonElement>('.move-button')?.click();
   MENU_FIXTURE.detectChanges();
   return { MENU_FIXTURE, MENU_ELEMENT };
 }

@@ -54,7 +54,8 @@ export class Auth {
   }
 
   /**
-   * Creates an account and logs the user in. Keeps a contact with the same email, otherwise creates one.
+   * Creates an account and ends the session again, so the user logs in with the new data.
+   * Keeps a contact with the same email, otherwise creates one.
    * @param name - Full name.
    * @param email - Email of the account.
    * @param password - Password of the account.
@@ -68,8 +69,8 @@ export class Auth {
     const { data: SIGNUP_DATA, error: SIGNUP_ERROR } = await this.database.auth
       .signUp({ email, password, options: { data: { name, color: COLOR } } });
     if (SIGNUP_ERROR || !SIGNUP_DATA.user) return false;
-    this.currentUser.set(this.toUser(SIGNUP_DATA.user));
     if (!OWN_CONTACT) await this.contacts.createContact({ name, email, phone: DEFAULT_PHONE, color: COLOR });
+    await this.database.auth.signOut({ scope: 'local' });
     return true;
   }
 
