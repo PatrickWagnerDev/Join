@@ -2,6 +2,7 @@
 @use 'mixins' as *;
 
 $slide-duration: 200ms;
+$slide-duration-long: 255ms;
 
 @mixin slide-animation($duration: $slide-duration) {
   animation: slide-in $duration ease-in-out;
