@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { Toasts } from '../../services/toasts';
-import { SPLASH_INFO } from '../../shared/greeting';
 import { SignUp } from './sign-up';
 
 const VALID_VALUES = ['Zoe Weber', ' Zoe.Weber@join-demo.test ', 'abc123', 'abc123'];
@@ -66,11 +65,11 @@ describe('SignUp', () => {
     expect(page.querySelector('.privacy-link')!.getAttribute('href')).toBe('/privacy-policy');
   });
 
-  it('signs up, opens the summary and shows the toast', async () => {
+  it('signs up, opens the login and shows the toast', async () => {
     const { fixture, signUp, router } = setupPage(true);
     await submitPage(fixture);
     expect(signUp).toHaveBeenCalledWith('Zoe Weber', 'zoe.weber@join-demo.test', 'abc123');
-    expect(router.navigate).toHaveBeenCalledWith(['/'], { info: SPLASH_INFO });
+    expect(router.navigate).toHaveBeenCalledWith(['/login']);
     expect(TestBed.inject(Toasts).toastMessage()).toBe('You Signed Up successfully');
   });
 

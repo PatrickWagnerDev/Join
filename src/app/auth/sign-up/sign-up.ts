@@ -5,7 +5,6 @@ import { LegalLinks } from '../../layout/legal-links/legal-links';
 import { Auth } from '../../services/auth';
 import { Toasts } from '../../services/toasts';
 import { FormField } from '../../shared/form-field/form-field';
-import { SPLASH_INFO } from '../../shared/greeting';
 import { createError } from '../../shared/validators/contact-validators';
 import { SignUpModel, signUpSchema } from '../../shared/validators/sign-up-validators';
 
@@ -25,14 +24,14 @@ export class SignUp {
   readonly signUpForm = form(this.signUpModel, signUpSchema);
 
   /**
-   * Validates the form, creates the account and opens the summary.
+   * Validates the form, creates the account and opens the login with a toast.
    * @param submitEvent - Submit event of the form.
    */
   async registerUser(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
     const IS_REGISTERED = await submit(this.signUpForm, () => this.createAccount());
     if (!IS_REGISTERED) return;
-    await this.router.navigate(['/'], { info: SPLASH_INFO });
+    await this.router.navigate(['/login']);
     this.toastsService.showToast('You Signed Up successfully');
   }
 
