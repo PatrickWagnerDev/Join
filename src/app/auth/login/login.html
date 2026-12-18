@@ -8,7 +8,7 @@
       <app-form-field [fieldTree]="loginForm.password" placeholderText="Password" inputType="password" iconSource="assets/icons/lock.svg" />
       <p class="submit-error" role="alert">{{ loginForm().errors()[0]?.message }}</p>
       <footer class="login-actions">
-        <button type="submit" class="primary-button" [disabled]="loginForm().submitting() || isStartingGuest()">Log in</button>
+        <button type="submit" class="primary-button" [disabled]="!loginForm().valid() || loginForm().submitting() || isStartingGuest()">Log in</button>
         <button type="button" class="secondary-button" [disabled]="loginForm().submitting() || isStartingGuest()" (click)="logInAsGuest()">Guest Log in</button>
       </footer>
     </form>
