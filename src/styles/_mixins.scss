@@ -60,10 +60,8 @@ $transition-duration: 175ms;
 }
 
 @mixin avatar($size) {
-  display: flex;
+  @include flex-center;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
   box-sizing: border-box;
   width: $size;
   height: $size;
