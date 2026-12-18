@@ -9,15 +9,15 @@ export class GuestStorage {
   readonly isActive = signal(localStorage.getItem(GUEST_PREFIX + ACTIVE_KEY) === 'true');
 
   /** Starts a fresh guest session with an empty local storage. */
-  start(): void {
-    this.clear();
-    this.save(ACTIVE_KEY, true);
+  startSession(): void {
+    this.clearValues();
+    this.saveValue(ACTIVE_KEY, true);
     this.isActive.set(true);
   }
 
   /** Ends the guest session and deletes all local guest data. */
-  stop(): void {
-    this.clear();
+  endSession(): void {
+    this.clearValues();
     this.isActive.set(false);
   }
 
@@ -26,7 +26,7 @@ export class GuestStorage {
    * @param key - Name of the value without prefix.
    * @param value - Value to save.
    */
-  save(key: string, value: unknown): void {
+  saveValue(key: string, value: unknown): void {
     localStorage.setItem(GUEST_PREFIX + key, JSON.stringify(value));
   }
 
@@ -35,7 +35,7 @@ export class GuestStorage {
    * @param key - Name of the value without prefix.
    * @returns The saved value or null.
    */
-  load<T>(key: string): T | null {
+  loadValue<T>(key: string): T | null {
     const SAVED_TEXT = localStorage.getItem(GUEST_PREFIX + key);
     return SAVED_TEXT === null ? null : (JSON.parse(SAVED_TEXT) as T);
   }
@@ -45,8 +45,8 @@ export class GuestStorage {
    * @returns The next free local id.
    */
   nextId(): number {
-    const NEXT_ID = (this.load<number>(COUNTER_KEY) ?? 0) - 1;
-    this.save(COUNTER_KEY, NEXT_ID);
+    const NEXT_ID = (this.loadValue<number>(COUNTER_KEY) ?? 0) - 1;
+    this.saveValue(COUNTER_KEY, NEXT_ID);
     return NEXT_ID;
   }
 
@@ -62,7 +62,7 @@ export class GuestStorage {
   }
 
   /** Deletes all values with the guest prefix. */
-  private clear(): void {
+  private clearValues(): void {
     Object.keys(localStorage)
       .filter((key) => key.startsWith(GUEST_PREFIX))
       .forEach((key) => localStorage.removeItem(key));

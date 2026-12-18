@@ -32,7 +32,7 @@ export class Auth {
   restoreSession(): Promise<void> {
     this.sessionRestore ??= this.database.auth.getSession().then(({ data: SESSION_DATA }) => {
       const SESSION_USER = this.toUser(SESSION_DATA.session?.user ?? null);
-      if (SESSION_USER) this.guest.stop();
+      if (SESSION_USER) this.guest.endSession();
       this.currentUser.set(SESSION_USER ?? (this.guest.isActive() ? GUEST_USER : null));
     });
     return this.sessionRestore;
@@ -79,14 +79,14 @@ export class Auth {
    */
   async signInAsGuest(): Promise<void> {
     await this.database.auth.signOut({ scope: 'local' });
-    this.guest.start();
+    this.guest.startSession();
     this.currentUser.set(GUEST_USER);
   }
 
   /** Logs the current user or guest out and clears the user. */
   async signOut(): Promise<void> {
     await this.database.auth.signOut({ scope: 'local' });
-    this.guest.stop();
+    this.guest.endSession();
     this.currentUser.set(null);
   }
 
@@ -103,7 +103,7 @@ export class Auth {
   /** Ends a running guest session before a real login or sign up starts. */
   private leaveGuest(): void {
     if (!this.guest.isActive()) return;
-    this.guest.stop();
+    this.guest.endSession();
     this.currentUser.set(null);
   }
 

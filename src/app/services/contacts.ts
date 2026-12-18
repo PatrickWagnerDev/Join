@@ -21,11 +21,11 @@ export class Contacts {
   }
 
   /**
-   * Loads all contacts from the database into allContacts, sorted by name.
+   * Loads all contacts into allContacts, sorted by name; a guest gets the saved local list.
    * @returns True if loading succeeded.
    */
   async loadContacts(): Promise<boolean> {
-    const SAVED_CONTACTS = this.guest.isActive() ? this.guest.load<ContactData[]>('contacts') : null;
+    const SAVED_CONTACTS = this.guest.isActive() ? this.guest.loadValue<ContactData[]>('contacts') : null;
     if (SAVED_CONTACTS) return this.changeContacts(() => SAVED_CONTACTS);
     const { data: LOADED_CONTACTS, error: LOAD_ERROR } = await this.database
       .from('contacts').select('id, name, email, phone, color');
@@ -100,7 +100,7 @@ export class Contacts {
    */
   private changeContacts(change: (contacts: ContactData[]) => ContactData[]): boolean {
     this.allContacts.update(change);
-    if (this.guest.isActive()) this.guest.save('contacts', this.allContacts());
+    if (this.guest.isActive()) this.guest.saveValue('contacts', this.allContacts());
     return true;
   }
 }

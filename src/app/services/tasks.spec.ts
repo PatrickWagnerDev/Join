@@ -83,7 +83,7 @@ function setupGuestService() {
   localStorage.clear();
   const SETUP = setupService();
   const GUEST_STORAGE = TestBed.inject(GuestStorage);
-  GUEST_STORAGE.start();
+  GUEST_STORAGE.startSession();
   return { ...SETUP, GUEST_STORAGE };
 }
 
@@ -268,7 +268,7 @@ describe('Tasks', () => {
   it('removes contacts the guest deleted from the local tasks', async () => {
     const { TASK_SERVICE, GUEST_STORAGE } = setupGuestService();
     await TASK_SERVICE.loadTasks();
-    GUEST_STORAGE.save('contacts', [{ id: 11 }]);
+    GUEST_STORAGE.saveValue('contacts', [{ id: 11 }]);
     await TASK_SERVICE.loadTasks();
     expect(TASK_SERVICE.allTasks()[0].assignedContactIds).toEqual([]);
   });

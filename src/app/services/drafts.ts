@@ -3,7 +3,6 @@ import { NavigationStart, Router } from '@angular/router';
 
 const PRIVACY_PATH = '/privacy-policy';
 
-/** Keeps form input in memory while the privacy policy is open. */
 @Service()
 export class Drafts {
   private readonly router = inject(Router);
