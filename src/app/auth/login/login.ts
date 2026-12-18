@@ -6,9 +6,10 @@ import { Auth } from '../../services/auth';
 import { FormField } from '../../shared/form-field/form-field';
 import { SPLASH_INFO } from '../../shared/greeting';
 import { LoginFormModel, createLoginError, loginSchema } from '../../shared/validators/auth-validators';
+import { StartAnimation } from '../start-animation/start-animation';
 
 @Component({
-  imports: [FormField, LegalLinks, RouterLink],
+  imports: [FormField, LegalLinks, RouterLink, StartAnimation],
   selector: 'app-login',
   templateUrl: './login.html',
   styleUrl: './login.scss',
