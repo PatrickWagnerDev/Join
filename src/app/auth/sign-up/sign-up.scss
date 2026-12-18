@@ -10,10 +10,8 @@
 
 .sign-up-page {
   position: relative;
-  display: flex;
+  @include flex-center;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-height: 100dvh;
   padding: 5rem var(--spacing-16);
   background-color: var(--color-background);
