@@ -18,7 +18,7 @@ export class Tasks {
    * @returns True if loading succeeded.
    */
   async loadTasks(): Promise<boolean> {
-    const SAVED_TASKS = this.guest.isActive() ? this.guest.load<TaskData[]>('tasks') : null;
+    const SAVED_TASKS = this.guest.isActive() ? this.guest.loadValue<TaskData[]>('tasks') : null;
     if (SAVED_TASKS) return this.loadLocalTasks(SAVED_TASKS);
     const { data: LOADED_ROWS, error: LOAD_ERROR } = await this.database
       .from('tasks').select(TASK_COLUMNS).order('position').order('created_at');
@@ -168,7 +168,7 @@ export class Tasks {
    */
   private changeTasks(change: (tasks: TaskData[]) => TaskData[]): boolean {
     this.allTasks.update(change);
-    if (this.guest.isActive()) this.guest.save('tasks', this.allTasks());
+    if (this.guest.isActive()) this.guest.saveValue('tasks', this.allTasks());
     return true;
   }
 
@@ -178,7 +178,7 @@ export class Tasks {
    * @returns Always true.
    */
   private loadLocalTasks(savedTasks: TaskData[]): boolean {
-    const SAVED_CONTACTS = this.guest.load<ContactData[]>('contacts');
+    const SAVED_CONTACTS = this.guest.loadValue<ContactData[]>('contacts');
     const KNOWN_IDS = new Set(SAVED_CONTACTS?.map((contact) => contact.id));
     this.hasLoaded.set(true);
     return this.changeTasks(() => savedTasks.map((task) => (SAVED_CONTACTS ? {

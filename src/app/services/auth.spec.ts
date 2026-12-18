@@ -160,20 +160,20 @@ describe('Auth', () => {
   it('clears old guest data at every guest login', async () => {
     const { service } = setupService();
     const GUEST_STORAGE = TestBed.inject(GuestStorage);
-    GUEST_STORAGE.save('contacts', [{ id: -1 }]);
+    GUEST_STORAGE.saveValue('contacts', [{ id: -1 }]);
     await service.signInAsGuest();
-    expect(GUEST_STORAGE.load('contacts')).toBeNull();
+    expect(GUEST_STORAGE.loadValue('contacts')).toBeNull();
   });
 
   it('deletes the guest data and the user on logout', async () => {
     const { service } = setupService();
     const GUEST_STORAGE = TestBed.inject(GuestStorage);
     await service.signInAsGuest();
-    GUEST_STORAGE.save('tasks', [{ id: -2 }]);
+    GUEST_STORAGE.saveValue('tasks', [{ id: -2 }]);
     await service.signOut();
     expect(service.isLoggedIn()).toBe(false);
     expect(GUEST_STORAGE.isActive()).toBe(false);
-    expect(GUEST_STORAGE.load('tasks')).toBeNull();
+    expect(GUEST_STORAGE.loadValue('tasks')).toBeNull();
   });
 
   it('keeps the guest logged in after a reload', async () => {

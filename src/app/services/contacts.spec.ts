@@ -129,7 +129,7 @@ describe('Contacts', () => {
     const { service, storage } = setupGuestService(vi.fn(), SELECT_SPY);
     await service.loadContacts();
     await service.deleteContact(1);
-    expect(storage.load<{ id: number }[]>('contacts')?.map((contact) => contact.id)).toEqual([2]);
+    expect(storage.loadValue<{ id: number }[]>('contacts')?.map((contact) => contact.id)).toEqual([2]);
     await service.loadContacts();
     expect(SELECT_SPY).toHaveBeenCalledTimes(1);
     expect(service.allContacts().map((contact) => contact.id)).toEqual([2]);

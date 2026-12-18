@@ -22,26 +22,26 @@ describe('GuestStorage', () => {
 
   it('removes old guest data on start', () => {
     const STORAGE = setupStorage();
-    STORAGE.save('contacts', [1, 2]);
+    STORAGE.saveValue('contacts', [1, 2]);
     STORAGE.startSession();
-    expect(STORAGE.load('contacts')).toBeNull();
+    expect(STORAGE.loadValue('contacts')).toBeNull();
   });
 
   it('deletes all guest data on stop and keeps other keys', () => {
     const STORAGE = setupStorage();
     localStorage.setItem('other-key', 'stay');
     STORAGE.startSession();
-    STORAGE.save('tasks', [1]);
+    STORAGE.saveValue('tasks', [1]);
     STORAGE.endSession();
     expect(STORAGE.isActive()).toBe(false);
-    expect(STORAGE.load('tasks')).toBeNull();
+    expect(STORAGE.loadValue('tasks')).toBeNull();
     expect(localStorage.getItem('other-key')).toBe('stay');
   });
 
   it('saves and loads values', () => {
     const STORAGE = setupStorage();
-    STORAGE.save('contacts', [{ id: 1 }]);
-    expect(STORAGE.load('contacts')).toEqual([{ id: 1 }]);
+    STORAGE.saveValue('contacts', [{ id: 1 }]);
+    expect(STORAGE.loadValue('contacts')).toEqual([{ id: 1 }]);
   });
 
   it('counts local ids down so they never match Supabase ids', () => {
