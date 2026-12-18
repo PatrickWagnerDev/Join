@@ -242,8 +242,9 @@
   .primary-button {
     width: 9.5rem;
     height: 3rem;
-    padding: 0 var(--spacing-16);
+    padding: 0 var(--spacing-8);
     font-size: var(--font-size-xs);
+    white-space: nowrap;
   }
 }
 
