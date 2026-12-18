@@ -1,5 +1,5 @@
 @if (isPlaying()) {
-  <aside class="intro-backdrop" [class.is-running]="isRunning()" (animationend)="finish($event)">
+  <aside class="intro-backdrop" [class.is-running]="isRunning()" (animationend)="finishAnimation($event)">
     <span class="intro-logo">
       <img class="logo-light" src="join-logo-white.svg" alt="" />
       <img class="logo-dark" src="join-logo-dark.svg" alt="" />

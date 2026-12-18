@@ -29,7 +29,7 @@ export class StartAnimation {
    * Removes the animation and shows the login logo again when the backdrop has faded out.
    * @param animationEvent - Animation event of the backdrop or one of its logos.
    */
-  protected finish(animationEvent: AnimationEvent): void {
+  protected finishAnimation(animationEvent: AnimationEvent): void {
     if (animationEvent.target !== animationEvent.currentTarget) return;
     this.showLoginLogo();
     this.isPlaying.set(false);
