@@ -65,9 +65,7 @@ $slide-duration-long: 255ms;
 @mixin dialog-buttons {
   .secondary-button,
   .primary-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center;
     gap: var(--spacing-4);
     padding: var(--spacing-16);
     border-radius: var(--radius-s);
