@@ -92,6 +92,6 @@
   }
 
   .user-panel {
-    animation: menu-slide-in 175ms ease-out;
+    animation: menu-slide-in $transition-duration ease-out;
   }
 }
