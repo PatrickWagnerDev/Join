@@ -1,19 +1,11 @@
-import { Location } from '@angular/common';
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { PageHistory } from '../services/page-history';
 
 /**
  * Creates the back action for pages with a back button; call it in a field initializer.
- * @returns Function that opens the last visited page, or the start page when the page was opened directly.
+ * @returns Function that opens the last visited page that is neither help nor a legal page.
  */
 export function createGoBack(): () => void {
-  const LOCATION = inject(Location);
-  const ROUTER = inject(Router);
-  return () => {
-    if (ROUTER.lastSuccessfulNavigation()?.previousNavigation) {
-      LOCATION.back();
-      return;
-    }
-    ROUTER.navigateByUrl('/');
-  };
+  const PAGE_HISTORY = inject(PageHistory);
+  return () => PAGE_HISTORY.openLastPage();
 }

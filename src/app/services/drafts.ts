@@ -1,22 +1,21 @@
 import { DestroyRef, Service, WritableSignal, inject } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
-
-const PRIVACY_PATH = '/privacy-policy';
+import { isInfoPage } from './page-history';
 
 @Service()
 export class Drafts {
   private readonly router = inject(Router);
   private readonly keptDrafts = new Map<string, unknown>();
 
-  /** Forgets all drafts when a page other than the privacy policy is left. */
+  /** Forgets all drafts when a page other than help or a legal page is left. */
   constructor() {
     this.router.events.subscribe((routerEvent) => {
-      if (routerEvent instanceof NavigationStart && !this.isPrivacyOpen()) this.keptDrafts.clear();
+      if (routerEvent instanceof NavigationStart && !isInfoPage(this.router.url)) this.keptDrafts.clear();
     });
   }
 
   /**
-   * Restores the kept input of a form and keeps it again when the form is left for the privacy policy.
+   * Restores the kept input of a form and keeps it again when the form is left for help or a legal page.
    * @param draftName - Unique name of the form.
    * @param formModel - Model with the values of the form.
    * @param destroyRef - Destroy reference of the form component.
@@ -25,15 +24,7 @@ export class Drafts {
     if (this.keptDrafts.has(draftName)) formModel.set(this.keptDrafts.get(draftName) as T);
     this.keptDrafts.delete(draftName);
     destroyRef.onDestroy(() => {
-      if (this.isPrivacyOpen()) this.keptDrafts.set(draftName, formModel());
+      if (isInfoPage(this.router.url)) this.keptDrafts.set(draftName, formModel());
     });
-  }
-
-  /**
-   * Checks whether the privacy policy is the current page.
-   * @returns True if the privacy policy is open.
-   */
-  private isPrivacyOpen(): boolean {
-    return this.router.url.startsWith(PRIVACY_PATH);
   }
 }
