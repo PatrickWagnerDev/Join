@@ -65,6 +65,16 @@ describe('Drafts', () => {
     expect(findTaskForm(HARNESS).taskModel()).toEqual(TYPED_VALUES);
   });
 
+  it('restores the new task after switching between the legal pages', async () => {
+    const HARNESS = await setupRouter();
+    await typeTask(HARNESS);
+    const TYPED_VALUES = findTaskForm(HARNESS).taskModel();
+    await HARNESS.navigateByUrl('/privacy-policy');
+    await HARNESS.navigateByUrl('/legal-notice');
+    await HARNESS.navigateByUrl('/add-task', AddTask);
+    expect(findTaskForm(HARNESS).taskModel()).toEqual(TYPED_VALUES);
+  });
+
   it('forgets the input when another page follows the privacy policy', async () => {
     const HARNESS = await setupRouter();
     await typeTask(HARNESS);
