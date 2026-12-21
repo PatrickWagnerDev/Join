@@ -33,10 +33,10 @@ Join is a Kanban-based task manager built as a group project. Users organize tas
 
 ## Workflow
 
-The team works according to Scrum principles:
+The team worked according to Scrum principles:
 
-- Development is organized in sprints.
-- Tasks are managed on a Trello Kanban board.
+- Development was organized in sprints.
+- Tasks were managed on a Trello Kanban board.
 
 ## Credits
 
@@ -44,7 +44,7 @@ The design template and individual design elements are free to use and were prov
 
 ## Project Status
 
-> **Current Status:** In Development
+> **Current Status:** Completed. The project has been reviewed and accepted by Developer Akademie.
 
 ## Local Development
 
