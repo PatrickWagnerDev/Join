@@ -250,20 +250,7 @@
 
 @media (max-width: $global-small-breakpoint) {
   .priority-options {
-    flex-wrap: wrap;
-    gap: var(--spacing-4);
-  }
-
-  .priority-item {
-    flex: 1 0 auto;
-  }
-
-  .priority-button,
-  .priority-button.is-selected {
-    gap: var(--spacing-4);
-  }
-
-  .priority-icon {
-    width: 1rem;
+    flex-direction: column;
+    gap: var(--spacing-8);
   }
 }
