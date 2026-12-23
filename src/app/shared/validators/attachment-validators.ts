@@ -21,7 +21,17 @@ export const ATTACHMENT_ERRORS = {
     title: 'The images are too large together!',
     detail: `All images of a task may take up at most ${ATTACHMENT_LIMITS.maxTotalDataLength / BYTES_PER_MEGABYTE} MB.`,
   },
+  readFailed: { title: 'The image could not be read!', detail: 'Please try another image.' },
 } satisfies Record<string, AttachmentError>;
+
+/**
+ * Tells an error apart from a finished image.
+ * @param result - Image or error.
+ * @returns True if the result is an error.
+ */
+export function isAttachmentError(result: AttachmentData | AttachmentError): result is AttachmentError {
+  return 'title' in result;
+}
 
 /**
  * Checks that a file is a JPEG or PNG image.
