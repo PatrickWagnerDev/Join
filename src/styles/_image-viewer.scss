@@ -1,3 +1,5 @@
+@use 'breakpoints' as *;
+
 .viewer-backdrop {
   background-color: rgba(0, 0, 0, 0.85);
 }
@@ -39,4 +41,10 @@
   background-image: url('/assets/icons/download-white.svg');
   background-position: center;
   background-size: contain;
+}
+
+@media (max-width: $global-mobile-breakpoint) {
+  .viewer-backdrop {
+    background-color: rgba(0, 0, 0, 0.95);
+  }
 }

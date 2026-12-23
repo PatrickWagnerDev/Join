@@ -122,7 +122,7 @@
   @include avatar(2rem);
   margin-right: calc(-1 * var(--spacing-8));
   border: 1px solid var(--color-white);
-  font-size: 0.75rem;
+  font-size: var(--font-size-xxs);
 
   &:last-child {
     margin-right: 0;

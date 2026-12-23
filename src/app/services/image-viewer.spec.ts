@@ -32,4 +32,11 @@ describe('ImageViewer', () => {
     expect(document.querySelector('.viewer-zoom-in')?.getAttribute('aria-label')).toBe('Zoom in');
     expect(document.querySelectorAll('.viewer-toolbar li').length).toBe(6);
   });
+
+  it('names the viewer as a dialog', async () => {
+    await TestBed.inject(ImageViewer).open(createList(), [IMAGE], 0);
+    const CONTAINER = document.querySelector('.viewer-container');
+    expect(CONTAINER?.getAttribute('role')).toBe('dialog');
+    expect(CONTAINER?.getAttribute('aria-label')).toBe('Image viewer');
+  });
 });

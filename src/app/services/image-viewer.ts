@@ -17,6 +17,7 @@ const TOOLBAR_LABELS: Record<string, string> = {
 export class ImageViewer {
   readonly isOpen = signal(false);
   private currentIndex = 0;
+  private opener: HTMLElement | null = null;
 
   /**
    * Opens the viewer on the image list, starting with the given image.
@@ -27,16 +28,25 @@ export class ImageViewer {
   async open(list: HTMLElement, attachments: AttachmentData[], index: number): Promise<void> {
     if (this.isOpen()) return;
     this.isOpen.set(true);
-    this.currentIndex = index;
+    this.rememberOpener(index);
     try {
       const { default: ViewerClass } = await import('viewerjs');
       const OPTIONS = this.createOptions(attachments, index);
       const VIEWER = new ViewerClass(list, { ...OPTIONS, hidden: () => this.finish(VIEWER) });
       VIEWER.show();
-      this.labelToolbar();
+      this.labelViewer();
     } catch {
       this.isOpen.set(false);
     }
+  }
+
+  /**
+   * Remembers the start image and the focused element to focus it again after closing.
+   * @param index - Index of the image to show first.
+   */
+  private rememberOpener(index: number): void {
+    this.currentIndex = index;
+    this.opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   }
 
   /**
@@ -60,8 +70,12 @@ export class ImageViewer {
     };
   }
 
-  /** Adds an accessible name to every toolbar button. */
-  private labelToolbar(): void {
+  /** Names the viewer as a dialog and adds an accessible name to every toolbar button. */
+  private labelViewer(): void {
+    const CONTAINER = document.querySelector('.viewer-container');
+    CONTAINER?.setAttribute('role', 'dialog');
+    CONTAINER?.setAttribute('aria-modal', 'true');
+    CONTAINER?.setAttribute('aria-label', 'Image viewer');
     document.querySelectorAll('.viewer-toolbar li').forEach((item) => {
       const CLASS_NAME = Object.keys(TOOLBAR_LABELS).find((name) => item.classList.contains(name));
       if (CLASS_NAME) item.setAttribute('aria-label', TOOLBAR_LABELS[CLASS_NAME]);
@@ -75,5 +89,7 @@ export class ImageViewer {
   private finish(viewer: Viewer): void {
     viewer.destroy();
     this.isOpen.set(false);
+    this.opener?.focus();
+    this.opener = null;
   }
 }
