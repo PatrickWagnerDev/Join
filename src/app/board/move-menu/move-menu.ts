@@ -27,6 +27,10 @@ export class MoveMenu extends Dropdown {
   /** Listens in the capture phase, so clicks stopped by other menus still arrive. */
   constructor() {
     super();
+    /**
+     * Closes the menu on a click outside of it.
+     * @param clickEvent - Click event of the document.
+     */
     const CLICK_HANDLER = (clickEvent: MouseEvent) => this.closeOnOutsideClick(clickEvent);
     document.addEventListener('click', CLICK_HANDLER, true);
     inject(DestroyRef).onDestroy(() => document.removeEventListener('click', CLICK_HANDLER, true));
