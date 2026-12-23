@@ -1,4 +1,4 @@
-import { Component, computed, inject, model, signal } from '@angular/core';
+import { Component, computed, inject, input, model, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { ATTACHMENT_TYPES, AttachmentData } from '../../../models/attachment-data';
 import { Toasts } from '../../../services/toasts';
@@ -15,10 +15,12 @@ export class AttachmentPicker implements FormValueControl<AttachmentData[]> {
   private readonly toastsService = inject(Toasts);
   readonly value = model<AttachmentData[]>([]);
   readonly isBusy = model(false);
+  readonly loadingCount = input(0);
   readonly isDragging = signal(false);
   protected readonly acceptedTypes = ATTACHMENT_TYPES.join(',');
   protected readonly pendingCount = signal(0);
-  protected readonly pendingSlots = computed(() => Array.from({ length: this.pendingCount() }));
+  protected readonly pendingSlots = computed(() =>
+    Array.from({ length: this.pendingCount() + this.loadingCount() }));
   protected readonly thumbnails = computed(() =>
     this.value().map((attachment) => ({ name: attachment.name, url: toDataUrl(attachment) })));
 

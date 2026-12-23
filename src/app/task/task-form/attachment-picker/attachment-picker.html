@@ -1,6 +1,6 @@
 <header class="picker-header">
   <h2 class="picker-title">Attachments</h2>
-  @if (value().length > 0 && !isBusy()) {
+  @if (value().length > 0 && !isBusy() && loadingCount() === 0) {
     <button type="button" class="delete-all-button" (click)="deleteAll()">
       <img class="delete-all-icon" src="assets/icons/delete.svg" alt="" />
       Delete all
@@ -9,13 +9,13 @@
 </header>
 <p class="picker-hint">Allowed file types are JPEG and PNG</p>
 <input #fileInput type="file" hidden multiple [accept]="acceptedTypes" (change)="selectFiles(fileInput)" />
-<button type="button" class="drop-zone" [class.is-dragging]="isDragging()" [disabled]="isBusy()"
+<button type="button" class="drop-zone" [class.is-dragging]="isDragging()" [disabled]="isBusy() || loadingCount() > 0"
   aria-label="Upload images" (click)="fileInput.click()" (dragover)="startDrag($event)"
   (dragleave)="isDragging.set(false)" (drop)="dropFiles($event)">
   <span class="zone-text-desktop">Drag a file or browse +</span>
   <span class="zone-text-mobile">Upload file +</span>
 </button>
-@if (thumbnails().length > 0 || pendingCount() > 0) {
+@if (thumbnails().length > 0 || pendingSlots().length > 0) {
   <ul class="thumbnail-list">
     @for (thumbnail of thumbnails(); track $index) {
       <li class="thumbnail-item">

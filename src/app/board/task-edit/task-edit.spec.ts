@@ -1,8 +1,11 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { AttachmentData } from '../../models/attachment-data';
 import { TaskData } from '../../models/task-data';
+import { Attachments } from '../../services/attachments';
 import { Contacts } from '../../services/contacts';
 import { Tasks } from '../../services/tasks';
+import { Toasts } from '../../services/toasts';
 import { TaskEdit } from './task-edit';
 
 const TEST_TASK: TaskData = {
@@ -19,23 +22,38 @@ const TEST_TASK: TaskData = {
   subtasks: [{ id: 4, title: 'Start page', done: true }],
 };
 
+const TEST_IMAGE: AttachmentData = { name: 'a.png', type: 'image/png', size: 3, data: 'AQID' };
+
 /**
- * Creates the edit dialog with a mocked task service.
- * @param isSaved - Result of saving the task.
- * @returns The fixture, the update spy and the component.
+ * Provides mocked services for the edit dialog.
+ * @param updateSpy - Spy that saves the task.
+ * @param loadSpy - Spy that loads the images.
  */
-function createEdit(isSaved = true) {
-  const UPDATE_SPY = vi.fn().mockResolvedValue(isSaved);
+function provideMocks(updateSpy: () => Promise<boolean>, loadSpy: () => Promise<AttachmentData[] | null>): void {
   TestBed.configureTestingModule({
     providers: [
-      { provide: Tasks, useValue: { updateTask: UPDATE_SPY } },
+      { provide: Tasks, useValue: { updateTask: updateSpy } },
+      { provide: Attachments, useValue: { loadAttachments: loadSpy } },
       { provide: Contacts, useValue: { allContacts: signal([]), loadContacts: vi.fn() } },
     ],
   });
+}
+
+/**
+ * Creates the edit dialog with mocked services.
+ * @param isSaved - Result of saving the task.
+ * @param imageTask - Task to edit.
+ * @param loadResult - Result of loading its images.
+ * @returns The fixture, the update spy, the load spy and the component.
+ */
+function createEdit(isSaved = true, imageTask = TEST_TASK, loadResult: Promise<AttachmentData[] | null> = Promise.resolve([TEST_IMAGE])) {
+  const UPDATE_SPY = vi.fn().mockResolvedValue(isSaved);
+  const LOAD_SPY = vi.fn(() => loadResult);
+  provideMocks(UPDATE_SPY, LOAD_SPY);
   const EDIT_FIXTURE = TestBed.createComponent(TaskEdit);
-  EDIT_FIXTURE.componentRef.setInput('taskToEdit', TEST_TASK);
+  EDIT_FIXTURE.componentRef.setInput('taskToEdit', imageTask);
   EDIT_FIXTURE.detectChanges();
-  return { EDIT_FIXTURE, UPDATE_SPY, EDIT_DIALOG: EDIT_FIXTURE.componentInstance };
+  return { EDIT_FIXTURE, UPDATE_SPY, LOAD_SPY, EDIT_DIALOG: EDIT_FIXTURE.componentInstance };
 }
 
 /**
@@ -123,5 +141,58 @@ describe('TaskEdit', () => {
     EDIT_DIALOG.finishClosing();
     expect(CLOSED_SPY).toHaveBeenCalledTimes(1);
     expect(UPDATE_SPY).not.toHaveBeenCalled();
+  });
+
+  it('loads the images of a task that has some and shows one spinner for each', async () => {
+    const { EDIT_FIXTURE, LOAD_SPY } = createEdit(true, { ...TEST_TASK, attachmentCount: 2 }, new Promise(() => undefined));
+    expect(LOAD_SPY).toHaveBeenCalledWith(7);
+    expect(EDIT_FIXTURE.nativeElement.querySelectorAll('.loading-spinner').length).toBe(2);
+    expect(EDIT_FIXTURE.nativeElement.querySelector('button[type="submit"]').disabled).toBe(true);
+  });
+
+  it('shows the loaded images and enables saving', async () => {
+    const { EDIT_FIXTURE } = createEdit(true, { ...TEST_TASK, attachmentCount: 1 });
+    await EDIT_FIXTURE.whenStable();
+    EDIT_FIXTURE.detectChanges();
+    expect(EDIT_FIXTURE.nativeElement.querySelectorAll('.thumbnail-item').length).toBe(1);
+    expect(EDIT_FIXTURE.nativeElement.querySelectorAll('.loading-spinner').length).toBe(0);
+    expect(EDIT_FIXTURE.nativeElement.querySelector('button[type="submit"]').disabled).toBe(false);
+  });
+
+  it('does not load images for a task without images', () => {
+    const { EDIT_DIALOG, LOAD_SPY } = createEdit();
+    expect(LOAD_SPY).not.toHaveBeenCalled();
+    expect(EDIT_DIALOG.attachmentStatus()).toBe('ready');
+  });
+
+  it('leaves the saved images untouched when they are not changed', async () => {
+    const { EDIT_FIXTURE, UPDATE_SPY } = createEdit(true, { ...TEST_TASK, attachmentCount: 1 });
+    await EDIT_FIXTURE.whenStable();
+    EDIT_FIXTURE.detectChanges();
+    submitForm(EDIT_FIXTURE.nativeElement);
+    await EDIT_FIXTURE.whenStable();
+    expect(UPDATE_SPY.mock.calls[0][0].attachments).toBeUndefined();
+  });
+
+  it('saves the whole image list after an image was deleted', async () => {
+    const { EDIT_FIXTURE, UPDATE_SPY } = createEdit(true, { ...TEST_TASK, attachmentCount: 1 });
+    await EDIT_FIXTURE.whenStable();
+    EDIT_FIXTURE.detectChanges();
+    EDIT_FIXTURE.nativeElement.querySelector('.remove-button').click();
+    submitForm(EDIT_FIXTURE.nativeElement);
+    await EDIT_FIXTURE.whenStable();
+    expect(UPDATE_SPY.mock.calls[0][0].attachments).toEqual([]);
+  });
+
+  it('hides the picker, tells the user and keeps the images when loading fails', async () => {
+    const { EDIT_FIXTURE, UPDATE_SPY } = createEdit(true, { ...TEST_TASK, attachmentCount: 1 }, Promise.resolve(null));
+    const ERROR_SPY = vi.spyOn(TestBed.inject(Toasts), 'showErrorToast');
+    await EDIT_FIXTURE.whenStable();
+    EDIT_FIXTURE.detectChanges();
+    expect(EDIT_FIXTURE.nativeElement.querySelector('app-attachment-picker')).toBeNull();
+    expect(ERROR_SPY).toHaveBeenCalledWith('The images could not be loaded!', expect.any(String));
+    submitForm(EDIT_FIXTURE.nativeElement);
+    await EDIT_FIXTURE.whenStable();
+    expect(UPDATE_SPY.mock.calls[0][0].attachments).toBeUndefined();
   });
 });

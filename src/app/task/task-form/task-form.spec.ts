@@ -20,6 +20,8 @@ function createForm() {
   return { TASK_FORM: FORM_FIXTURE.componentInstance, SUBMIT_SPY };
 }
 
+const IMAGE: AttachmentData = { name: 'a.png', type: 'image/png', size: 3, data: 'AQID' };
+
 const EDITED_TASK: TaskData = {
   id: 7, title: 'Edit me', description: null, dueDate: '2099-12-31', priority: 'low', category: 'user-story',
   status: 'todo', position: 1, assignedContactIds: [], subtasks: [], attachmentCount: 2,
@@ -42,7 +44,6 @@ describe('TaskForm', () => {
 
   it('submits the attachments of a new task', async () => {
     const { TASK_FORM, SUBMIT_SPY } = createForm();
-    const IMAGE: AttachmentData = { name: 'a.png', type: 'image/png', size: 3, data: 'AQID' };
     TASK_FORM.taskModel.update((model) =>
       ({ ...model, title: 'Plan', dueDate: '31/12/2099', category: 'user-story', attachments: [IMAGE] }));
     await TASK_FORM.submitTask(new Event('submit'));
@@ -59,15 +60,32 @@ describe('TaskForm', () => {
     expect(BUTTONS.map((button) => button.disabled)).toEqual([true, true]);
   });
 
-  it('shows no attachment picker and sends no attachments when a task is edited', async () => {
+  it('shows the picker for an edited task and sends no attachments while they are loading', async () => {
     const FORM_FIXTURE = TestBed.createComponent(TaskForm);
     FORM_FIXTURE.componentRef.setInput('editedTask', EDITED_TASK);
+    FORM_FIXTURE.componentRef.setInput('attachmentStatus', 'loading');
     FORM_FIXTURE.detectChanges();
     const SUBMIT_SPY = vi.fn();
     FORM_FIXTURE.componentInstance.taskSubmitted.subscribe(SUBMIT_SPY);
-    expect(FORM_FIXTURE.nativeElement.querySelector('app-attachment-picker')).toBeNull();
+    expect(FORM_FIXTURE.nativeElement.querySelectorAll('.loading-spinner').length).toBe(2);
     await FORM_FIXTURE.componentInstance.submitTask(new Event('submit'));
     expect(SUBMIT_SPY.mock.calls[0][0].attachments).toBeUndefined();
+  });
+
+  it('hides the picker when the images of an edited task could not be loaded', () => {
+    const FORM_FIXTURE = TestBed.createComponent(TaskForm);
+    FORM_FIXTURE.componentRef.setInput('editedTask', EDITED_TASK);
+    FORM_FIXTURE.componentRef.setInput('attachmentStatus', 'failed');
+    FORM_FIXTURE.detectChanges();
+    expect(FORM_FIXTURE.nativeElement.querySelector('app-attachment-picker')).toBeNull();
+  });
+
+  it('counts the loaded images of an edited task for the limits', () => {
+    const FORM_FIXTURE = TestBed.createComponent(TaskForm);
+    FORM_FIXTURE.componentRef.setInput('editedTask', EDITED_TASK);
+    FORM_FIXTURE.componentRef.setInput('loadedAttachments', [IMAGE, IMAGE]);
+    FORM_FIXTURE.detectChanges();
+    expect(FORM_FIXTURE.componentInstance.taskModel().attachments).toEqual([IMAGE, IMAGE]);
   });
 
   it('clears all fields', () => {

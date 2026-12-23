@@ -6,5 +6,6 @@
     </button>
   </header>
   <app-task-form [editedTask]="taskToEdit()" submitLabel="Ok" [isSaving]="isSaving()"
-    [saveErrorText]="saveErrorText()" (taskSubmitted)="saveTask($event)" />
+    [saveErrorText]="saveErrorText()" [attachmentStatus]="attachmentStatus()"
+    [loadedAttachments]="loadedAttachments()" (taskSubmitted)="saveTask($event)" />
 </article>

@@ -1,5 +1,6 @@
-import { Component, DestroyRef, OnInit, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, effect, inject, input, linkedSignal, output, signal, untracked, viewChild } from '@angular/core';
 import { FormField as FormFieldDirective, form, submit } from '@angular/forms/signals';
+import { AttachmentData, AttachmentStatus } from '../../models/attachment-data';
 import { NewTaskData, TaskCategory, TaskData, TaskPriority, TaskStatus } from '../../models/task-data';
 import { Drafts } from '../../services/drafts';
 import { getTodayIso, toDisplayDate, toIsoDate } from '../../shared/due-date';
@@ -32,6 +33,8 @@ export class TaskForm implements OnInit {
   readonly saveErrorText = input('');
   readonly isCancelable = input(false);
   readonly draftName = input('');
+  readonly attachmentStatus = input<AttachmentStatus>('ready');
+  readonly loadedAttachments = input<AttachmentData[] | null>(null);
   readonly taskSubmitted = output<NewTaskData>();
   readonly formCancelled = output<void>();
   readonly taskModel = linkedSignal<TaskFormModel>(() => this.toFormModel(this.editedTask()));
@@ -39,7 +42,15 @@ export class TaskForm implements OnInit {
   protected readonly priorityOptions = PRIORITY_OPTIONS;
   protected readonly todayIso = getTodayIso();
   protected readonly isUploading = signal(false);
+  protected readonly isAttachmentBusy = computed(() => this.isUploading() || this.attachmentStatus() === 'loading');
+  protected readonly loadingCount = computed(() =>
+    (this.attachmentStatus() === 'loading' ? this.editedTask()?.attachmentCount : 0) ?? 0);
   private readonly subtaskEditor = viewChild(SubtaskEditor);
+
+  /** Takes over the images of the edited task as soon as they are loaded. */
+  constructor() {
+    effect(() => this.applyLoadedAttachments(this.loadedAttachments()));
+  }
 
   /** Keeps the input of a named form while the privacy policy is open. */
   ngOnInit(): void {
@@ -115,8 +126,30 @@ export class TaskForm implements OnInit {
       status: this.editedTask()?.status ?? this.initialStatus(),
       assignedContactIds: [...TASK_MODEL.assignedContactIds],
       subtasks: TASK_MODEL.subtasks.map(({ title, done }) => ({ title, done })),
-      attachments: this.editedTask() ? undefined : [...TASK_MODEL.attachments],
+      attachments: this.changedAttachments(),
     };
+  }
+
+  /**
+   * Puts the loaded images of the edited task into the form.
+   * @param loadedImages - Loaded images, or null while they are not available.
+   */
+  private applyLoadedAttachments(loadedImages: AttachmentData[] | null): void {
+    if (!loadedImages) return;
+    untracked(() => this.taskModel.update((model) => ({ ...model, attachments: [...loadedImages] })));
+  }
+
+  /**
+   * Returns the images to save. An edited task keeps its saved images unless they were changed.
+   * @returns The image list, or undefined to leave the saved images untouched.
+   */
+  private changedAttachments(): AttachmentData[] | undefined {
+    if (this.attachmentStatus() !== 'ready') return undefined;
+    const CURRENT_IMAGES = this.taskModel().attachments;
+    const LOADED_IMAGES = this.loadedAttachments() ?? [];
+    const IS_SAME = CURRENT_IMAGES.length === LOADED_IMAGES.length
+      && CURRENT_IMAGES.every((image, index) => image === LOADED_IMAGES[index]);
+    return IS_SAME && this.editedTask() ? undefined : [...CURRENT_IMAGES];
   }
 
   /**

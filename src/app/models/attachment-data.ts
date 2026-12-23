@@ -1,6 +1,8 @@
 export const ATTACHMENT_TYPES = ['image/jpeg', 'image/png'] as const;
 export type AttachmentType = (typeof ATTACHMENT_TYPES)[number];
 
+export type AttachmentStatus = 'loading' | 'ready' | 'failed';
+
 export interface AttachmentData {
   name: string;
   type: AttachmentType;
