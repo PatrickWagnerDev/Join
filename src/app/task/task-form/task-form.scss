@@ -25,15 +25,17 @@
   display: flex;
   flex: 1 1 27.5rem;
   flex-direction: column;
-  gap: var(--spacing-16);
+  gap: 0;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: unset;
 }
 
-.form-column:first-child {
-  gap: var(--spacing-8);
+.form-column > .field-group,
+.form-column > app-attachment-picker,
+.form-column > app-subtask-editor {
+  margin-bottom: 1.45rem;
 }
 
 .column-divider {
@@ -184,7 +186,7 @@
 .task-form.is-compact {
   .form-columns {
     flex-direction: column;
-    gap: var(--spacing-16);
+    gap: 0;
   }
 
   .form-column {
@@ -199,7 +201,7 @@
 @media (max-width: $global-mobile-breakpoint) {
   .form-columns {
     flex-direction: column;
-    gap: var(--spacing-16);
+    gap: 0;
   }
 
   .form-column {

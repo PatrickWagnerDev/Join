@@ -22,6 +22,10 @@
   }
 }
 
+.error-message {
+  margin-top: calc(-1 * var(--spacing-4));
+}
+
 @media (max-width: $global-mobile-breakpoint) {
   .select-option {
     padding-block: var(--spacing-8);
