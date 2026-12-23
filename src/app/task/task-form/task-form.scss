@@ -88,7 +88,7 @@
   box-shadow: var(--shadow-surface);
   color: var(--color-black);
   font: inherit;
-  font-size: clamp(var(--font-size-xxs), 4cqi, var(--font-size-s));
+  font-size: clamp(var(--font-size-xs), 4cqi, var(--font-size-s));
   line-height: var(--line-height-default);
   cursor: pointer;
 
@@ -100,7 +100,7 @@
     background-color: var(--priority-color);
     box-shadow: none;
     color: var(--color-white);
-    font-size: clamp(var(--font-size-xxs), 5cqi, var(--font-size-m));
+    font-size: clamp(var(--font-size-xs), 5cqi, var(--font-size-m));
     font-weight: var(--font-weight-bold);
   }
 }
