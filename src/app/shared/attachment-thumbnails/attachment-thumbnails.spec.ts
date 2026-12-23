@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { AttachmentData } from '../../models/attachment-data';
+import { ImageViewer } from '../../services/image-viewer';
 import { AttachmentThumbnails } from './attachment-thumbnails';
 
 const FIRST_IMAGE: AttachmentData = { name: 'a.png', type: 'image/png', size: 3, data: 'AQID' };
@@ -24,6 +25,13 @@ function createThumbnails(attachments: AttachmentData[], loadingCount = 0) {
 }
 
 describe('AttachmentThumbnails', () => {
+  const OPEN_SPY = vi.fn();
+
+  beforeEach(() => {
+    OPEN_SPY.mockClear();
+    TestBed.configureTestingModule({ providers: [{ provide: ImageViewer, useValue: { open: OPEN_SPY } }] });
+  });
+
   it('shows nothing without images and without loading images', () => {
     const { THUMBNAILS_FIXTURE } = createThumbnails([]);
     expect(THUMBNAILS_FIXTURE.nativeElement.querySelector('.thumbnail-list')).toBeNull();
@@ -49,5 +57,20 @@ describe('AttachmentThumbnails', () => {
     ACTIONS[1].click();
     expect(CLICK_SPY).toHaveBeenCalledWith(1);
     expect(ACTIONS[1].getAttribute('aria-label')).toBe('Download b.jpg');
+  });
+
+  it('opens the viewer on the clicked image with the list and all images', () => {
+    const { THUMBNAILS_FIXTURE } = createThumbnails([FIRST_IMAGE, SECOND_IMAGE]);
+    const OPEN_BUTTONS: HTMLButtonElement[] = Array.from(THUMBNAILS_FIXTURE.nativeElement.querySelectorAll('.thumbnail-open'));
+    OPEN_BUTTONS[1].click();
+    expect(OPEN_BUTTONS[1].getAttribute('aria-label')).toBe('Open b.jpg');
+    expect(OPEN_SPY).toHaveBeenCalledWith(
+      THUMBNAILS_FIXTURE.nativeElement.querySelector('.thumbnail-list'), [FIRST_IMAGE, SECOND_IMAGE], 1);
+  });
+
+  it('gives every image a title with name, type and size', () => {
+    const { THUMBNAILS_FIXTURE } = createThumbnails([FIRST_IMAGE]);
+    const IMAGE: HTMLImageElement = THUMBNAILS_FIXTURE.nativeElement.querySelector('.thumbnail-image');
+    expect(IMAGE.dataset['title']).toBe('a.png · PNG · 3B');
   });
 });

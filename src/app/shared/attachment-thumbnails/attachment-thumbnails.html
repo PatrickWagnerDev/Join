@@ -1,9 +1,12 @@
 @if (thumbnails().length > 0 || loadingSlots().length > 0) {
-  <ul class="thumbnail-list">
+  <ul class="thumbnail-list" #thumbnailList>
     @for (thumbnail of thumbnails(); track $index) {
       <li class="thumbnail-item">
         <figure class="thumbnail-figure">
-          <img class="thumbnail-image" [src]="thumbnail.url" [alt]="thumbnail.name" />
+          <button type="button" class="thumbnail-open" [attr.aria-label]="'Open ' + thumbnail.name"
+            (click)="openViewer($index)">
+            <img class="thumbnail-image" [src]="thumbnail.url" [alt]="thumbnail.name" [attr.data-title]="thumbnail.title" />
+          </button>
           <figcaption class="thumbnail-name">{{ thumbnail.name }}</figcaption>
         </figure>
         <button type="button" class="thumbnail-action" [attr.aria-label]="actionLabel() + ' ' + thumbnail.name"

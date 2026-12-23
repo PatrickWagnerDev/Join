@@ -1,0 +1,42 @@
+.viewer-backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.viewer-container > .viewer-title.viewer-title-toolbar-bottom {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  box-sizing: border-box;
+  display: block;
+  max-width: none;
+  padding: 1rem 4rem 2rem 1.5rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), transparent);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+  text-align: left;
+  opacity: 1;
+  transform: none;
+}
+
+.viewer-toolbar > ul > li {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.viewer-toolbar > ul > li::before {
+  margin: 0.625rem;
+}
+
+
+.viewer-toolbar .viewer-download::before {
+  display: block;
+  width: 20px;
+  height: 20px;
+  content: '';
+  background-repeat: no-repeat;
+  background-image: url('/assets/icons/download-white.svg');
+  background-position: center;
+  background-size: contain;
+}
