@@ -3,7 +3,7 @@ import { summarizeTasks } from './task-summary';
 
 const BASE_TASK: TaskData = {
   id: 1, title: 'Task', description: null, dueDate: '2026-12-20', priority: 'urgent',
-  category: 'user-story', status: 'todo', position: 1, assignedContactIds: [], subtasks: [],
+  category: 'user-story', status: 'todo', position: 1, assignedContactIds: [], attachmentCount: 0, subtasks: [],
 };
 
 const TODAY_ISO = '2026-12-15';

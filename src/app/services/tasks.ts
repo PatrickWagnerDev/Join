@@ -1,15 +1,18 @@
 import { Service, inject, signal } from '@angular/core';
+import { Attachments } from './attachments';
 import { GuestStorage } from './guest-storage';
 import { Supabase } from './supabase';
 import { ContactData } from '../models/contact-data';
 import { SubtaskData } from '../models/subtask-data';
 import { ChangedTaskData, NewTaskData, TaskData, TaskStatus } from '../models/task-data';
-import { TASK_COLUMNS, TaskRow, mapTaskRow, toTaskFields } from '../shared/task-mapper';
+import { AttachmentData } from '../models/attachment-data';
+import { TASK_COLUMNS, TaskRow, mapTaskRow, toTaskRow } from '../shared/task-mapper';
 
 @Service()
 export class Tasks {
   private readonly database = inject(Supabase).client;
   private readonly guest = inject(GuestStorage);
+  private readonly attachmentService = inject(Attachments);
   readonly allTasks = signal<TaskData[]>([]);
   readonly hasLoaded = signal(false);
 
@@ -42,7 +45,7 @@ export class Tasks {
     if (this.guest.isActive()) return this.createLocalTask(newTask);
     const NEW_POSITION = this.nextPosition(newTask.status);
     const { data: SAVED_TASK, error: INSERT_ERROR } = await this.database
-      .from('tasks').insert(toTaskFields({ ...newTask, position: NEW_POSITION })).select('id').single();
+      .from('tasks').insert(toTaskRow({ ...newTask, position: NEW_POSITION }, newTask.attachments)).select('id').single();
     if (INSERT_ERROR) return false;
     const ARE_SAVED = await this.saveRelations(SAVED_TASK.id, newTask.assignedContactIds, newTask.subtasks);
     if (!ARE_SAVED) await this.deleteTask(SAVED_TASK.id);
@@ -57,7 +60,7 @@ export class Tasks {
   async updateTask(changedTask: ChangedTaskData): Promise<boolean> {
     if (this.guest.isActive()) return this.updateLocalTask(changedTask);
     const { error: UPDATE_ERROR } = await this.database
-      .from('tasks').update(toTaskFields(changedTask)).eq('id', changedTask.id);
+      .from('tasks').update(toTaskRow(changedTask, changedTask.attachments)).eq('id', changedTask.id);
     if (UPDATE_ERROR || !(await this.clearRelations(changedTask.id))) return false;
     const ARE_SAVED = await this.saveRelations(
       changedTask.id, changedTask.assignedContactIds, changedTask.subtasks);
@@ -72,6 +75,7 @@ export class Tasks {
   async deleteTask(taskId: number): Promise<boolean> {
     const IS_DELETED = await this.guest.writeRemote(() => this.database.from('tasks').delete().eq('id', taskId));
     if (!IS_DELETED) return false;
+    if (this.guest.isActive()) this.attachmentService.removeLocalAttachments(taskId);
     return this.changeTasks((tasks) => tasks.filter((task) => task.id !== taskId));
   }
 
@@ -190,32 +194,47 @@ export class Tasks {
   /**
    * Creates a task only in the local guest storage.
    * @param newTask - Task without id and position.
-   * @returns Always true.
+   * @returns False if the images did not fit into the local storage, otherwise true.
    */
   private createLocalTask(newTask: NewTaskData): boolean {
     const LOCAL_TASK = this.toLocalTask(
-      { ...newTask, id: this.guest.nextId(), position: this.nextPosition(newTask.status) });
+      { ...newTask, id: this.guest.nextId(), position: this.nextPosition(newTask.status) }, 0);
+    if (!this.saveLocalAttachments(LOCAL_TASK.id, newTask.attachments)) return false;
     return this.changeTasks((tasks) => [...tasks, LOCAL_TASK]);
   }
 
   /**
    * Replaces a task only in the local guest storage.
    * @param changedTask - Task with its id and new values.
-   * @returns Always true.
+   * @returns False if the images did not fit into the local storage, otherwise true.
    */
   private updateLocalTask(changedTask: ChangedTaskData): boolean {
-    const LOCAL_TASK = this.toLocalTask(changedTask);
+    const OLD_COUNT = this.allTasks().find((task) => task.id === changedTask.id)?.attachmentCount ?? 0;
+    const LOCAL_TASK = this.toLocalTask(changedTask, OLD_COUNT);
+    if (!this.saveLocalAttachments(LOCAL_TASK.id, changedTask.attachments)) return false;
     return this.changeTasks((tasks) => tasks.map((task) => (task.id === LOCAL_TASK.id ? LOCAL_TASK : task)));
   }
 
   /**
-   * Gives every subtask of a task a local id.
+   * Gives every subtask of a task a local id and replaces the images by their count.
    * @param changedTask - Task with its id and subtasks without ids.
-   * @returns The task with local subtask ids.
+   * @param previousCount - Image count to keep if the task has no new images.
+   * @returns The task with local subtask ids and without image data.
    */
-  private toLocalTask(changedTask: ChangedTaskData): TaskData {
+  private toLocalTask(changedTask: ChangedTaskData, previousCount: number): TaskData {
+    const { attachments: NEW_ATTACHMENTS, ...TASK_FIELDS } = changedTask;
     const SUBTASKS = changedTask.subtasks.map((subtask) => ({ ...subtask, id: this.guest.nextId() }));
-    return { ...changedTask, subtasks: SUBTASKS };
+    return { ...TASK_FIELDS, subtasks: SUBTASKS, attachmentCount: NEW_ATTACHMENTS?.length ?? previousCount };
+  }
+
+  /**
+   * Saves the images of a guest task in the local storage.
+   * @param taskId - Id of the task.
+   * @param attachments - Images to save, or undefined to leave the saved images untouched.
+   * @returns False if the images did not fit into the local storage, otherwise true.
+   */
+  private saveLocalAttachments(taskId: number, attachments?: AttachmentData[]): boolean {
+    return !attachments || this.attachmentService.saveLocalAttachments(taskId, attachments);
   }
 
   /**

@@ -19,6 +19,7 @@ const TEST_TASK: TaskData = {
   status: 'in-progress',
   position: 1,
   assignedContactIds: [],
+  attachmentCount: 0,
   subtasks: [],
 };
 

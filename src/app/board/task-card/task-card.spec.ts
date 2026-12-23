@@ -14,6 +14,7 @@ const TEST_TASK: TaskData = {
   status: 'todo',
   position: 1,
   assignedContactIds: [1, 2, 3, 4, 5],
+  attachmentCount: 0,
   subtasks: [{ id: 1, title: 'First', done: true }, { id: 2, title: 'Second', done: false }],
 };
 

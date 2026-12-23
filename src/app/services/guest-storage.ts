@@ -41,6 +41,14 @@ export class GuestStorage {
   }
 
   /**
+   * Deletes a value from the local storage.
+   * @param key - Name of the value without prefix.
+   */
+  removeValue(key: string): void {
+    localStorage.removeItem(GUEST_PREFIX + key);
+  }
+
+  /**
    * Creates an id for a local item. Negative, so it never matches a Supabase id.
    * @returns The next free local id.
    */

@@ -1,3 +1,4 @@
+import { AttachmentData } from '../models/attachment-data';
 import { SubtaskData } from '../models/subtask-data';
 import { TaskData } from '../models/task-data';
 
@@ -10,6 +11,7 @@ export interface TaskRow {
   category: TaskData['category'];
   status: TaskData['status'];
   position: number;
+  attachment_count: number;
   subtasks: SubtaskData[];
   task_contacts: { contact_id: number }[];
 }
@@ -20,7 +22,7 @@ export type TaskFields = Pick<
 >;
 
 export const TASK_COLUMNS =
-  'id, title, description, due_date, priority, category, status, position, subtasks(id, title, done), task_contacts(contact_id)';
+  'id, title, description, due_date, priority, category, status, position, attachment_count, subtasks(id, title, done), task_contacts(contact_id)';
 
 
 /**
@@ -30,14 +32,14 @@ export const TASK_COLUMNS =
  */
 export function mapTaskRow(row: TaskRow): TaskData {
   return {
-    id: row.id,
-    title: row.title,
+    id: row.id, title: row.title,
     description: row.description,
     dueDate: row.due_date,
     priority: row.priority,
     category: row.category,
     status: row.status,
     position: row.position,
+    attachmentCount: row.attachment_count,
     assignedContactIds: row.task_contacts.map((link) => link.contact_id),
     subtasks: [...row.subtasks].sort((first, second) => first.id - second.id),
   };
@@ -59,4 +61,15 @@ export function toTaskFields(fields: TaskFields): object {
     status: fields.status,
     position: fields.position,
   };
+}
+
+
+/**
+ * Converts task fields and optional images into a row for the tasks table.
+ * @param fields - Fields of a task without relations.
+ * @param attachments - Images to save, or undefined to leave the saved images untouched.
+ * @returns Object with database column names.
+ */
+export function toTaskRow(fields: TaskFields, attachments?: AttachmentData[]): object {
+  return attachments ? { ...toTaskFields(fields), attachments } : toTaskFields(fields);
 }

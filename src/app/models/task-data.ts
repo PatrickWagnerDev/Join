@@ -1,3 +1,4 @@
+import { AttachmentData } from './attachment-data';
 import { SubtaskData } from './subtask-data';
 
 export type TaskPriority = 'urgent' | 'medium' | 'low';
@@ -30,10 +31,12 @@ export interface TaskData {
   position: number;
   assignedContactIds: number[];
   subtasks: SubtaskData[];
+  attachmentCount: number;
 }
 
-export type NewTaskData = Omit<TaskData, 'id' | 'position' | 'subtasks'> & {
+export type NewTaskData = Omit<TaskData, 'id' | 'position' | 'subtasks' | 'attachmentCount'> & {
   subtasks: Omit<SubtaskData, 'id'>[];
+  attachments?: AttachmentData[];
 };
 
 export type ChangedTaskData = NewTaskData & Pick<TaskData, 'id' | 'position'>;

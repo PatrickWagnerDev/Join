@@ -4,7 +4,7 @@ import { filterTasksByText } from './task-filter';
 const BASE_TASK: TaskData = {
   id: 1, title: 'Design the board', description: 'Build four columns', dueDate: '2026-12-22',
   priority: 'medium', category: 'user-story', status: 'todo', position: 1,
-  assignedContactIds: [], subtasks: [],
+  assignedContactIds: [], attachmentCount: 0, subtasks: [],
 };
 
 const TEST_TASKS: TaskData[] = [

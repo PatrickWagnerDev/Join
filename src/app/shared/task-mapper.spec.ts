@@ -1,4 +1,5 @@
-import { TaskFields, TaskRow, mapTaskRow, toTaskFields } from './task-mapper';
+import { AttachmentData } from '../models/attachment-data';
+import { TaskFields, TaskRow, mapTaskRow, toTaskFields, toTaskRow } from './task-mapper';
 
 const TASK_ROW: TaskRow = {
   id: 7,
@@ -9,6 +10,7 @@ const TASK_ROW: TaskRow = {
   category: 'technical-task',
   status: 'in-progress',
   position: 2.5,
+  attachment_count: 2,
   subtasks: [
     { id: 9, title: 'Second', done: true },
     { id: 4, title: 'First', done: false },
@@ -21,6 +23,10 @@ describe('mapTaskRow', () => {
     const MAPPED_TASK = mapTaskRow(TASK_ROW);
     expect(MAPPED_TASK).toMatchObject({ id: 7, dueDate: '2026-12-22', description: null, position: 2.5 });
     expect(MAPPED_TASK).toMatchObject({ priority: 'urgent', category: 'technical-task', status: 'in-progress' });
+  });
+
+  it('maps the image count without loading images', () => {
+    expect(mapTaskRow(TASK_ROW).attachmentCount).toBe(2);
   });
 
   it('maps contact links to contact ids', () => {
@@ -59,5 +65,25 @@ describe('toTaskFields', () => {
       status: 'todo',
       position: 1,
     });
+  });
+});
+
+describe('toTaskRow', () => {
+  const FIELDS: TaskFields = {
+    title: 'Write tests', description: null, dueDate: '2026-12-22', priority: 'medium',
+    category: 'user-story', status: 'todo', position: 1,
+  };
+  const ATTACHMENT: AttachmentData = { name: 'a.png', type: 'image/png', size: 3, data: 'AQID' };
+
+  it('adds the images when they are given', () => {
+    expect(toTaskRow(FIELDS, [ATTACHMENT])).toMatchObject({ title: 'Write tests', attachments: [ATTACHMENT] });
+  });
+
+  it('leaves the images out when they are not given', () => {
+    expect(toTaskRow(FIELDS)).not.toHaveProperty('attachments');
+  });
+
+  it('keeps an empty list so that all images are deleted', () => {
+    expect(toTaskRow(FIELDS, [])).toMatchObject({ attachments: [] });
   });
 });

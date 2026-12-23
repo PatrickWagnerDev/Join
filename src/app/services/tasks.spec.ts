@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { GuestStorage } from './guest-storage';
 import { Tasks } from './tasks';
 import { Supabase } from './supabase';
+import { AttachmentData } from '../models/attachment-data';
 import { NewTaskData } from '../models/task-data';
 import { TaskRow, mapTaskRow } from '../shared/task-mapper';
 
@@ -14,13 +15,13 @@ interface MockCall {
 const TEST_ROWS: TaskRow[] = [
   {
     id: 1, title: 'First task', description: null, due_date: '2026-12-20', priority: 'urgent',
-    category: 'user-story', status: 'todo', position: 1,
+    category: 'user-story', status: 'todo', position: 1, attachment_count: 0,
     subtasks: [{ id: 5, title: 'Only subtask', done: false }],
     task_contacts: [{ contact_id: 10 }],
   },
   {
     id: 2, title: 'Second task', description: 'Text', due_date: '2026-12-21', priority: 'low',
-    category: 'technical-task', status: 'todo', position: 2, subtasks: [], task_contacts: [],
+    category: 'technical-task', status: 'todo', position: 2, attachment_count: 0, subtasks: [], task_contacts: [],
   },
 ];
 
@@ -86,6 +87,8 @@ function setupGuestService() {
   GUEST_STORAGE.startSession();
   return { ...SETUP, GUEST_STORAGE };
 }
+
+const TEST_ATTACHMENT: AttachmentData = { name: 'a.png', type: 'image/png', size: 3, data: 'AQID' };
 
 describe('Tasks', () => {
   beforeEach(() => localStorage.clear());
@@ -271,5 +274,51 @@ describe('Tasks', () => {
     GUEST_STORAGE.saveValue('contacts', [{ id: 11 }]);
     await TASK_SERVICE.loadTasks();
     expect(TASK_SERVICE.allTasks()[0].assignedContactIds).toEqual([]);
+  });
+
+  it('saves the images with a new task in Supabase', async () => {
+    const { TASK_SERVICE, MOCK_CALLS } = setupService();
+    await TASK_SERVICE.createTask({ ...NEW_TASK, attachments: [TEST_ATTACHMENT] });
+    expect(findCalls(MOCK_CALLS, 'tasks', 'insert')[0].args[0]).toMatchObject({ attachments: [TEST_ATTACHMENT] });
+  });
+
+  it('leaves the saved images untouched when an update has no images', async () => {
+    const { TASK_SERVICE, MOCK_CALLS } = setupService();
+    await TASK_SERVICE.updateTask({ ...NEW_TASK, id: 1, position: 1 });
+    expect(findCalls(MOCK_CALLS, 'tasks', 'update')[0].args[0]).not.toHaveProperty('attachments');
+  });
+
+  it('keeps the images of a guest task apart from the task list', async () => {
+    const { TASK_SERVICE, GUEST_STORAGE } = setupGuestService();
+    await TASK_SERVICE.createTask({ ...NEW_TASK, attachments: [TEST_ATTACHMENT] });
+    const LOCAL_TASK = TASK_SERVICE.allTasks()[0];
+    expect(LOCAL_TASK.attachmentCount).toBe(1);
+    expect(LOCAL_TASK).not.toHaveProperty('attachments');
+    expect(GUEST_STORAGE.loadValue('attachments-' + LOCAL_TASK.id)).toEqual([TEST_ATTACHMENT]);
+  });
+
+  it('keeps the image count of a guest task when an update has no images', async () => {
+    const { TASK_SERVICE } = setupGuestService();
+    await TASK_SERVICE.createTask({ ...NEW_TASK, attachments: [TEST_ATTACHMENT] });
+    const { id: TASK_ID, position: TASK_POSITION } = TASK_SERVICE.allTasks()[0];
+    await TASK_SERVICE.updateTask({ ...NEW_TASK, id: TASK_ID, position: TASK_POSITION, title: 'Renamed' });
+    expect(TASK_SERVICE.allTasks()[0]).toMatchObject({ title: 'Renamed', attachmentCount: 1 });
+  });
+
+  it('removes the images of a guest task with the task', async () => {
+    const { TASK_SERVICE, GUEST_STORAGE } = setupGuestService();
+    await TASK_SERVICE.createTask({ ...NEW_TASK, attachments: [TEST_ATTACHMENT] });
+    const TASK_ID = TASK_SERVICE.allTasks()[0].id;
+    await TASK_SERVICE.deleteTask(TASK_ID);
+    expect(GUEST_STORAGE.loadValue('attachments-' + TASK_ID)).toBeNull();
+  });
+
+  it('does not create a guest task when its images do not fit into the storage', async () => {
+    const { TASK_SERVICE, GUEST_STORAGE } = setupGuestService();
+    vi.spyOn(GUEST_STORAGE, 'saveValue').mockImplementation((key) => {
+      if (key.startsWith('attachments-')) throw new DOMException('full', 'QuotaExceededError');
+    });
+    expect(await TASK_SERVICE.createTask({ ...NEW_TASK, attachments: [TEST_ATTACHMENT] })).toBe(false);
+    expect(TASK_SERVICE.allTasks()).toEqual([]);
   });
 });
