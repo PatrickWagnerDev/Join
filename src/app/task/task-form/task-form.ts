@@ -38,7 +38,7 @@ export class TaskForm implements OnInit {
   readonly taskSubmitted = output<NewTaskData>();
   readonly formCancelled = output<void>();
   readonly taskModel = linkedSignal<TaskFormModel>(() => this.toFormModel(this.editedTask()));
-  readonly taskForm = form(this.taskModel, taskSchema);
+  readonly taskForm = form(this.taskModel, (path) => taskSchema(path, () => this.editedTask() !== null));
   protected readonly priorityOptions = PRIORITY_OPTIONS;
   protected readonly todayIso = getTodayIso();
   protected readonly isUploading = signal(false);

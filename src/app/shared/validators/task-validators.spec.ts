@@ -19,11 +19,12 @@ const VALID_MODEL: TaskFormModel = {
  * Validates one field of the task form.
  * @param field - Field to check.
  * @param value - Value of the field.
+ * @param isEditing - True to validate like the edit dialog.
  * @returns Kinds of the errors.
  */
-function getErrorKinds(field: 'title' | 'dueDate' | 'category', value: string): string[] {
+function getErrorKinds(field: 'title' | 'dueDate' | 'category', value: string, isEditing = false): string[] {
   const MODEL_SIGNAL = signal<TaskFormModel>({ ...VALID_MODEL, [field]: value });
-  const TEST_FORM = TestBed.runInInjectionContext(() => form(MODEL_SIGNAL, taskSchema));
+  const TEST_FORM = TestBed.runInInjectionContext(() => form(MODEL_SIGNAL, (path) => taskSchema(path, () => isEditing)));
   return TEST_FORM[field]().errors().map((error) => error.kind);
 }
 
@@ -56,6 +57,15 @@ describe('taskSchema', () => {
 
   it('rejects a date in the past', () => {
     expect(getErrorKinds('dueDate', shiftedDisplayDate(-1))).toEqual(['pastDate']);
+  });
+
+  it('accepts a date in the past while editing a task', () => {
+    expect(getErrorKinds('dueDate', shiftedDisplayDate(-1), true)).toEqual([]);
+  });
+
+  it('still rejects an invalid or empty date while editing a task', () => {
+    expect(getErrorKinds('dueDate', '32/01/2027', true)).toEqual(['invalidDate']);
+    expect(getErrorKinds('dueDate', '', true)).toEqual(['requiredField']);
   });
 
   it.each([0, 1])('accepts a date %i days from today', (dayOffset) => {

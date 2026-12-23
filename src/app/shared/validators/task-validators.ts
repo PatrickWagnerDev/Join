@@ -45,23 +45,25 @@ function checkRequired(value: string): ValidationError | null {
 }
 
 /**
- * Checks that the due date exists and is not in the past.
+ * Checks that the due date exists and, unless past dates are allowed, is not in the past.
  * @param value - Date as dd/mm/yyyy.
+ * @param isPastAllowed - True when a date in the past is accepted.
  * @returns The error, or null if the date is valid.
  */
-function checkDueDate(value: string): ValidationError | null {
+function checkDueDate(value: string, isPastAllowed: boolean): ValidationError | null {
   if (!value.trim()) return createTaskError('requiredField');
   const ISO_DATE = toIsoDate(value);
   if (!ISO_DATE) return createTaskError('invalidDate');
-  return ISO_DATE < getTodayIso() ? createTaskError('pastDate') : null;
+  return !isPastAllowed && ISO_DATE < getTodayIso() ? createTaskError('pastDate') : null;
 }
 
 /**
  * Registers the validators of the task form.
  * @param path - Field tree of the form.
+ * @param isEditing - Tells whether an existing task is edited, which may keep a past due date.
  */
-export function taskSchema(path: SchemaPathTree<TaskFormModel>): void {
+export function taskSchema(path: SchemaPathTree<TaskFormModel>, isEditing: () => boolean = () => false): void {
   validate(path.title, ({ value }) => checkRequired(value()));
-  validate(path.dueDate, ({ value }) => checkDueDate(value()));
+  validate(path.dueDate, ({ value }) => checkDueDate(value(), isEditing()));
   validate(path.category, ({ value }) => checkRequired(value()));
 }

@@ -9,7 +9,7 @@
         <button type="button" class="date-button" aria-label="Open calendar" (click)="openDatePicker(datePicker)">
           <img class="date-icon" src="assets/icons/addtask-date.svg" alt="" />
         </button>
-        <input #datePicker type="date" class="date-picker" tabindex="-1" aria-hidden="true" [min]="todayIso"
+        <input #datePicker type="date" class="date-picker" tabindex="-1" aria-hidden="true" [min]="editedTask() ? null : todayIso"
           (change)="applyPickedDate(datePicker)" />
       </app-form-field>
       <section class="field-group priority-group">
