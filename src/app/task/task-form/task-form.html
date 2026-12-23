@@ -12,9 +12,6 @@
         <input #datePicker type="date" class="date-picker" tabindex="-1" aria-hidden="true" [min]="todayIso"
           (change)="applyPickedDate(datePicker)" />
       </app-form-field>
-    </fieldset>
-    <span class="column-divider"></span>
-    <fieldset class="form-column">
       <section class="field-group priority-group">
         <h2 class="group-label">Priority</h2>
         <menu class="priority-options">
@@ -30,13 +27,16 @@
           }
         </menu>
       </section>
-      <app-contact-select [formField]="taskForm.assignedContactIds" />
       <app-category-select [formField]="taskForm.category" />
+    </fieldset>
+    <span class="column-divider"></span>
+    <fieldset class="form-column">
       @if (attachmentStatus() !== 'failed') {
         <app-attachment-picker [formField]="taskForm.attachments" [(isBusy)]="isUploading"
           [loadingCount]="loadingCount()" />
       }
       <app-subtask-editor [formField]="taskForm.subtasks" />
+      <app-contact-select [formField]="taskForm.assignedContactIds" />
     </fieldset>
   </section>
   <footer class="form-footer">

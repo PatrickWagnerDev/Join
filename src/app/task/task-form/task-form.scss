@@ -32,14 +32,14 @@
   border: unset;
 }
 
-.form-column + .column-divider + .form-column {
+.form-column:first-child {
   gap: var(--spacing-8);
 }
 
 .column-divider {
   flex-shrink: 0;
+  align-self: stretch;
   width: 1px;
-  height: 26.5rem;
   background-color: var(--color-border-light);
 }
 

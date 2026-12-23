@@ -18,25 +18,28 @@
 .thumbnail-loading {
   position: relative;
   flex-shrink: 0;
-  width: 6rem;
+  box-sizing: border-box;
+  width: 7rem;
+  border: 1px solid var(--color-icon-muted);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
 }
 
 .thumbnail-figure {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
   margin: 0;
 }
 
 .thumbnail-image {
   width: 100%;
-  height: 4.5rem;
-  border-radius: var(--radius-xs);
+  height: 3.5rem;
   object-fit: cover;
   @include transition(filter);
 }
 
 .thumbnail-name {
+  padding: var(--spacing-4);
   overflow: hidden;
   font-size: var(--font-size-xxs);
   line-height: var(--line-height-default);
@@ -52,10 +55,9 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 4.5rem;
+  height: 3.5rem;
   padding: 0;
   border: unset;
-  border-radius: var(--radius-xs);
   background: none;
   cursor: pointer;
   opacity: 0;
@@ -93,8 +95,7 @@
 
 .thumbnail-loading {
   @include flex-center;
-  height: 4.5rem;
-  border-radius: var(--radius-xs);
+  height: 5.25rem;
   background-color: var(--color-hover-gradient-end);
 }
 

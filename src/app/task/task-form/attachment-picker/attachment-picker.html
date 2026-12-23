@@ -1,13 +1,15 @@
 <header class="picker-header">
   <h2 class="picker-title">Attachments</h2>
-  @if (value().length > 0 && !isBusy() && loadingCount() === 0) {
-    <button type="button" class="delete-all-button" (click)="deleteAll()">
-      <img class="delete-all-icon" src="assets/icons/delete.svg" alt="" />
-      Delete all
-    </button>
-  }
+  <section class="picker-subline">
+    <p class="picker-hint">Allowed file types are JPEG and PNG</p>
+    @if (value().length > 0 && !isBusy() && loadingCount() === 0) {
+      <button type="button" class="delete-all-button" (click)="deleteAll()">
+        <img class="delete-all-icon" src="assets/icons/delete.svg" alt="" />
+        Delete all
+      </button>
+    }
+  </section>
 </header>
-<p class="picker-hint">Allowed file types are JPEG and PNG</p>
 <input #fileInput type="file" hidden multiple [accept]="acceptedTypes" (change)="selectFiles(fileInput)" />
 <button type="button" class="drop-zone" [class.is-dragging]="isDragging()" [disabled]="isBusy() || loadingCount() > 0"
   aria-label="Upload images" (click)="fileInput.click()" (dragover)="startDrag($event)"
