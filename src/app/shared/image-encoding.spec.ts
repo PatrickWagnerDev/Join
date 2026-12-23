@@ -1,4 +1,4 @@
-import { blobToBase64, detectImageType, extractBase64, fitDimensions } from './image-encoding';
+import { blobToBase64, detectImageType, extractBase64, fitDimensions, toDataUrl } from './image-encoding';
 
 describe('image encoding', () => {
   it('detects JPEG and PNG by their signature', () => {
@@ -24,6 +24,10 @@ describe('image encoding', () => {
 
   it('never returns a side of zero pixels', () => {
     expect(fitDimensions(10000, 1, 800)).toEqual({ width: 800, height: 1 });
+  });
+
+  it('builds a data URL from the verified type', () => {
+    expect(toDataUrl({ name: 'a.png', type: 'image/png', size: 3, data: 'QUJD' })).toBe('data:image/png;base64,QUJD');
   });
 
   it('cuts the prefix off a data URL', () => {

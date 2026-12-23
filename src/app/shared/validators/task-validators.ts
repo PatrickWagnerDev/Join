@@ -1,4 +1,5 @@
 import { SchemaPathTree, ValidationError, validate } from '@angular/forms/signals';
+import { AttachmentData } from '../../models/attachment-data';
 import { TaskCategory, TaskPriority } from '../../models/task-data';
 import { getTodayIso, toIsoDate } from '../due-date';
 
@@ -15,6 +16,7 @@ export interface TaskFormModel {
   category: TaskCategory | '';
   assignedContactIds: number[];
   subtasks: SubtaskDraft[];
+  attachments: AttachmentData[];
 }
 
 export const TASK_ERROR_MESSAGES: Record<string, string> = {

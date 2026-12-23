@@ -32,6 +32,9 @@
       </section>
       <app-contact-select [formField]="taskForm.assignedContactIds" />
       <app-category-select [formField]="taskForm.category" />
+      @if (!editedTask()) {
+        <app-attachment-picker [formField]="taskForm.attachments" [(isBusy)]="isUploading" />
+      }
       <app-subtask-editor [formField]="taskForm.subtasks" />
     </fieldset>
   </section>
@@ -41,7 +44,7 @@
     <menu class="form-actions">
       @if (!editedTask()) {
         <li>
-          <button type="button" class="secondary-button" (click)="discardForm()">
+          <button type="button" class="secondary-button" [disabled]="isUploading()" (click)="discardForm()">
             {{ isCancelable() ? 'Cancel' : 'Clear' }}
             <img class="button-icon icon-default" src="assets/icons/clear-x.svg" alt="" />
             <img class="button-icon icon-hover" src="assets/icons/clear-x-hover.svg" alt="" />
@@ -49,7 +52,7 @@
         </li>
       }
       <li>
-        <button type="submit" class="primary-button" [disabled]="isSaving() || taskForm().submitting()">
+        <button type="submit" class="primary-button" [disabled]="isSaving() || taskForm().submitting() || isUploading()">
           {{ submitLabel() }}
           <img class="button-icon" src="assets/icons/check-create-white.svg" alt="" />
         </button>

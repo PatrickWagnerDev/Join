@@ -1,4 +1,4 @@
-import { AttachmentType } from '../models/attachment-data';
+import { AttachmentData, AttachmentType } from '../models/attachment-data';
 
 const IMAGE_SIGNATURES: { type: AttachmentType; bytes: number[] }[] = [
   { type: 'image/jpeg', bytes: [0xff, 0xd8, 0xff] },
@@ -26,6 +26,15 @@ export function detectImageType(header: Uint8Array): AttachmentType | null {
 export function fitDimensions(width: number, height: number, maxDimension: number): { width: number; height: number } {
   const SCALE = Math.min(1, maxDimension / Math.max(width, height));
   return { width: Math.max(1, Math.round(width * SCALE)), height: Math.max(1, Math.round(height * SCALE)) };
+}
+
+/**
+ * Builds the data URL to show an image.
+ * @param attachment - Image with a verified type.
+ * @returns The data URL.
+ */
+export function toDataUrl(attachment: AttachmentData): string {
+  return `data:${attachment.type};base64,${attachment.data}`;
 }
 
 /**

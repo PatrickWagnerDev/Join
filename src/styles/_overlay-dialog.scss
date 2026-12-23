@@ -79,7 +79,12 @@ $slide-duration-long: 255ms;
     color: var(--color-primary);
     font-size: var(--font-size-s);
 
-    &:hover {
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
       padding: calc(var(--spacing-16) - 1px);
       border: 2px solid var(--color-button-hover);
       color: var(--color-button-hover);

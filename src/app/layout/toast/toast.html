@@ -2,3 +2,15 @@
   <output class="success-toast" [class.is-closing]="toastsService.isToastClosing()"
     (animationend)="toastsService.finishToast()">{{ message }}</output>
 }
+@if (toastsService.errorToast(); as error) {
+  <aside class="error-toast" role="alert" [class.is-closing]="toastsService.isErrorToastClosing()"
+    (animationend)="toastsService.finishErrorToast()">
+    <header class="error-header">
+      <h2 class="error-title">{{ error.title }}</h2>
+      <button type="button" class="error-close" aria-label="Close message" (click)="toastsService.closeErrorToast()">
+        <img class="error-close-icon" src="assets/icons/close-white.svg" alt="" />
+      </button>
+    </header>
+    <p class="error-detail">{{ error.detail }}</p>
+  </aside>
+}

@@ -1,10 +1,11 @@
-import { Component, DestroyRef, OnInit, inject, input, linkedSignal, output, viewChild } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import { FormField as FormFieldDirective, form, submit } from '@angular/forms/signals';
 import { NewTaskData, TaskCategory, TaskData, TaskPriority, TaskStatus } from '../../models/task-data';
 import { Drafts } from '../../services/drafts';
 import { getTodayIso, toDisplayDate, toIsoDate } from '../../shared/due-date';
 import { FormField } from '../../shared/form-field/form-field';
 import { TaskFormModel, taskSchema } from '../../shared/validators/task-validators';
+import { AttachmentPicker } from './attachment-picker/attachment-picker';
 import { CategorySelect } from './category-select/category-select';
 import { ContactSelect } from './contact-select/contact-select';
 import { SubtaskEditor } from './subtask-editor/subtask-editor';
@@ -16,7 +17,7 @@ const PRIORITY_OPTIONS: { value: TaskPriority; label: string }[] = [
 ];
 
 @Component({
-  imports: [FormField, FormFieldDirective, CategorySelect, ContactSelect, SubtaskEditor],
+  imports: [FormField, FormFieldDirective, AttachmentPicker, CategorySelect, ContactSelect, SubtaskEditor],
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
@@ -37,6 +38,7 @@ export class TaskForm implements OnInit {
   readonly taskForm = form(this.taskModel, taskSchema);
   protected readonly priorityOptions = PRIORITY_OPTIONS;
   protected readonly todayIso = getTodayIso();
+  protected readonly isUploading = signal(false);
   private readonly subtaskEditor = viewChild(SubtaskEditor);
 
   /** Keeps the input of a named form while the privacy policy is open. */
@@ -113,6 +115,7 @@ export class TaskForm implements OnInit {
       status: this.editedTask()?.status ?? this.initialStatus(),
       assignedContactIds: [...TASK_MODEL.assignedContactIds],
       subtasks: TASK_MODEL.subtasks.map(({ title, done }) => ({ title, done })),
+      attachments: this.editedTask() ? undefined : [...TASK_MODEL.attachments],
     };
   }
 
@@ -130,6 +133,7 @@ export class TaskForm implements OnInit {
       category: task?.category ?? '',
       assignedContactIds: task ? [...task.assignedContactIds] : [],
       subtasks: task ? task.subtasks.map(({ title, done }) => ({ title, done })) : [],
+      attachments: [],
     };
   }
 }

@@ -12,6 +12,7 @@ const VALID_MODEL: TaskFormModel = {
   category: 'user-story',
   assignedContactIds: [],
   subtasks: [],
+  attachments: [],
 };
 
 /**

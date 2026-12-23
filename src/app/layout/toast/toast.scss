@@ -1,7 +1,9 @@
 @use '../../../styles/overlay-dialog' as overlay;
 @use '../../../styles/breakpoints' as *;
+@use '../../../styles/mixins' as *;
 
-.success-toast {
+.success-toast,
+.error-toast {
   position: fixed;
   z-index: 3;
   bottom: var(--spacing-32);
@@ -17,6 +19,58 @@
   &.is-closing {
     animation: toast-slide-out overlay.$slide-duration ease-out forwards;
   }
+}
+
+.error-toast {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - var(--spacing-32));
+  background-color: var(--color-error);
+}
+
+.error-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+}
+
+.error-title {
+  margin: 0;
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+}
+
+.error-detail {
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.error-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: unset;
+  border-radius: var(--radius-round);
+  background: none;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-overlay-backdrop);
+  }
+}
+
+.error-close-icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 @keyframes toast-slide-in {
@@ -60,7 +114,8 @@
 }
 
 @media (max-width: $global-mobile-breakpoint) {
-  .success-toast {
+  .success-toast,
+  .error-toast {
     bottom: calc(var(--mobile-fab-bottom) + 4.5rem);
     animation-name: toast-rise-in;
 
