@@ -15,22 +15,5 @@
   <span class="zone-text-desktop">Drag a file or browse +</span>
   <span class="zone-text-mobile">Upload file +</span>
 </button>
-@if (thumbnails().length > 0 || pendingSlots().length > 0) {
-  <ul class="thumbnail-list">
-    @for (thumbnail of thumbnails(); track $index) {
-      <li class="thumbnail-item">
-        <figure class="thumbnail-figure">
-          <img class="thumbnail-image" [src]="thumbnail.url" [alt]="thumbnail.name" />
-          <figcaption class="thumbnail-name">{{ thumbnail.name }}</figcaption>
-        </figure>
-        <button type="button" class="remove-button" [attr.aria-label]="'Remove ' + thumbnail.name"
-          (click)="deleteImage($index)">
-          <img class="remove-icon" src="assets/icons/delete-white.svg" alt="" />
-        </button>
-      </li>
-    }
-    @for (slot of pendingSlots(); track $index) {
-      <li class="thumbnail-loading" aria-label="Loading image"><span class="loading-spinner"></span></li>
-    }
-  </ul>
-}
+<app-attachment-thumbnails [attachments]="value()" [loadingCount]="pendingCount() + loadingCount()"
+  actionLabel="Remove" actionIcon="assets/icons/delete-white.svg" (actionClicked)="deleteImage($event)" />

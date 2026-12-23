@@ -34,6 +34,21 @@
       }
     </ul>
   </section>
+  @if (task().attachmentCount > 0) {
+    <section class="detail-section">
+      <h3 class="section-title">
+        <span class="title-desktop">Attachments</span>
+        <span class="title-mobile">Uploaded files</span>
+      </h3>
+      @if (attachmentStatus() === 'failed') {
+        <p class="load-error" role="alert">Images could not be loaded.</p>
+      } @else {
+        <app-attachment-thumbnails [attachments]="loadedAttachments()" [loadingCount]="loadingCount()"
+          actionLabel="Download" actionIcon="assets/icons/download-white.svg" [isActionCircled]="true"
+          (actionClicked)="downloadImage($event)" />
+      }
+    </section>
+  }
   <section class="detail-section">
     <h3 class="section-title">Subtasks</h3>
     <ul class="subtask-list">

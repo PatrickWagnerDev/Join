@@ -1,0 +1,19 @@
+@if (thumbnails().length > 0 || loadingSlots().length > 0) {
+  <ul class="thumbnail-list">
+    @for (thumbnail of thumbnails(); track $index) {
+      <li class="thumbnail-item">
+        <figure class="thumbnail-figure">
+          <img class="thumbnail-image" [src]="thumbnail.url" [alt]="thumbnail.name" />
+          <figcaption class="thumbnail-name">{{ thumbnail.name }}</figcaption>
+        </figure>
+        <button type="button" class="thumbnail-action" [attr.aria-label]="actionLabel() + ' ' + thumbnail.name"
+          (click)="actionClicked.emit($index)">
+          <img class="action-icon" [class.is-circled]="isActionCircled()" [src]="actionIcon()" alt="" />
+        </button>
+      </li>
+    }
+    @for (slot of loadingSlots(); track $index) {
+      <li class="thumbnail-loading" aria-label="Loading image"><span class="loading-spinner"></span></li>
+    }
+  </ul>
+}

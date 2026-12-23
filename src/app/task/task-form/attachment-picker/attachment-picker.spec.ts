@@ -110,7 +110,7 @@ describe('AttachmentPicker', () => {
     const { PICKER_FIXTURE, PICKER } = createPicker();
     await PICKER.addFiles([createFile('a.png'), createFile('b.png')]);
     PICKER_FIXTURE.detectChanges();
-    PICKER_FIXTURE.nativeElement.querySelector('.remove-button').click();
+    PICKER_FIXTURE.nativeElement.querySelector('.thumbnail-action').click();
     expect(PICKER.value().map((image) => image.name)).toEqual(['b.png']);
     PICKER_FIXTURE.detectChanges();
     PICKER_FIXTURE.nativeElement.querySelector('.delete-all-button').click();

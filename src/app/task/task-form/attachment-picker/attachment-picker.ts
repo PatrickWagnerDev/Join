@@ -1,12 +1,13 @@
-import { Component, computed, inject, input, model, signal } from '@angular/core';
+import { Component, inject, input, model, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { ATTACHMENT_TYPES, AttachmentData } from '../../../models/attachment-data';
 import { Toasts } from '../../../services/toasts';
 import { createAttachment } from '../../../shared/image-compressor';
-import { toDataUrl } from '../../../shared/image-encoding';
+import { AttachmentThumbnails } from '../../../shared/attachment-thumbnails/attachment-thumbnails';
 import { AttachmentError, checkSelectedFiles, checkTotalLength, isAttachmentError } from '../../../shared/validators/attachment-validators';
 
 @Component({
+  imports: [AttachmentThumbnails],
   selector: 'app-attachment-picker',
   styleUrl: './attachment-picker.scss',
   templateUrl: './attachment-picker.html',
@@ -19,10 +20,6 @@ export class AttachmentPicker implements FormValueControl<AttachmentData[]> {
   readonly isDragging = signal(false);
   protected readonly acceptedTypes = ATTACHMENT_TYPES.join(',');
   protected readonly pendingCount = signal(0);
-  protected readonly pendingSlots = computed(() =>
-    Array.from({ length: this.pendingCount() + this.loadingCount() }));
-  protected readonly thumbnails = computed(() =>
-    this.value().map((attachment) => ({ name: attachment.name, url: toDataUrl(attachment) })));
 
   /**
    * Adds the files chosen in the file picker.

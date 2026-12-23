@@ -178,7 +178,7 @@ describe('TaskEdit', () => {
     const { EDIT_FIXTURE, UPDATE_SPY } = createEdit(true, { ...TEST_TASK, attachmentCount: 1 });
     await EDIT_FIXTURE.whenStable();
     EDIT_FIXTURE.detectChanges();
-    EDIT_FIXTURE.nativeElement.querySelector('.remove-button').click();
+    EDIT_FIXTURE.nativeElement.querySelector('.thumbnail-action').click();
     submitForm(EDIT_FIXTURE.nativeElement);
     await EDIT_FIXTURE.whenStable();
     expect(UPDATE_SPY.mock.calls[0][0].attachments).toEqual([]);

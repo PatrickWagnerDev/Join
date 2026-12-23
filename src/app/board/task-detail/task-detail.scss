@@ -60,7 +60,8 @@
 .detail-description,
 .fact-row,
 .section-title,
-.toggle-error {
+.toggle-error,
+.load-error {
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -188,9 +189,14 @@
   font-size: var(--font-size-xs);
 }
 
-.toggle-error {
+.toggle-error,
+.load-error {
   color: var(--color-error);
   font-size: var(--font-size-xs);
+}
+
+.title-mobile {
+  display: none;
 }
 
 .detail-actions {
@@ -255,6 +261,14 @@
   .priority-label,
   .section-title {
     color: var(--color-column-title);
+  }
+
+  .title-desktop {
+    display: none;
+  }
+
+  .title-mobile {
+    display: inline;
   }
 
   .assigned-contact {
